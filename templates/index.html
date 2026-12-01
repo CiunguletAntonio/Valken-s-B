@@ -1,0 +1,2646 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>TEKEL · Operational Command Center</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface-0: #0b111b;
+      --surface-1: #101824;
+      --surface-2: #151f2d;
+      --surface-3: #1b2737;
+      --line: #243247;
+      --line-soft: rgba(148, 163, 184, .13);
+      --text: #edf4ff;
+      --text-soft: #bcc9da;
+      --muted: #77869a;
+      --accent: #51d6b2;
+      --accent-strong: #20bd91;
+      --blue: #67a8ff;
+      --amber: #f7bb62;
+      --red: #ff707c;
+      --violet: #a78bfa;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+      --sidebar: 188px;
+      --topbar: 58px;
+      --radius: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      width: 100vw;
+      height: 100dvh;
+      min-height: 640px;
+      background:
+        radial-gradient(circle at 78% -15%, rgba(81, 214, 178, .09), transparent 31%),
+        radial-gradient(circle at 18% 110%, rgba(103, 168, 255, .06), transparent 28%),
+        var(--bg);
+    }
+
+    .sidebar {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      padding: 14px 12px;
+      border-right: 1px solid var(--line-soft);
+      background: rgba(8, 13, 21, .94);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 2px 8px 13px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      place-items: center;
+      border: 1px solid rgba(81, 214, 178, .38);
+      border-radius: 10px;
+      color: var(--accent);
+      background: linear-gradient(145deg, rgba(81, 214, 178, .17), rgba(81, 214, 178, .035));
+      box-shadow: inset 0 0 20px rgba(81, 214, 178, .06);
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: -.05em;
+    }
+
+    .brand-copy { min-width: 0; }
+    .brand-name { font-size: 14px; font-weight: 780; letter-spacing: .08em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .nav-label {
+      padding: 14px 10px 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-button {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-height: 40px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: #8392a7;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: color .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .nav-button:hover {
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .nav-button.active {
+      border-color: rgba(81, 214, 178, .18);
+      color: var(--text);
+      background: linear-gradient(90deg, rgba(81, 214, 178, .13), rgba(81, 214, 178, .025));
+    }
+
+    .nav-button.active::before {
+      position: absolute;
+      left: -12px;
+      width: 3px;
+      height: 22px;
+      border-radius: 0 5px 5px 0;
+      background: var(--accent);
+      content: "";
+      box-shadow: 0 0 14px rgba(81, 214, 178, .4);
+    }
+
+    .nav-icon {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .nav-text { min-width: 0; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; }
+    .nav-count {
+      min-width: 21px;
+      margin-left: auto;
+      padding: 2px 6px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(81, 214, 178, .1);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sidebar-spacer { flex: 1; }
+
+    .contract {
+      display: grid;
+      gap: 7px;
+      padding: 11px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .018);
+    }
+
+    .contract-title { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .contract-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-soft); font-size: 10px; }
+    .contract-line strong { color: var(--text); font-weight: 760; }
+    .readonly {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .readonly::before { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); content: ""; }
+
+    .workspace {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: var(--topbar) minmax(0, 1fr);
+    }
+
+    .topbar {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(7, 11, 18, .78);
+      backdrop-filter: blur(16px);
+    }
+
+    .page-heading { min-width: 0; }
+    .page-title { margin: 0; font-size: 15px; font-weight: 760; letter-spacing: -.01em; }
+    .page-subtitle {
+      max-width: 560px;
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .topbar-spacer { flex: 1; }
+
+    .header-contracts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .micro-chip {
+      padding: 5px 8px;
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      color: #8797ab;
+      background: rgba(255, 255, 255, .018);
+      font-size: 10px;
+      font-weight: 720;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    .overall-status {
+      display: inline-flex;
+      min-width: 93px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, .025);
+      font-size: 10px;
+      font-weight: 820;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .tone-good .status-dot, .dot-good { background: var(--accent); box-shadow: 0 0 10px rgba(81, 214, 178, .5); }
+    .tone-warn .status-dot, .dot-warn { background: var(--amber); box-shadow: 0 0 10px rgba(247, 187, 98, .4); }
+    .tone-bad .status-dot, .dot-bad { background: var(--red); box-shadow: 0 0 10px rgba(255, 112, 124, .45); }
+    .tone-info .status-dot, .dot-info { background: var(--blue); }
+
+    .updated {
+      min-width: 77px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.3;
+      text-align: right;
+    }
+    .updated strong { display: block; color: var(--text-soft); font-size: 10px; font-weight: 680; }
+
+    .icon-button {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: var(--surface-1);
+      cursor: pointer;
+    }
+    .icon-button:hover { color: var(--text); border-color: #354760; }
+    .icon-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+    .icon-button.loading svg { animation: spin .8s linear infinite; }
+
+    .views { min-width: 0; min-height: 0; }
+    .view { display: none; width: 100%; height: 100%; }
+    .view.active { display: block; }
+
+    .overview {
+      min-height: 0;
+      padding: 10px 12px 12px;
+      overflow: hidden;
+    }
+
+    .overview.active {
+      display: grid;
+      grid-template-rows: 68px minmax(272px, 1.25fr) minmax(205px, .9fr);
+      gap: 9px;
+    }
+
+    .secondary-view {
+      padding: 12px;
+      overflow: auto;
+      scrollbar-color: #31425a transparent;
+      scrollbar-width: thin;
+    }
+
+    .secondary-view.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi {
+      position: relative;
+      min-width: 0;
+      padding: 9px 11px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(21, 31, 45, .92), rgba(13, 20, 31, .92));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .kpi::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--kpi-accent, var(--line)));
+      content: "";
+      opacity: .75;
+    }
+
+    .kpi-label {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: .08em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .kpi-value {
+      margin-top: 4px;
+      overflow: hidden;
+      color: var(--text);
+      font-size: clamp(16px, 1.45vw, 21px);
+      font-weight: 790;
+      letter-spacing: -.025em;
+      line-height: 1.05;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kpi-meta {
+      margin-top: 4px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kpi.good { --kpi-accent: var(--accent); }
+    .kpi.warn { --kpi-accent: var(--amber); }
+    .kpi.bad { --kpi-accent: var(--red); }
+    .kpi.info { --kpi-accent: var(--blue); }
+
+    .overview-main {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.85fr) minmax(285px, .82fr);
+      gap: 9px;
+    }
+
+    .overview-side {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 9px;
+    }
+
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(17, 25, 37, .98), rgba(12, 18, 28, .98));
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      min-height: 39px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, .012);
+    }
+    .panel-title { font-size: 12px; font-weight: 760; letter-spacing: .01em; }
+    .panel-kicker { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .panel-link {
+      margin-left: auto;
+      padding: 4px 7px;
+      border: 0;
+      border-radius: 7px;
+      color: var(--accent);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .panel-link:hover { background: rgba(81, 214, 178, .08); }
+    .panel-link.hidden { display: none; }
+    .panel-link:disabled { cursor: default; opacity: .45; }
+    .active-detail-link { margin-left: auto; }
+    .active-detail-link + .panel-kicker { margin-left: 0; }
+
+    .active-panel { border-color: rgba(81, 214, 178, .16); }
+    .active-body { height: calc(100% - 40px); padding: 12px 14px; }
+
+    .trade-layout {
+      display: grid;
+      height: 100%;
+      min-height: 0;
+      grid-template-columns: minmax(178px, .67fr) minmax(0, 1.55fr);
+      gap: 17px;
+    }
+
+    .trade-hero {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 15px;
+      border-right: 1px solid var(--line-soft);
+    }
+
+    .trade-symbol-row { display: flex; align-items: center; gap: 8px; }
+    .trade-symbol { font-size: clamp(22px, 2.4vw, 33px); font-weight: 830; letter-spacing: -.045em; }
+    .trade-pair { margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 680; letter-spacing: .07em; }
+    .trade-pnl { margin-top: 10px; font-size: clamp(30px, 3.2vw, 46px); font-weight: 820; letter-spacing: -.055em; line-height: .95; }
+    .positive { color: var(--accent) !important; }
+    .negative { color: var(--red) !important; }
+    .warning { color: var(--amber) !important; }
+    .info { color: var(--blue) !important; }
+    .muted { color: var(--muted) !important; }
+    .trade-price { margin-top: 6px; color: var(--text-soft); font-size: 11px; }
+    .trade-price small { color: var(--muted); }
+
+    .hero-foot { display: grid; gap: 6px; }
+    .hero-foot-row { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+    .hero-foot-row strong { max-width: 66%; overflow: hidden; color: var(--text-soft); font-weight: 650; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+
+    .trade-detail {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .protection-head { display: flex; align-items: center; gap: 8px; }
+    .protection-title { font-size: 12px; font-weight: 720; }
+    .protection-note {
+      margin-left: auto;
+      max-width: 56%;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .price-rail { padding: 1px 2px 0; }
+    .rail-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    .rail-labels strong { display: block; margin-top: 2px; color: var(--text-soft); font-size: 11px; }
+    .rail-track {
+      position: relative;
+      height: 6px;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 112, 124, .42), rgba(247, 187, 98, .35) 42%, rgba(81, 214, 178, .42));
+    }
+    .rail-marker {
+      position: absolute;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--surface-1);
+      border-radius: 50%;
+      background: var(--text);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 0 14px rgba(255, 255, 255, .16);
+      transform: translate(-50%, -50%);
+    }
+
+    .metric-grid {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .metric {
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .016);
+    }
+    .metric-label {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .metric-value {
+      margin-top: 4px;
+      overflow: hidden;
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 680;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .decision-strip {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 8px;
+    }
+    .decision-box {
+      min-width: 0;
+      padding: 8px 9px;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: rgba(6, 10, 17, .35);
+    }
+    .decision-label { color: var(--muted); font-size: 10px; font-weight: 720; letter-spacing: .06em; text-transform: uppercase; }
+    .decision-value { margin-top: 4px; overflow: hidden; color: var(--text-soft); font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .decision-meta { margin-top: 3px; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+
+    .idle-layout {
+      display: grid;
+      height: 100%;
+      grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .idle-copy h2 { margin: 0; font-size: clamp(20px, 2.1vw, 30px); letter-spacing: -.035em; }
+    .idle-copy p { max-width: 570px; margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .idle-steps { display: flex; gap: 7px; margin-top: 14px; }
+    .idle-step { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 9px; color: var(--text-soft); font-size: 10px; }
+    .idle-step span { display: grid; width: 16px; height: 16px; place-items: center; border-radius: 50%; color: var(--accent); background: rgba(81, 214, 178, .1); font-size: 9px; font-weight: 800; }
+    .top-setup { padding: 12px; border: 1px solid rgba(103, 168, 255, .18); border-radius: 12px; background: rgba(103, 168, 255, .04); }
+    .top-setup-label { color: var(--muted); font-size: 10px; font-weight: 760; letter-spacing: .07em; text-transform: uppercase; }
+    .top-setup-symbol { margin-top: 7px; font-size: 21px; font-weight: 800; }
+    .top-setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+    .top-setup-grid div { color: var(--muted); font-size: 10px; }
+    .top-setup-grid strong { display: block; margin-top: 3px; color: var(--text-soft); font-size: 11px; }
+
+    .compact-body { height: calc(100% - 40px); padding: 8px 11px; }
+    .status-list { display: grid; gap: 1px; }
+    .status-row { display: flex; min-width: 0; align-items: center; gap: 7px; min-height: 22px; }
+    .status-row .status-dot { width: 6px; height: 6px; flex: 0 0 6px; }
+    .status-name { min-width: 0; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .status-value { margin-left: auto; overflow: hidden; color: var(--text-soft); font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+
+    .market-mini {
+      display: grid;
+      height: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .market-cell { min-width: 0; padding: 7px 8px; border: 1px solid var(--line-soft); border-radius: 9px; background: rgba(255, 255, 255, .012); }
+    .market-cell-label { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .market-cell-value { margin-top: 4px; overflow: hidden; color: var(--text-soft); font-size: 14px; font-weight: 720; text-overflow: ellipsis; white-space: nowrap; }
+
+    .table-panel { display: grid; min-height: 0; grid-template-rows: 40px minmax(0, 1fr); }
+    .table-container { min-width: 0; min-height: 0; overflow: auto; scrollbar-color: #31425a transparent; scrollbar-width: thin; }
+    .overview .table-container { overflow: hidden; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      height: 31px;
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--text-soft);
+      font-size: 11px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      height: 29px;
+      color: var(--muted);
+      background: #101824;
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    tbody tr { transition: background .12s ease; }
+    tbody tr:hover { background: rgba(255, 255, 255, .022); }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+      background: rgba(103, 168, 255, .075);
+    }
+    td.numeric, th.numeric { text-align: right; }
+    .symbol-cell { color: var(--text); font-weight: 760; }
+    .reason-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; }
+
+    .pill {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, .018);
+      font-size: 10px;
+      font-weight: 730;
+      line-height: 1;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pill::before { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--muted); content: ""; }
+    .pill.good { color: var(--accent); border-color: rgba(81, 214, 178, .18); background: rgba(81, 214, 178, .06); }
+    .pill.good::before { background: var(--accent); }
+    .pill.warn { color: var(--amber); border-color: rgba(247, 187, 98, .18); background: rgba(247, 187, 98, .06); }
+    .pill.warn::before { background: var(--amber); }
+    .pill.bad { color: var(--red); border-color: rgba(255, 112, 124, .2); background: rgba(255, 112, 124, .06); }
+    .pill.bad::before { background: var(--red); }
+    .pill.info { color: var(--blue); border-color: rgba(103, 168, 255, .18); background: rgba(103, 168, 255, .06); }
+    .pill.info::before { background: var(--blue); }
+
+    .critical-banner {
+      position: absolute;
+      z-index: 20;
+      top: calc(var(--topbar) + 8px);
+      right: 14px;
+      display: none;
+      max-width: min(520px, calc(100% - 28px));
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255, 112, 124, .34);
+      border-radius: 11px;
+      color: #ffd5d9;
+      background: rgba(76, 18, 27, .94);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, .38);
+      font-size: 11px;
+      line-height: 1.45;
+      backdrop-filter: blur(12px);
+    }
+    .critical-banner.visible { display: flex; }
+    .critical-banner strong { display: block; margin-bottom: 2px; color: white; font-size: 12px; }
+    .critical-icon { display: grid; width: 18px; height: 18px; flex: 0 0 18px; place-items: center; border-radius: 50%; color: var(--red); background: rgba(255, 255, 255, .08); font-weight: 900; }
+
+    .secondary-stack { display: grid; gap: 10px; }
+    .section-hero { display: flex; min-height: 58px; align-items: center; gap: 18px; padding: 11px 14px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: linear-gradient(145deg, var(--surface-1), var(--surface-0)); }
+    .section-hero-copy { min-width: 0; }
+    .section-hero h2 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .section-hero p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .hero-stat-grid { display: flex; margin-left: auto; gap: 8px; }
+    .hero-stat { min-width: 92px; padding-left: 10px; border-left: 1px solid var(--line-soft); }
+    .hero-stat span { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    .hero-stat strong { display: block; margin-top: 4px; font-size: 13px; }
+
+    .cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .detail-card { min-width: 0; padding: 12px; border: 1px solid var(--line-soft); border-radius: 13px; background: var(--surface-1); }
+    .detail-card-label { color: var(--muted); font-size: 9px; font-weight: 760; letter-spacing: .06em; text-transform: uppercase; }
+    .detail-card-value { margin-top: 6px; overflow: hidden; font-size: 18px; font-weight: 780; text-overflow: ellipsis; white-space: nowrap; }
+    .detail-card-meta { margin-top: 5px; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+
+    .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .secondary-panel { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface-1); overflow: hidden; }
+    .secondary-panel .table-container { max-height: 410px; }
+
+    .toolbar {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      background: var(--surface-1);
+    }
+    .filter-group { display: flex; gap: 4px; }
+    .filter-button {
+      padding: 6px 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 680;
+      cursor: pointer;
+    }
+    .filter-button:hover { color: var(--text-soft); }
+    .filter-button.active { border-color: rgba(81, 214, 178, .2); color: var(--accent); background: rgba(81, 214, 178, .07); }
+    .search {
+      width: min(260px, 30vw);
+      margin-left: auto;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+      background: #0c131e;
+      font-size: 11px;
+    }
+    .search:focus { border-color: rgba(81, 214, 178, .45); box-shadow: 0 0 0 3px rgba(81, 214, 178, .07); }
+    .search::placeholder { color: var(--muted); }
+
+    .data-panel { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface-1); overflow: hidden; }
+    .data-panel .table-container { max-height: calc(100dvh - 235px); }
+
+    .empty {
+      display: grid;
+      min-height: 120px;
+      place-items: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .system-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .system-card { min-width: 0; padding: 12px; border: 1px solid var(--line-soft); border-radius: 13px; background: var(--surface-1); }
+    .system-card-head { display: flex; align-items: center; gap: 8px; }
+    .system-card-head h3 { margin: 0; font-size: 11px; }
+    .system-card-head .status-dot { margin-left: auto; }
+    .system-lines { display: grid; gap: 8px; margin-top: 12px; }
+    .system-line { display: flex; min-width: 0; justify-content: space-between; gap: 12px; padding-top: 7px; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: 10px; }
+    .system-line strong { max-width: 62%; overflow: hidden; color: var(--text-soft); font-weight: 650; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+
+    .contract-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+    .contract-card { padding: 10px; border: 1px solid rgba(81, 214, 178, .12); border-radius: 10px; background: rgba(81, 214, 178, .025); }
+    .contract-card span { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    .contract-card strong { display: block; margin-top: 5px; color: var(--accent); font-size: 11px; }
+
+    details.raw-details { border-top: 1px solid var(--line-soft); }
+    details.raw-details summary { padding: 10px 12px; color: var(--muted); font-size: 10px; cursor: pointer; }
+    pre.raw {
+      max-height: 360px;
+      margin: 0;
+      padding: 12px;
+      overflow: auto;
+      color: #9fb2c9;
+      background: #080d14;
+      font: 9px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      visibility: hidden;
+      background: rgba(2, 5, 9, .54);
+      opacity: 0;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+    .drawer-backdrop.open { visibility: visible; opacity: 1; }
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: grid;
+      width: min(520px, 92vw);
+      height: 100%;
+      grid-template-rows: 58px minmax(0, 1fr);
+      border-left: 1px solid var(--line);
+      background: #0c131e;
+      box-shadow: -24px 0 70px rgba(0, 0, 0, .42);
+      transform: translateX(100%);
+      transition: transform .2s ease;
+    }
+    .drawer-backdrop.open .drawer { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; gap: 10px; padding: 0 15px; border-bottom: 1px solid var(--line-soft); }
+    .drawer-head h2 { margin: 0; font-size: 14px; }
+    .drawer-head p { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+    .drawer-head .icon-button { margin-left: auto; }
+    .drawer-body { padding: 13px; overflow: auto; }
+    .drawer-section { margin-bottom: 15px; }
+    .drawer-section-title { margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 780; letter-spacing: .09em; text-transform: uppercase; }
+    .drawer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .drawer-field { min-width: 0; padding: 8px; border: 1px solid var(--line-soft); border-radius: 9px; background: rgba(255, 255, 255, .014); }
+    .drawer-field span { display: block; color: var(--muted); font-size: 10px; }
+    .drawer-field strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 1180px) {
+      :root { --sidebar: 72px; }
+      .brand { justify-content: center; padding-inline: 0; }
+      .brand-copy, .nav-label, .nav-text, .nav-count, .contract-title, .contract-line { display: none; }
+      .nav-button { justify-content: center; padding: 0; }
+      .contract { display: flex; justify-content: center; padding: 9px 4px; }
+      .readonly { font-size: 0; }
+      .header-contracts .micro-chip:nth-child(-n+2) { display: none; }
+      .overview-main { grid-template-columns: minmax(0, 1.65fr) minmax(260px, .8fr); }
+      .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .metric:nth-child(-n+2) { display: none; }
+    }
+
+    @media (max-width: 930px), (max-height: 750px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .workspace { min-height: 100dvh; }
+      .overview, .overview.active { display: block; overflow: visible; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi { min-height: 66px; margin-bottom: 8px; }
+      .overview-main { display: block; }
+      .overview-main > *, .overview-side > *, .table-panel { min-height: 260px; margin-bottom: 9px; }
+      .overview .table-container { overflow: auto; }
+      .trade-layout { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric { display: block !important; }
+      .trade-hero { padding-right: 0; padding-bottom: 12px; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .active-body { height: auto; min-height: 360px; }
+      .cards-4, .system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigație principală">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">T</div>
+        <div class="brand-copy">
+          <div class="brand-name">TEKEL</div>
+          <div class="brand-sub">Command Center</div>
+        </div>
+      </div>
+
+      <div class="nav-label">Monitorizare</div>
+      <nav class="nav">
+        <button class="nav-button active" type="button" data-view="overview" aria-label="Overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>
+          <span class="nav-text">Overview</span>
+        </button>
+        <button class="nav-button" type="button" data-view="market" aria-label="Piață">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+          <span class="nav-text">Piață</span>
+        </button>
+        <button class="nav-button" type="button" data-view="candidates" aria-label="Candidați">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8v6M8 11h6"/></svg>
+          <span class="nav-text">Candidați</span>
+          <span class="nav-count" id="navCandidateCount">0</span>
+        </button>
+        <button class="nav-button" type="button" data-view="trades" aria-label="Tranzacții">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 16l3 2-3 2"/></svg>
+          <span class="nav-text">Tranzacții</span>
+        </button>
+        <button class="nav-button" type="button" data-view="system" aria-label="Sistem">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-2.8 7.2-7 9-4.2-1.8-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="nav-text">Sistem</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="contract" aria-label="Contracte strategice">
+        <div class="contract-title">Contract live</div>
+        <div class="contract-line"><span>Capital</span><strong>Buget de risc USDC</strong></div>
+        <div class="contract-line"><span>Pipeline</span><strong>USDT → USDC</strong></div>
+        <div class="contract-line"><span>Poziții</span><strong>1 activă</strong></div>
+        <div class="readonly">Interfață read-only</div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="page-heading">
+          <h1 class="page-title" id="pageTitle">Overview operațional</h1>
+          <div class="page-subtitle" id="pageSubtitle">Tot ce necesită atenție imediată, într-un singur ecran.</div>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="header-contracts" aria-label="Contracte">
+          <span class="micro-chip">CAPITAL LIMITAT</span>
+          <span class="micro-chip">1 TRADE</span>
+          <span class="micro-chip">READ ONLY</span>
+        </div>
+        <div class="overall-status" id="overallStatus">
+          <span class="status-dot"></span>
+          <span id="overallStatusText">Conectare</span>
+        </div>
+        <div class="updated">
+          Actualizat
+          <strong id="headerUpdated">—</strong>
+        </div>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="Actualizează acum" title="Actualizează acum">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+        </button>
+      </header>
+
+      <div class="critical-banner" id="criticalBanner" role="alert">
+        <div class="critical-icon">!</div>
+        <div><strong id="criticalTitle">Necesită atenție</strong><span id="criticalText"></span></div>
+      </div>
+
+      <main class="views">
+        <section class="view overview active" id="view-overview" data-view-panel="overview">
+          <div class="kpi-grid">
+            <article class="kpi info" id="kpiEngine">
+              <div class="kpi-label">Motor</div>
+              <div class="kpi-value" id="engineValue">Conectare</div>
+              <div class="kpi-meta" id="engineMeta">Aștept datele backend</div>
+            </article>
+            <article class="kpi" id="kpiTrade">
+              <div class="kpi-label">Trade activ</div>
+              <div class="kpi-value" id="activeValue">—</div>
+              <div class="kpi-meta" id="activeMeta">Nicio stare încă</div>
+            </article>
+            <article class="kpi" id="kpiMarket">
+              <div class="kpi-label">Regim piață</div>
+              <div class="kpi-value" id="marketValue">—</div>
+              <div class="kpi-meta" id="marketMeta">Aștept ultimul scan</div>
+            </article>
+            <article class="kpi" id="kpiScan">
+              <div class="kpi-label">Scan curent</div>
+              <div class="kpi-value" id="scanValue">—</div>
+              <div class="kpi-meta" id="scanMeta">Candidați și ritm</div>
+            </article>
+            <article class="kpi" id="kpiRisk">
+              <div class="kpi-label">Risc astăzi</div>
+              <div class="kpi-value" id="riskValue">—</div>
+              <div class="kpi-meta" id="riskMeta">PnL realizat</div>
+            </article>
+          </div>
+
+          <div class="overview-main">
+            <article class="panel active-panel">
+              <div class="panel-header">
+                <span class="status-dot dot-info" id="activePanelDot"></span>
+                <span class="panel-title">Poziția administrată acum</span>
+                <button class="panel-link active-detail-link hidden" id="activeDetailsButton" type="button">Audit poziție</button>
+                <span class="panel-kicker" id="activePanelKicker">Un singur trade permis</span>
+              </div>
+              <div class="active-body" id="activeTradeContent">
+                <div class="empty">Se încarcă starea trade-ului…</div>
+              </div>
+            </article>
+
+            <div class="overview-side">
+              <article class="panel">
+                <div class="panel-header">
+                  <span class="panel-title">Siguranță și conexiuni</span>
+                  <button class="panel-link" type="button" data-open-view="system">Detalii</button>
+                </div>
+                <div class="compact-body" id="safetySummary">
+                  <div class="empty">Se verifică sistemul…</div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <span class="panel-title">Pulsul pieței</span>
+                  <button class="panel-link" type="button" data-open-view="market">Detalii</button>
+                </div>
+                <div class="compact-body" id="marketSummary">
+                  <div class="empty">Se așteaptă contextul pieței…</div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-header">
+              <span class="panel-title">Ultimele tranzacții</span>
+              <span class="panel-kicker" id="overviewHistoryMeta">Cele mai recente 5</span>
+              <button class="panel-link" type="button" data-open-view="trades">Istoric complet</button>
+            </div>
+            <div class="table-container">
+              <table aria-label="Ultimele tranzacții">
+                <thead>
+                  <tr>
+                    <th>Monedă</th>
+                    <th>Închidere</th>
+                    <th>Durată</th>
+                    <th class="numeric">Intrare</th>
+                    <th class="numeric">Ieșire</th>
+                    <th class="numeric">PnL net</th>
+                    <th class="numeric">MFE</th>
+                    <th>Motiv ieșire</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewHistoryRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="view secondary-view" id="view-market" data-view-panel="market">
+          <div class="secondary-stack">
+            <div class="section-hero">
+              <div class="section-hero-copy">
+                <h2>Context și mișcare de piață</h2>
+                <p>Regim, breadth, radar și cost de oportunitate. Research separat de decizia live.</p>
+              </div>
+              <div class="hero-stat-grid">
+                <div class="hero-stat"><span>Heat</span><strong id="marketHeroHeat">—</strong></div>
+                <div class="hero-stat"><span>Positive 30m</span><strong id="marketHeroBreadth">—</strong></div>
+                <div class="hero-stat"><span>BTC 1h</span><strong id="marketHeroBtc">—</strong></div>
+              </div>
+            </div>
+
+            <div class="cards-4" id="marketCards"></div>
+
+            <div class="split-2">
+              <article class="secondary-panel">
+                <div class="panel-header"><span class="panel-title">Tipuri de mișcare</span><span class="panel-kicker">Ultimul scan</span></div>
+                <div class="table-container">
+                  <table><thead><tr><th>Mișcare</th><th class="numeric">Apariții</th><th>Direcție de analiză</th></tr></thead><tbody id="movementRows"></tbody></table>
+                </div>
+              </article>
+              <article class="secondary-panel">
+                <div class="panel-header"><span class="panel-title">Opportunity radar</span><span class="panel-kicker" id="radarMeta">Research only</span></div>
+                <div class="table-container">
+                  <table><thead><tr><th>Monedă</th><th>Mișcare</th><th class="numeric">Max</th><th class="numeric">Ultim</th><th>Prag atins</th></tr></thead><tbody id="radarRows"></tbody></table>
+                </div>
+              </article>
+            </div>
+
+            <div class="split-2">
+              <article class="secondary-panel">
+                <div class="panel-header"><span class="panel-title">Movement scoreboard</span><span class="panel-kicker">Învățare, fără mutații live</span></div>
+                <div class="table-container">
+                  <table><thead><tr><th>Mișcare</th><th class="numeric">N</th><th class="numeric">+1,2%</th><th class="numeric">+3,5%</th><th class="numeric">Medie max</th><th>Acțiune</th></tr></thead><tbody id="scoreboardRows"></tbody></table>
+                </div>
+              </article>
+              <article class="secondary-panel">
+                <div class="panel-header"><span class="panel-title">Cost de oportunitate</span><span class="panel-kicker">Cât timp capitalul este ocupat</span></div>
+                <div class="table-container">
+                  <table><thead><tr><th>Alternativă</th><th>Mișcare</th><th class="numeric">Max drift</th><th>Praguri</th><th>Motiv</th></tr></thead><tbody id="opportunityRows"></tbody></table>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="view secondary-view" id="view-candidates" data-view-panel="candidates">
+          <div class="secondary-stack">
+            <div class="section-hero">
+              <div class="section-hero-copy">
+                <h2>Pipeline de oportunități</h2>
+                <p>Un singur tabel decizional. Detaliile tehnice apar la selectarea unei monede.</p>
+              </div>
+              <div class="hero-stat-grid">
+                <div class="hero-stat"><span>Ready</span><strong id="candidateReadyCount">0</strong></div>
+                <div class="hero-stat"><span>Watch</span><strong id="candidateWatchCount">0</strong></div>
+                <div class="hero-stat"><span>Filtrate</span><strong id="candidateFilteredCount">0</strong></div>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="filter-group" role="group" aria-label="Filtru candidați">
+                <button class="filter-button active" type="button" data-candidate-filter="all">Toate</button>
+                <button class="filter-button" type="button" data-candidate-filter="ready">Ready</button>
+                <button class="filter-button" type="button" data-candidate-filter="watch">Watch</button>
+                <button class="filter-button" type="button" data-candidate-filter="filtered">Filtrate</button>
+              </div>
+              <input class="search" id="candidateSearch" type="search" placeholder="Caută simbol, stare sau motiv…" autocomplete="off">
+            </div>
+
+            <article class="data-panel">
+              <div class="table-container">
+                <table aria-label="Candidați">
+                  <thead>
+                    <tr>
+                      <th>Monedă</th>
+                      <th>Stare</th>
+                      <th>Mișcare</th>
+                      <th class="numeric">Scor</th>
+                      <th class="numeric">Preț USDC</th>
+                      <th class="numeric">30m</th>
+                      <th class="numeric">1h</th>
+                      <th>Volum</th>
+                      <th>Book / tape</th>
+                      <th>Actualizat</th>
+                      <th>Motiv dominant</th>
+                    </tr>
+                  </thead>
+                  <tbody id="candidateRows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view secondary-view" id="view-trades" data-view-panel="trades">
+          <div class="secondary-stack">
+            <div class="section-hero">
+              <div class="section-hero-copy">
+                <h2>Istoric și calitatea execuției</h2>
+                <p>Rezultatele nete sunt prioritare. Selectează un rând pentru auditul complet al tranzacției.</p>
+              </div>
+              <div class="hero-stat-grid">
+                <div class="hero-stat"><span>Tranzacții</span><strong id="tradeTotal">0</strong></div>
+                <div class="hero-stat"><span>Win rate</span><strong id="tradeWinRate">—</strong></div>
+                <div class="hero-stat"><span>PnL net cumulat</span><strong id="tradeNetTotal">—</strong></div>
+              </div>
+            </div>
+
+            <div class="cards-4" id="tradeCards"></div>
+
+            <article class="data-panel">
+              <div class="table-container">
+                <table aria-label="Istoric complet tranzacții">
+                  <thead>
+                    <tr>
+                      <th>Monedă</th>
+                      <th>Buy</th>
+                      <th>Sell</th>
+                      <th>Durată</th>
+                      <th class="numeric">Investit</th>
+                      <th class="numeric">Încasat</th>
+                      <th class="numeric">PnL net</th>
+                      <th class="numeric">MFE</th>
+                      <th class="numeric">MAE</th>
+                      <th>Protecție</th>
+                      <th>Motiv ieșire</th>
+                      <th>Calitate date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tradeRows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view secondary-view" id="view-system" data-view-panel="system">
+          <div class="secondary-stack">
+            <div class="section-hero">
+              <div class="section-hero-copy">
+                <h2>Sistem, siguranță și recovery</h2>
+                <p>Aici rămân detaliile tehnice. Orice stare critică este ridicată automat și în Overview.</p>
+              </div>
+              <div class="hero-stat-grid">
+                <div class="hero-stat"><span>Versiune</span><strong id="systemVersion">—</strong></div>
+                <div class="hero-stat"><span>Recovery</span><strong id="systemRecovery">—</strong></div>
+              </div>
+            </div>
+
+            <div class="system-grid" id="systemCards"></div>
+
+            <article class="secondary-panel">
+              <div class="panel-header"><span class="panel-title">Contracte strategice protejate</span><span class="panel-kicker">UI read-only; fără control asupra ordinelor</span></div>
+              <div class="contract-grid">
+                <div class="contract-card"><span>Capital</span><strong>Buget de risc · maximum 98% din USDC liber</strong></div>
+                <div class="contract-card"><span>Perechi</span><strong>Analiză USDT → execuție USDC</strong></div>
+                <div class="contract-card"><span>Concurență</span><strong>Un singur trade activ</strong></div>
+                <div class="contract-card"><span>Țintă brută</span><strong>LIMIT integral +1,50%</strong></div>
+                <div class="contract-card"><span>Ordine noi</span><strong>OCO dezactivat</strong></div>
+                <div class="contract-card"><span>Stop software</span><strong>{{ ("%.2f"|format(ui_contract.software_stop_pct * 100))|replace(".", ",") }}% brut · execuție MARKET</strong></div>
+              </div>
+            </article>
+
+            <article class="secondary-panel">
+              <div class="panel-header"><span class="panel-title">Diagnosticul brut</span><span class="panel-kicker">Pentru audit tehnic</span></div>
+              <details class="raw-details">
+                <summary>Deschide payload-ul /api/health</summary>
+                <pre class="raw" id="healthRaw">—</pre>
+              </details>
+              <details class="raw-details">
+                <summary>Deschide meta și scan_stats</summary>
+                <pre class="raw" id="stateRaw">—</pre>
+              </details>
+            </article>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-head">
+        <div>
+          <h2 id="drawerTitle">Detalii</h2>
+          <p id="drawerSubtitle">Audit complet</p>
+        </div>
+        <button class="icon-button" id="drawerClose" type="button" aria-label="Închide detaliile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <script>
+    "use strict";
+
+    const VIEW_META = {
+      overview: ["Overview operațional", "Tot ce necesită atenție imediată, într-un singur ecran."],
+      market: ["Piață", "Regim, breadth, mișcări și cost de oportunitate."],
+      candidates: ["Candidați", "Pipeline compact, fără zeci de coloane simultan."],
+      trades: ["Tranzacții", "Rezultate nete, execuție și audit per trade."],
+      system: ["Sistem", "Conexiuni, recovery, risc și contracte de siguranță."]
+    };
+
+    const EXPECTED_APP_VERSION = "TEKEL_V8_23_43_8_STREAM_TIME_ADMISSION_CONTRACTS";
+    const EXPECTED_DASHBOARD_PAYLOAD_VERSION = 2;
+    const EXPECTED_UI_CONTRACT = {{ ui_contract | tojson }};
+
+    const UI = {
+      overview: null,
+      snapshot: null,
+      health: null,
+      currentView: "overview",
+      candidateFilter: "all",
+      candidateQuery: "",
+      renderedCandidates: [],
+      renderedTrades: [],
+      overviewSuccessTs: 0,
+      healthSuccessTs: 0,
+      snapshotSuccessTs: 0,
+      lastSuccessTs: 0,
+      lastAttemptTs: 0,
+      overviewError: "",
+      healthError: "",
+      snapshotError: "",
+      lastError: "",
+      contractIssues: [],
+      renderError: "",
+      drawerReturnFocus: null,
+      refreshInFlight: false,
+      refreshTimer: null
+    };
+
+    const byId = function(id) { return document.getElementById(id); };
+
+    function escapeHtml(value) {
+      return String(value === undefined || value === null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function finiteNumber(value, fallback) {
+      const number = Number(value);
+      return Number.isFinite(number) ? number : (fallback === undefined ? 0 : fallback);
+    }
+
+    function arrayValue(value) {
+      return Array.isArray(value) ? value : [];
+    }
+
+    function objectValue(value) {
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    }
+
+    function countValue(value) {
+      if (Array.isArray(value)) return value.length;
+      if (value && typeof value === "object") return Object.keys(value).length;
+      if (typeof value === "number") return Math.max(0, value);
+      return value ? 1 : 0;
+    }
+
+    function jsonObject(value) {
+      if (value && typeof value === "object" && !Array.isArray(value)) return value;
+      if (typeof value !== "string" || !value.trim()) return {};
+      try { return objectValue(JSON.parse(value)); } catch (error) { return {}; }
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function fmtPct(value, digits, emptyDash) {
+      if ((value === null || value === undefined || value === "") && emptyDash) return "—";
+      const number = finiteNumber(value, 0) * 100;
+      return number.toFixed(digits === undefined ? 2 : digits).replace(".", ",") + "%";
+    }
+
+    function pctClass(value) {
+      const number = finiteNumber(value, 0);
+      return number > 0 ? "positive" : (number < 0 ? "negative" : "");
+    }
+
+    function fmtPrice(value) {
+      const number = finiteNumber(value, 0);
+      if (number <= 0) return "—";
+      let digits = 2;
+      if (number < 100) digits = 4;
+      if (number < 1) digits = 6;
+      if (number < .01) digits = 8;
+      return number.toLocaleString("ro-RO", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+    }
+
+    function fmtMoney(value) {
+      if (value === null || value === undefined || value === "") return "—";
+      const number = finiteNumber(value, NaN);
+      if (!Number.isFinite(number)) return "—";
+      return number.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + " USDC";
+    }
+
+    function fmtCompact(value) {
+      const number = finiteNumber(value, 0);
+      return new Intl.NumberFormat("ro-RO", { notation: "compact", maximumFractionDigits: 1 }).format(number);
+    }
+
+    function fmtQty(value) {
+      const number = finiteNumber(value, 0);
+      if (number <= 0) return "—";
+      return number.toLocaleString("ro-RO", { maximumFractionDigits: 8 });
+    }
+
+    function fmtTs(value, compact) {
+      const ts = finiteNumber(value, 0);
+      if (ts <= 0) return "—";
+      const options = compact
+        ? { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }
+        : { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" };
+      return new Date(ts * 1000).toLocaleString("ro-RO", options);
+    }
+
+    function fmtDuration(seconds) {
+      const total = Math.max(0, Math.round(finiteNumber(seconds, 0)));
+      if (!total) return "—";
+      const days = Math.floor(total / 86400);
+      const hours = Math.floor((total % 86400) / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      if (days) return days + "z " + hours + "h";
+      if (hours) return hours + "h " + minutes + "m";
+      return minutes ? minutes + "m" : "<1m";
+    }
+
+    function relativeAge(ts) {
+      const age = Math.max(0, Date.now() / 1000 - finiteNumber(ts, 0));
+      if (!ts) return "niciodată";
+      if (age < 3) return "acum";
+      if (age < 60) return Math.round(age) + " sec";
+      if (age < 3600) return Math.round(age / 60) + " min";
+      return Math.round(age / 3600) + " h";
+    }
+
+    function pill(label, tone) {
+      return '<span class="pill ' + escapeHtml(tone || "") + '">' + escapeHtml(label || "—") + "</span>";
+    }
+
+    function toneFromStatus(value) {
+      const status = String(value || "").toUpperCase();
+      if (["CANDIDATE", "CONFIRMED REVERSAL", "FRESH MOMENTUM IGNITION", "RECLAIM CONTINUATION", "FILLED", "CLOSED", "HEALTHY", "READY", "BUY_READY"].some(function(x) { return status.indexOf(x) >= 0; })) return "good";
+      if (["ERROR", "FAILED", "UNCERTAIN", "UNPROTECTED", "RECOVERY_REQUIRED", "RECONCIL", "MANUAL_RECONCILE", "SELL_STATUS_UNKNOWN", "CRITICAL"].some(function(x) { return status.indexOf(x) >= 0; })) return "bad";
+      if (["WATCH", "POSSIBLE", "BUYING", "SELLING", "EXITING", "HOLDING", "WARMUP", "DEGRADED", "PAUSED", "COOLDOWN", "PARTIAL"].some(function(x) { return status.indexOf(x) >= 0; })) return "warn";
+      return "info";
+    }
+
+    function toneTextClass(tone) {
+      return tone === "good" ? "positive" : (tone === "bad" ? "negative" : (tone === "warn" ? "warning" : "info"));
+    }
+
+    function tradeNetPct(row) {
+      if (!row) return 0;
+      if (row.realized_net_pnl_pct !== undefined) return finiteNumber(row.realized_net_pnl_pct, 0);
+      if (row.net_pnl_pct !== undefined) return finiteNumber(row.net_pnl_pct, 0);
+      if (row.pnl_pct !== undefined) return finiteNumber(row.pnl_pct, 0);
+      return finiteNumber(row.pnl_pct_vs_buy, 0);
+    }
+
+    function exitReason(row) {
+      return String(
+        (row && (row.exit_reason_code || row.sell_completion_reason || row.external_close_reason ||
+        row.exit_reason_detail || row.post_buy_thesis_reason || row.status)) || "—"
+      ).replace(/_/g, " ");
+    }
+
+    function isTradeActive(activeTrade) {
+      if (!activeTrade) return false;
+      return String(activeTrade.status || "IDLE").toUpperCase() !== "IDLE";
+    }
+
+    function overviewData() {
+      return UI.overview || UI.snapshot || {};
+    }
+
+    function exitCoverageLabels(data) {
+      const coverage = objectValue(data.active_exit_coverage);
+      const exchange = {
+        TP_LIMIT_ONLY: "LIMIT de profit · fără stop pe exchange",
+        OCO_WITH_STOP: "OCO cu stop pe exchange",
+        OCO_STOP_LEG_OBSERVED: "Piciorul stop OCO este ordinul urmărit",
+        CORE_RUNNER_PARTIAL_STOP: "Stop pe exchange doar pentru runner",
+        NO_POSITION: "Fără poziție"
+      }[coverage.exchange_exit] || "Ordine de ieșire neconfirmate";
+      const software = {
+        MONITOR_RECENT: "Stop software · monitor cu heartbeat recent",
+        WAITING_MINIMUM_AGE: "Stop software · așteaptă vârsta minimă",
+        DISABLED: "Stop software dezactivat",
+        NOT_APPLICABLE: "Fără poziție"
+      }[coverage.software_loss_monitor] || "Management software neconfirmat";
+      return { exchange, software, trackedQty: coverage.tracked_sell_qty };
+    }
+
+    function marketContext(source) {
+      const data = source || overviewData();
+      return objectValue(objectValue(data.scan_stats).market_context);
+    }
+
+    function setText(id, value) {
+      const element = byId(id);
+      if (element) element.textContent = value;
+    }
+
+    function setKpiTone(id, tone) {
+      const element = byId(id);
+      if (!element) return;
+      element.classList.remove("good", "warn", "bad", "info");
+      element.classList.add(tone || "info");
+    }
+
+    function streamHealthy(stream, requireSubscription) {
+      if (!stream || stream.enabled === false) return false;
+      if (stream.healthy !== undefined) return Boolean(stream.healthy);
+      if (requireSubscription) return Boolean(stream.connected && stream.subscribed);
+      return Boolean(stream.connected);
+    }
+
+    function marketStreamsHealthy(websocket) {
+      const stream = objectValue(websocket);
+      const tape = objectValue(stream.live_tape);
+      const depth = objectValue(stream.live_depth);
+      const tapeGood = tape.enabled === false || streamHealthy(tape, false);
+      const depthGood = depth.enabled === false || streamHealthy(depth, false);
+      return streamHealthy(stream, false) && tapeGood && depthGood;
+    }
+
+    function validateContracts() {
+      const data = objectValue(UI.overview);
+      const health = objectValue(UI.health);
+      const contract = objectValue(data.ui_contract);
+      const issues = [];
+      if (!UI.overview) return issues;
+      if (finiteNumber(data.dashboard_payload_version, -1) !== EXPECTED_DASHBOARD_PAYLOAD_VERSION) {
+        issues.push("Payload UI incompatibil: versiunea " + String(data.dashboard_payload_version || "lipsește") + ".");
+      }
+      if (finiteNumber(contract.contract_version, -1) !== EXPECTED_DASHBOARD_PAYLOAD_VERSION) issues.push("Contractul UI nu este versiunea 2.");
+      if (String(contract.app_version || "") !== EXPECTED_APP_VERSION) issues.push("Backend/UI au versiuni diferite.");
+      if (contract.read_only !== true) issues.push("Contractul read-only nu este confirmat.");
+      if (String(contract.analysis_quote || "") !== "USDT" || String(contract.execution_quote || "") !== "USDC") {
+        issues.push("Pipeline-ul USDT → USDC nu este confirmat.");
+      }
+      const expected = EXPECTED_UI_CONTRACT;
+      function matchesNumber(key) {
+        const actual = contract[key];
+        const wanted = expected[key];
+        return typeof actual === "number" && Number.isFinite(actual)
+          && typeof wanted === "number" && Number.isFinite(wanted)
+          && Math.abs(actual - wanted) <= .0000001;
+      }
+      function expectedPct(key) { return fmtPct(expected[key], 2); }
+      if (!matchesNumber("allocation_pct") || contract.allocation_mode !== expected.allocation_mode
+          || !matchesNumber("per_trade_risk_budget_pct") || !matchesNumber("daily_loss_budget_pct")
+          || !matchesNumber("equity_drawdown_limit_pct")) issues.push("Alocarea și bugetul de risc nu sunt confirmate.");
+      if (contract.single_active_trade !== expected.single_active_trade) issues.push("Contractul pentru un singur trade activ nu este confirmat.");
+      if (!matchesNumber("initial_take_profit_pct")) issues.push("LIMIT-ul inițial " + expectedPct("initial_take_profit_pct") + " nu este confirmat.");
+      if (contract.new_oco_orders_enabled !== expected.new_oco_orders_enabled) issues.push("Politica OCO pentru ordine noi nu este confirmată.");
+      if (!matchesNumber("software_stop_pct")) issues.push("Pragul de stop software nu este confirmat.");
+      if (!matchesNumber("position_fraction") || contract.legacy_core_runner_split_enabled !== expected.legacy_core_runner_split_enabled) issues.push("Protecția integrală, fără split, nu este confirmată.");
+      if (UI.health && finiteNumber(health.dashboard_payload_version, -1) !== EXPECTED_DASHBOARD_PAYLOAD_VERSION) {
+        issues.push("Endpoint-ul health folosește altă versiune de payload.");
+      }
+      if (UI.health && String(health.version || "") !== EXPECTED_APP_VERSION) issues.push("Versiunea health nu corespunde interfeței.");
+      return issues;
+    }
+
+    function systemState() {
+      const health = objectValue(UI.health);
+      const data = objectValue(overviewData());
+      const meta = objectValue(data.meta);
+      const contract = objectValue(data.ui_contract);
+      const active = objectValue(data.active_trade);
+      const criticalStatuses = ["POSITION_UNPROTECTED", "AWAITING_MANUAL_RECONCILE", "SELL_STATUS_UNKNOWN", "STATE_RECOVERY_REQUIRED", "ERROR", "BUY_PARTIAL_UNCERTAIN", "BUY_SUBMIT_UNCERTAIN"];
+      const activeStatus = String(active.status || "IDLE").toUpperCase();
+      const protectionState = String(active.protection_state || "").toUpperCase();
+      const incident = objectValue(data.operational_incident || health.operational_incident);
+      const hasCanonicalIncident = incident.active === true;
+      const issues = [];
+      const warnings = [];
+      const now = Date.now() / 1000;
+      const equityMode = String(health.equity_drawdown_mode || meta.equity_drawdown_mode || "NORMAL").toUpperCase();
+      const adaptiveRisk = objectValue(health.adaptive_risk_recovery || meta.adaptive_risk_recovery);
+      const adaptiveState = String(adaptiveRisk.state || meta.adaptive_risk_recovery_state || "NORMAL").toUpperCase();
+      const logging = objectValue(health.async_logging);
+
+      const contractIssues = arrayValue(UI.contractIssues);
+      if (hasCanonicalIncident) issues.push((incident.title || "Incident operațional") + ": " + (incident.summary || incident.code || "reconciliere necesară"));
+      if (UI.renderError) issues.push("Interfața nu poate reda toate datele: " + UI.renderError);
+      if (UI.overviewError && (!UI.overviewSuccessTs || now - UI.overviewSuccessTs > 10)) issues.push("Starea operațională nu mai este proaspătă: " + UI.overviewError);
+      if (UI.healthError && (!UI.healthSuccessTs || now - UI.healthSuccessTs > 10)) issues.push("Diagnosticul sistemului nu mai este proaspăt: " + UI.healthError);
+      if (UI.snapshotError) warnings.push("Datele detaliate nu sunt proaspete: " + UI.snapshotError);
+      const serverTs = finiteNumber(data.server_ts, 0);
+      if (serverTs && now - serverTs > 15) issues.push("Payload-ul operațional este blocat de " + Math.round(now - serverTs) + " secunde.");
+      if (serverTs && serverTs - now > 30) issues.push("Ceasul backend-ului este înaintea interfeței.");
+      if (health.state_recovery_required && !hasCanonicalIncident) issues.push("Recovery este obligatoriu: " + (health.state_recovery_reason || "motiv indisponibil"));
+      if (health.state_persistence_healthy === false) issues.push("Persistența stării nu este sănătoasă.");
+      if (logging.enabled && logging.healthy === false) issues.push("Jurnalul operațional nu este sănătos: " + (logging.reason || "backlog necunoscut"));
+      if (!hasCanonicalIncident && criticalStatuses.indexOf(activeStatus) >= 0) issues.push("Poziția activă este în starea " + activeStatus + ".");
+      if (!hasCanonicalIncident && (active.quantity_reconciliation_required || health.active_trade_reconciliation_required)) issues.push("Cantitatea poziției active necesită reconciliere.");
+      if (!hasCanonicalIncident && /FAILED|UNCERTAIN|RECONCILIATION_REQUIRED|RECONCILE_REQUIRED|UNPROTECTED/.test(protectionState)) {
+        issues.push("Protecția poziției este în starea " + protectionState + ".");
+      }
+      const protectionMode = String(active.runner_protection_mode || "").toUpperCase();
+      if (isTradeActive(active) && /PROTECTION_ACTIVE/.test(protectionState) && /OCO|CORE_RUNNER/.test(protectionMode) && finiteNumber(active.oco_order_list_id, 0) <= 0) {
+        issues.push("Protecția OCO este activă, dar identitatea listei OCO lipsește.");
+      }
+      if (isTradeActive(active) && /PROTECTION_ACTIVE/.test(protectionState) && protectionMode === "LIMIT" && finiteNumber(active.sell_order_id, 0) <= 0) {
+        issues.push("Protecția LIMIT este activă, dar identitatea ordinului SELL lipsește.");
+      }
+      if (active.error && !hasCanonicalIncident) issues.push("Eroare trade activ: " + active.error);
+      if (health.startup_reconcile_last_error && !health.startup_reconciled && !hasCanonicalIncident) issues.push("Startup reconciliation: " + health.startup_reconcile_last_error);
+      if (health.trading_enabled && !health.binance_account_lock_id_configured) issues.push("Account lock Binance lipsește în modul live.");
+      if (UI.health && health.operational === false && !issues.length) issues.push("Backend-ul raportează stare operațională nesigură.");
+
+      if (isTradeActive(active) && finiteNumber(active.buy_price, 0) > 0 && activeStatus !== "BUYING") {
+        const heartbeatTs = finiteNumber(active.last_heartbeat_ts || health.active_trade_last_heartbeat_ts, 0);
+        const staleAfter = Math.max(15, finiteNumber(contract.active_trade_stale_after_sec, 65));
+        if (!heartbeatTs) issues.push("Heartbeat-ul poziției active lipsește.");
+        else if (now - heartbeatTs > staleAfter) issues.push("Heartbeat-ul poziției este vechi de " + Math.round(now - heartbeatTs) + " secunde.");
+        const reconcileTs = finiteNumber(active.last_reconcile_ts || health.active_trade_last_reconcile_ts, 0);
+        if (reconcileTs && now - reconcileTs > staleAfter * 2) warnings.push("Reconcilierea poziției este veche de " + Math.round(now - reconcileTs) + " secunde.");
+      }
+
+      const scanTs = finiteNumber(meta.ts, 0);
+      const scanStaleAfter = Math.max(60, finiteNumber(contract.scan_stale_after_sec, 60));
+      if (scanTs && now - scanTs > scanStaleAfter) warnings.push("Ultimul scan are " + Math.round(now - scanTs) + " secunde.");
+      if (!issues.length && /PENDING|PROTECTION_REQUIRED|PROTECTION_SUBMITTED|PARTIAL_PROTECTION/.test(protectionState)) warnings.push("Protecția este în tranziție: " + protectionState + ".");
+      if (meta.scan_paused) warnings.push("Scanarea este suspendată.");
+      if (finiteNumber(meta.worker_failed_count, 0) > 0) warnings.push(finiteNumber(meta.worker_failed_count, 0) + " worker(e) de scan au eșuat.");
+      if (meta.trade_start_block_reason) warnings.push("Intrările sunt blocate: " + meta.trade_start_block_reason);
+      if (countValue(meta.errors)) warnings.push(countValue(meta.errors) + " erori în ultimul ciclu de scan.");
+      if (finiteNumber(meta.daily_risk_stop_until_ts, 0) > now || finiteNumber(meta.global_risk_stop_until_ts, 0) > now) {
+        warnings.push("Un stop de risc este activ.");
+      }
+      if (equityMode === "RECOVERY_TRADING") warnings.push("Equity este în recuperare; trade-urile rămân permise prin filtrare premium.");
+      if (equityMode === "ENTRY_BLOCKED") warnings.push("Scăderea față de maximul contului a atins pragul pentru BUY.");
+      if (["CAUTION", "DEFENSIVE", "EQUITY_RECOVERY"].includes(adaptiveState)) warnings.push("Adaptive recovery: " + adaptiveState.replace(/_/g, " ") + " · admission temporar mai strict.");
+
+      if (issues.length) return { label: "Recovery", tone: "bad", issues: issues.concat(contractIssues), warnings: warnings };
+      if (contractIssues.length) return { label: "UI incompatibilă", tone: "bad", issues: contractIssues, warnings: warnings };
+      if (!UI.overview || !UI.health) return { label: "Conectare", tone: "info", issues: [], warnings: warnings };
+      if (!health.trading_enabled) return { label: "Safe mode", tone: warnings.length ? "warn" : "info", issues: [], warnings: warnings };
+      if (!health.trading_runtime_ready || !health.startup_reconciled) return { label: "Warm-up", tone: "warn", issues: [], warnings: warnings };
+      if (!marketStreamsHealthy(health.websocket) || !streamHealthy(health.user_data_stream, true)) {
+        warnings.push("Cel puțin un stream live este degradat.");
+      }
+      if ((adaptiveState === "HARD_HALT" || equityMode === "HARD_HALT") && !issues.length) return { label: "Halt risc sever", tone: "bad", issues: [], warnings: warnings };
+      if (equityMode === "ENTRY_BLOCKED") return { label: "BUY blocat · drawdown", tone: "bad", issues: [], warnings: warnings };
+      if (adaptiveState === "DEFENSIVE" && !issues.length && marketStreamsHealthy(health.websocket) && streamHealthy(health.user_data_stream, true)) {
+        return { label: "Recovery defensiv", tone: "warn", issues: [], warnings: warnings };
+      }
+      if (["CAUTION", "EQUITY_RECOVERY"].includes(adaptiveState) && !issues.length && marketStreamsHealthy(health.websocket) && streamHealthy(health.user_data_stream, true)) {
+        return { label: "Recovery selectiv", tone: "warn", issues: [], warnings: warnings };
+      }
+      if (equityMode === "RECOVERY_TRADING" && !issues.length && marketStreamsHealthy(health.websocket) && streamHealthy(health.user_data_stream, true)) {
+        return { label: "Recovery live", tone: "warn", issues: [], warnings: warnings };
+      }
+      if (warnings.length) return { label: "Degradat", tone: "warn", issues: [], warnings: warnings };
+      return { label: "Live", tone: "good", issues: [], warnings: [] };
+    }
+
+    function renderChrome() {
+      const system = systemState();
+      const overall = byId("overallStatus");
+      overall.className = "overall-status tone-" + system.tone;
+      setText("overallStatusText", system.label);
+      setText("headerUpdated", UI.lastSuccessTs ? relativeAge(UI.lastSuccessTs) : "—");
+
+      const banner = byId("criticalBanner");
+      if (system.issues.length) {
+        setText("criticalTitle", system.issues.length > 1 ? system.issues.length + " alerte critice" : "Alertă critică");
+        setText("criticalText", system.issues.slice(0, 3).join(" · "));
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+
+      const data = overviewData();
+      const count = data.scan_stats
+        ? finiteNumber(data.scan_stats.candidate_rows, arrayValue(data.rows).length)
+        : 0;
+      setText("navCandidateCount", String(count));
+    }
+
+    function renderKpis() {
+      const data = overviewData();
+      const meta = objectValue(data.meta);
+      const active = objectValue(data.active_trade);
+      const context = marketContext();
+      const health = objectValue(UI.health);
+      const system = systemState();
+      const candidateCount = finiteNumber(objectValue(data.scan_stats).candidate_rows, arrayValue(data.rows).length);
+      const dailyPnl = finiteNumber(meta.daily_risk_realized_pnl_pct, 0);
+
+      setText("engineValue", system.label);
+      const engineMeta = meta.trade_start_block_reason
+        ? "Blocat: " + String(meta.trade_start_block_reason).replace(/_/g, " ")
+        : (health.trading_enabled ? (health.startup_reconciled ? "Binance reconciliat" : "Reconciliere în curs") : "Ordine live dezactivate");
+      setText("engineMeta", engineMeta);
+      setKpiTone("kpiEngine", system.tone);
+
+      if (isTradeActive(active)) {
+        setText("activeValue", active.base_asset || active.symbol || active.status || "Activ");
+        const activeBuy = finiteNumber(active.buy_price, 0);
+        const activeCurrent = finiteNumber(active.last_seen_price || active.current_signal_price, 0);
+        const validPricing = activeBuy > 0 && activeCurrent > 0;
+        const reportedPnl = active.last_unrealized_pct;
+        const derivedPnl = validPricing ? activeCurrent / activeBuy - 1 : null;
+        const activePnl = reportedPnl === null || reportedPnl === undefined || reportedPnl === "" ? derivedPnl : finiteNumber(reportedPnl, derivedPnl);
+        setText("activeMeta", String(active.status || "—") + (activePnl !== null ? " · " + fmtPct(activePnl, 2, false) : " · preț în reconciliere"));
+        const tradeCritical = active.quantity_reconciliation_required || /FAILED|UNCERTAIN|RECONCILIATION_REQUIRED|RECONCILE_REQUIRED|UNPROTECTED/.test(String(active.protection_state || "").toUpperCase());
+        setKpiTone("kpiTrade", tradeCritical ? "bad" : (activePnl !== null && activePnl >= 0 ? "good" : "warn"));
+      } else {
+        setText("activeValue", "IDLE");
+        setText("activeMeta", "Capital disponibil pentru selecție");
+        setKpiTone("kpiTrade", "info");
+      }
+
+      setText("marketValue", String(context.market_heat || "Necunoscut").replace(/_/g, " "));
+      setText("marketMeta", "30m pozitiv: " + fmtPct(context.positive_30m_ratio, 0, true));
+      const heat = String(context.market_heat || "");
+      setKpiTone("kpiMarket", /cold|risk|distribution/i.test(heat) ? "bad" : (/constructive|hot/i.test(heat) ? "good" : (/mixed|neutral/i.test(heat) ? "warn" : "info")));
+
+      setText("scanValue", candidateCount + (candidateCount === 1 ? " candidat" : " candidați"));
+      const scanProblem = finiteNumber(meta.worker_failed_count, 0) > 0 || countValue(meta.errors) > 0;
+      const scanMeta = meta.trade_start_block_reason
+        ? "Blocat · " + String(meta.trade_start_block_reason).replace(/_/g, " ")
+        : finiteNumber(meta.count_pairs, 0) + " perechi · scan " + relativeAge(meta.ts);
+      setText("scanMeta", scanMeta);
+      setKpiTone("kpiScan", scanProblem ? "bad" : (meta.scan_paused || meta.trade_start_block_reason ? "warn" : "info"));
+
+      setText("riskValue", fmtPct(dailyPnl, 2, false));
+      const riskNow = Date.now() / 1000;
+      const globalRiskActive = finiteNumber(meta.global_risk_stop_until_ts, 0) > riskNow;
+      const dailyRiskActive = finiteNumber(meta.daily_risk_stop_until_ts, 0) > riskNow;
+      const equityMode = String(health.equity_drawdown_mode || meta.equity_drawdown_mode || "NORMAL").toUpperCase();
+      const adaptiveRisk = objectValue(health.adaptive_risk_recovery || meta.adaptive_risk_recovery);
+      const adaptiveState = String(adaptiveRisk.state || meta.adaptive_risk_recovery_state || "NORMAL").toUpperCase();
+      const equityStop = { HARD_HALT: "equity catastrophic hard halt", ENTRY_BLOCKED: "BUY blocat · drawdown" }[equityMode];
+      const riskReason = globalRiskActive ? (meta.global_risk_stop_reason || "global risk guard") : (dailyRiskActive ? (meta.daily_risk_stop_reason || "daily risk guard") : (equityStop || (adaptiveState === "HARD_HALT" ? "adaptive risk hard halt" : "")));
+      const recoveryMeta = ["CAUTION", "DEFENSIVE", "EQUITY_RECOVERY"].includes(adaptiveState)
+        ? adaptiveState.replace(/_/g, " ") + " · " + String(objectValue(adaptiveRisk.market).state || meta.market_stress_state || "market unknown").replace(/_/g, " ") + " · DD " + fmtPct(health.equity_drawdown_pct, 2, true)
+        : (equityMode === "RECOVERY_TRADING" ? "Recovery live · DD " + fmtPct(health.equity_drawdown_pct, 2, true) : "");
+      setText("riskMeta", riskReason ? "STOP · " + String(riskReason).replace(/_/g, " ") : (recoveryMeta || (finiteNumber(meta.daily_risk_closed_trades, 0) + " închise · " + finiteNumber(meta.consecutive_losses, 0) + " pierderi consecutive")));
+      setKpiTone("kpiRisk", riskReason ? "bad" : (["CAUTION", "DEFENSIVE", "EQUITY_RECOVERY"].includes(adaptiveState) || equityMode === "RECOVERY_TRADING" ? "warn" : (dailyPnl > 0 ? "good" : (dailyPnl < 0 ? "bad" : "info"))));
+    }
+
+    function renderActiveTrade() {
+      const data = objectValue(overviewData());
+      const active = objectValue(data.active_trade);
+      const container = byId("activeTradeContent");
+      const dot = byId("activePanelDot");
+      const kicker = byId("activePanelKicker");
+      const detailsButton = byId("activeDetailsButton");
+
+      if (!isTradeActive(active)) {
+        const rows = arrayValue(data.rows).map(objectValue);
+        const scanRows = arrayValue(data.scan_rows).map(objectValue);
+        const top = rows[0] || scanRows.find(function(row) { return row.scan_status === "candidate"; }) || scanRows[0] || {};
+        detailsButton.classList.add("hidden");
+        dot.className = "status-dot dot-info";
+        kicker.textContent = "Scanarea rămâne activă";
+        container.innerHTML =
+          '<div class="idle-layout">' +
+            '<div class="idle-copy">' +
+              '<div class="pill info">IDLE · fără poziție</div>' +
+              '<h2>Capitalul așteaptă o intrare justificată.</h2>' +
+              '<p>TEKEL monitorizează piața și verifică bugetul de risc înaintea unui BUY. Aici apar ordinul de ieșire, PnL-ul și managementul poziției după execuție.</p>' +
+              '<div class="idle-steps">' +
+                '<div class="idle-step"><span>1</span> Detectare</div>' +
+                '<div class="idle-step"><span>2</span> Confirmare live</div>' +
+                '<div class="idle-step"><span>3</span> BUY + protecție</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="top-setup">' +
+              '<div class="top-setup-label">Cel mai avansat setup curent</div>' +
+              '<div class="top-setup-symbol">' + escapeHtml(top.trade_symbol || top.scan_symbol || top.symbol || "Niciun candidat") + '</div>' +
+              '<div class="top-setup-grid">' +
+                '<div>Stare<strong>' + escapeHtml(top.entry_readiness || top.scan_status || top.status || "—") + '</strong></div>' +
+                '<div>Scor<strong>' + escapeHtml(finiteNumber(top.score, 0).toFixed(1)) + '</strong></div>' +
+                '<div>30m<strong class="' + pctClass(top.f30m) + '">' + escapeHtml(fmtPct(top.f30m, 2, true)) + '</strong></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      const buy = finiteNumber(active.buy_price, 0);
+      const current = finiteNumber(active.last_seen_price || active.current_signal_price, 0);
+      const target = finiteNumber(active.target_sell_price, 0);
+      const floor = finiteNumber(active.oco_floor_stop_price || active.oco_floor_limit_price, 0);
+      const validPricing = buy > 0 && current > 0;
+      const currentPct = validPricing ? current / buy - 1 : null;
+      const targetPct = buy > 0 && target > 0 ? target / buy - 1 : null;
+      const floorPct = buy > 0 && floor > 0 ? floor / buy - 1 : null;
+      const railValid = currentPct !== null && targetPct !== null && floorPct !== null && targetPct > floorPct;
+      const railPosition = railValid ? clamp((currentPct - floorPct) / (targetPct - floorPct) * 100, 0, 100) : 50;
+      const buyTs = finiteNumber(active.buy_ts || active.buy_transact_time, 0);
+      const stage = finiteNumber(active.staged_runner_stage, 0);
+      const coverage = exitCoverageLabels(data);
+      const stageLabel = stage > 0 ? "Etapa " + stage : "Protecție standard";
+      const protectionState = String(active.protection_state || "").toUpperCase();
+      const protectionCritical = active.quantity_reconciliation_required || /FAILED|UNCERTAIN|RECONCILIATION_REQUIRED|RECONCILE_REQUIRED|UNPROTECTED/.test(protectionState);
+      const statusTone = protectionCritical ? "bad" : toneFromStatus(active.status);
+      const trailingBips = finiteNumber(active.staged_runner_trailing_delta_bips, 0);
+      const costBasisKnown = finiteNumber(active.staged_runner_cost_basis_last_ts, 0) > 0;
+      const ocoCostBasisLabel = costBasisKnown
+        ? (active.staged_runner_cost_basis_eligible ? "OCO eligibil" : "OCO blocat")
+        : "OCO în așteptare";
+
+      detailsButton.classList.remove("hidden");
+      dot.className = "status-dot dot-" + statusTone;
+      kicker.textContent = buyTs > 0 ? fmtDuration(Date.now() / 1000 - buyTs) + " în poziție" : "Intrare în reconciliere";
+
+      container.innerHTML =
+        '<div class="trade-layout">' +
+          '<div class="trade-hero">' +
+            '<div>' +
+              '<div class="trade-symbol-row"><div class="trade-symbol">' + escapeHtml(active.base_asset || active.symbol || "—") + '</div>' + pill(active.status || "ACTIV", statusTone) + '</div>' +
+              '<div class="trade-pair">' + escapeHtml(active.scan_symbol || "—") + ' ANALIZĂ · ' + escapeHtml(active.symbol || "—") + ' EXECUȚIE</div>' +
+              '<div class="trade-pnl ' + (validPricing ? pctClass(currentPct) : "muted") + '">' + escapeHtml(validPricing ? fmtPct(currentPct, 2, false) : "ÎN AȘTEPTARE") + '</div>' +
+              '<div class="trade-price">' + escapeHtml(validPricing ? fmtPrice(current) : "Preț nereconciliat") + ' <small>' + (validPricing ? "USDC · curent" : "") + '</small></div>' +
+            '</div>' +
+            '<div class="hero-foot">' +
+              '<div class="hero-foot-row"><span>Investit</span><strong>' + escapeHtml(fmtMoney(active.buy_quote_qty)) + '</strong></div>' +
+              '<div class="hero-foot-row"><span>Preț cumpărare</span><strong>' + escapeHtml(buy > 0 ? fmtPrice(buy) + " USDC" : "Nereconciliat") + '</strong></div>' +
+              '<div class="hero-foot-row"><span>Cantitate în ieșirea urmărită</span><strong>' + escapeHtml(fmtQty(coverage.trackedQty)) + '</strong></div>' +
+              '<div class="hero-foot-row"><span>Intrare</span><strong>' + escapeHtml(fmtTs(buyTs, true)) + '</strong></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="trade-detail">' +
+            '<div>' +
+              '<div class="protection-head">' +
+                '<div class="protection-title">' + escapeHtml(coverage.exchange) + ' · ' + escapeHtml(stageLabel) + (trailingBips > 0 ? " · trailing " + escapeHtml(trailingBips.toFixed(0)) + " bips" : "") + '</div>' +
+                '<div class="protection-note">' + escapeHtml(coverage.software) + '</div>' +
+              '</div>' +
+              '<div class="price-rail">' +
+                '<div class="rail-labels">' +
+                  '<span>Floor<strong>' + escapeHtml(floorPct !== null ? fmtPrice(floor) + " · " + fmtPct(floorPct, 2, false) : "nearmat") + '</strong></span>' +
+                  '<span style="text-align:center">Curent<strong class="' + (validPricing ? pctClass(currentPct) : "muted") + '">' + escapeHtml(validPricing ? fmtPct(currentPct, 2, false) : "—") + '</strong></span>' +
+                  '<span style="text-align:right">Target brut<strong>' + escapeHtml(targetPct !== null ? fmtPrice(target) + " · " + fmtPct(targetPct, 2, false) : "neconfirmat") + '</strong></span>' +
+                '</div>' +
+                '<div class="rail-track"><span class="rail-marker" style="left:' + railPosition.toFixed(1) + '%;' + (railValid ? "" : "display:none") + '"></span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="metric-grid">' +
+              metricHtml("MFE", fmtPct(active.max_unrealized_pct, 2, true), pctClass(active.max_unrealized_pct)) +
+              metricHtml("MAE", fmtPct(active.min_unrealized_pct, 2, true), pctClass(active.min_unrealized_pct)) +
+              metricHtml("Target", fmtPrice(target), "") +
+              metricHtml("Floor", floor > 0 ? fmtPrice(floor) : "Neactiv", floor > 0 ? "positive" : "muted") +
+              metricHtml("Mod runner", (active.runner_protection_mode || "—") + " · " + ocoCostBasisLabel, costBasisKnown && !active.staged_runner_cost_basis_eligible ? "warning" : "") +
+              metricHtml("Scor runner", stage ? finiteNumber(active.staged_runner_score, 0).toFixed(1) + " · " + (active.staged_runner_strength || "—") : "În așteptare", "") +
+              metricHtml("Confirmări", stage ? String(finiteNumber(active.staged_runner_confirmation_count, 0)) : "În așteptare", "") +
+              metricHtml("Reconciliere", active.quantity_reconciliation_required ? "Necesară" : "Confirmată", active.quantity_reconciliation_required ? "warning" : "positive") +
+            '</div>' +
+            '<div class="decision-strip">' +
+              '<div class="decision-box">' +
+                '<div class="decision-label">Adaptive Hold</div>' +
+                '<div class="decision-value">' + escapeHtml(active.adaptive_hold_action || "hold") + ' · ' + escapeHtml(active.adaptive_hold_state || "—") + '</div>' +
+                '<div class="decision-meta">' + escapeHtml(active.adaptive_hold_reason || "Motorul continuă evaluarea poziției.") + '</div>' +
+              '</div>' +
+              '<div class="decision-box">' +
+                '<div class="decision-label">Teză post-BUY</div>' +
+                '<div class="decision-value">' + escapeHtml(active.post_buy_thesis_health || "unknown") + '</div>' +
+                '<div class="decision-meta">' + escapeHtml(active.post_buy_thesis_reason || active.runner_reason || active.chosen_reason || "Fără degradare raportată.") + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function metricHtml(label, value, cssClass) {
+      return '<div class="metric"><div class="metric-label">' + escapeHtml(label) + '</div><div class="metric-value ' + escapeHtml(cssClass || "") + '">' + escapeHtml(value) + '</div></div>';
+    }
+
+    function statusRow(name, value, tone) {
+      return '<div class="status-row"><span class="status-dot dot-' + escapeHtml(tone) + '"></span><span class="status-name">' +
+        escapeHtml(name) + '</span><span class="status-value">' + escapeHtml(value) + '</span></div>';
+    }
+
+    function renderSafetySummary() {
+      const health = objectValue(UI.health);
+      const websocket = objectValue(health.websocket);
+      const userData = objectValue(health.user_data_stream);
+      const runtimeGood = Boolean(health.trading_runtime_ready && health.startup_reconciled);
+      const marketGood = marketStreamsHealthy(websocket);
+      const userGood = streamHealthy(userData, true);
+      const active = objectValue(overviewData().active_trade);
+      const persistenceGood = health.state_persistence_healthy !== false && !health.state_recovery_required && !active.quantity_reconciliation_required;
+      const rateRemaining = finiteNumber(health.binance_rate_limit_cooldown_remaining_sec, 0);
+      const payoff = objectValue(health.entry_payoff_feasibility || overviewData().entry_payoff_feasibility);
+      const payoffStatus = String(payoff.status || "UNKNOWN");
+      const payoffText = payoffStatus === "PARTIALLY_FEASIBLE" ? "Selectiv · unele regimuri nu ating pragul"
+        : payoffStatus === "ALL_BRANCHES_INFEASIBLE" ? "Praguri inaccesibile modelului curent"
+        : payoffStatus === "FEASIBLE" ? "Praguri accesibile · confirmări necesare"
+        : "Evaluare indisponibilă";
+
+      byId("safetySummary").innerHTML =
+        '<div class="status-list">' +
+          statusRow("Runtime Binance", health.trading_enabled ? (runtimeGood ? "Pregătit" : "În așteptare") : "Safe mode", health.trading_enabled ? (runtimeGood ? "good" : "warn") : "info") +
+          statusRow("Market WebSocket", marketGood ? "Sănătos" : (websocket.enabled === false ? "Dezactivat" : "Degradat"), marketGood ? "good" : (websocket.enabled === false ? "info" : "warn")) +
+          statusRow("User Data Stream", userGood ? "Conectat" : (userData.enabled === false ? "Dezactivat" : "Degradat"), userGood ? "good" : (userData.enabled === false ? "info" : "warn")) +
+          statusRow("Persistență / recovery", persistenceGood ? "Confirmată" : "Necesită atenție", persistenceGood ? "good" : "bad") +
+          statusRow("Rate limit", rateRemaining > 0 ? Math.ceil(rateRemaining) + " sec cooldown" : "Liber", rateRemaining > 0 ? "warn" : "good") +
+          statusRow("Admitere după costuri", payoffText, payoffStatus === "FEASIBLE" ? "info" : "warn") +
+        '</div>';
+    }
+
+    function renderMarketSummary() {
+      const data = objectValue(overviewData());
+      const meta = objectValue(data.meta);
+      const context = marketContext();
+      const rows = arrayValue(data.rows).map(objectValue);
+      const top = rows[0] || {};
+      byId("marketSummary").innerHTML =
+        '<div class="market-mini">' +
+          marketCell("Heat", String(context.market_heat || "—").replace(/_/g, " "), "") +
+          marketCell("Breadth 30m", fmtPct(context.positive_30m_ratio, 0, true), pctClass(finiteNumber(context.positive_30m_ratio, 0) - .5)) +
+          marketCell("BTC 1h", fmtPct(meta.btc_1h, 2, true), pctClass(meta.btc_1h)) +
+          marketCell("BTC 4h", fmtPct(meta.btc_4h, 2, true), pctClass(meta.btc_4h)) +
+          marketCell("Buy ready", String(context.buy_ready_count || 0), "") +
+          marketCell("Top setup", top.trade_symbol || top.symbol || "—", "info") +
+        '</div>';
+    }
+
+    function marketCell(label, value, cssClass) {
+      return '<div class="market-cell"><div class="market-cell-label">' + escapeHtml(label) + '</div><div class="market-cell-value ' +
+        escapeHtml(cssClass || "") + '">' + escapeHtml(value) + '</div></div>';
+    }
+
+    function renderOverviewHistory() {
+      const history = arrayValue(overviewData().trade_history).map(objectValue);
+      setText("overviewHistoryMeta", history.length ? "Cele mai recente " + Math.min(5, history.length) : "Fără tranzacții");
+      if (!history.length) {
+        byId("overviewHistoryRows").innerHTML = '<tr><td colspan="8"><div class="empty">Istoricul este încă gol.</div></td></tr>';
+        return;
+      }
+      byId("overviewHistoryRows").innerHTML = history.slice(0, 5).map(function(row, index) {
+        const pnl = tradeNetPct(row);
+        const hold = finiteNumber(row.hold_sec, finiteNumber(row.sell_ts, 0) - finiteNumber(row.buy_ts, 0));
+        return '<tr class="clickable" tabindex="0" aria-label="Deschide auditul tranzacției ' + escapeHtml(row.trade_symbol || row.symbol || "") + '" data-detail-kind="overview-trade" data-detail-index="' + index + '">' +
+          '<td class="symbol-cell">' + escapeHtml(row.trade_symbol || row.symbol || "—") + '</td>' +
+          '<td>' + escapeHtml(fmtTs(row.sell_ts, true)) + '</td>' +
+          '<td>' + escapeHtml(fmtDuration(hold)) + '</td>' +
+          '<td class="numeric">' + escapeHtml(fmtPrice(row.buy_price)) + '</td>' +
+          '<td class="numeric">' + escapeHtml(fmtPrice(row.sell_price)) + '</td>' +
+          '<td class="numeric ' + pctClass(pnl) + '">' + escapeHtml(fmtPct(pnl, 2, false)) + '</td>' +
+          '<td class="numeric ' + pctClass(row.max_unrealized_pct) + '">' + escapeHtml(fmtPct(row.max_unrealized_pct, 2, true)) + '</td>' +
+          '<td class="reason-cell">' + escapeHtml(exitReason(row)) + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderOverview() {
+      renderKpis();
+      renderActiveTrade();
+      renderSafetySummary();
+      renderMarketSummary();
+      renderOverviewHistory();
+    }
+
+    function renderMarket() {
+      const data = objectValue(UI.snapshot);
+      const meta = objectValue(data.meta);
+      const stats = objectValue(data.scan_stats);
+      const context = objectValue(stats.market_context);
+      const radar = objectValue(stats.opportunity_radar);
+      const scoreboard = objectValue(stats.movement_research_scoreboard);
+      const opportunity = objectValue(stats.active_opportunity_cost);
+      const movements = arrayValue(stats.top_movements).map(arrayValue);
+      const focus = arrayValue(stats.top_movement_focus).map(arrayValue);
+
+      setText("marketHeroHeat", String(context.market_heat || "—").replace(/_/g, " "));
+      setText("marketHeroBreadth", fmtPct(context.positive_30m_ratio, 0, true));
+      setText("marketHeroBtc", fmtPct(meta.btc_1h, 2, true));
+
+      byId("marketCards").innerHTML =
+        detailCard("Perechi văzute", String(context.pairs_seen || meta.count_pairs || 0), (context.actionable_movement_count || 0) + " mișcări acționabile", "") +
+        detailCard("Pozitive 1h", fmtPct(context.positive_1h_ratio, 1, true), (context.positive_1h_count || 0) + " simboluri", pctClass(finiteNumber(context.positive_1h_ratio, 0) - .5)) +
+        detailCard("Mișcare dominantă", context.dominant_movement_type || "—", context.dominant_focus || "Fără focus", "") +
+        detailCard("Alternative > +1,2%", String(opportunity.opportunities_over_1_2 || 0), (radar.entries || 0) + " intrări în radar", "");
+
+      byId("movementRows").innerHTML = movements.length ? movements.slice(0, 20).map(function(item, index) {
+        const focusItem = arrayValue(focus[index]);
+        return '<tr><td class="symbol-cell">' + escapeHtml(item[0] || "—") + '</td><td class="numeric">' +
+          escapeHtml(item[1] || 0) + '</td><td>' + escapeHtml(focusItem[0] || "—") + '</td></tr>';
+      }).join("") : emptyRow(3, "Nu există o clasificare de mișcare în ultimul scan.");
+
+      const radarRows = arrayValue(radar.top_ran).map(objectValue);
+      setText("radarMeta", (radar.entries || 0) + " intrări · research only");
+      byId("radarRows").innerHTML = radarRows.length ? radarRows.slice(0, 30).map(function(row) {
+        return '<tr><td class="symbol-cell">' + escapeHtml(row.trade_symbol || row.symbol || "—") + '</td><td>' +
+          escapeHtml(row.movement_type || "—") + '</td><td class="numeric ' + pctClass(row.max_drift) + '">' +
+          escapeHtml(fmtPct(row.max_drift, 2, true)) + '</td><td class="numeric ' + pctClass(row.last_drift) + '">' +
+          escapeHtml(fmtPct(row.last_drift, 2, true)) + '</td><td>' + escapeHtml(arrayValue(row.hit_thresholds).join(", ") || "—") + '</td></tr>';
+      }).join("") : emptyRow(5, "Radarul nu are încă observații.");
+
+      const scoreboardRows = arrayValue(scoreboard.rows).map(objectValue);
+      byId("scoreboardRows").innerHTML = scoreboardRows.length ? scoreboardRows.slice(0, 30).map(function(row) {
+        return '<tr><td class="symbol-cell">' + escapeHtml(row.movement_type || "—") + '</td><td class="numeric">' +
+          escapeHtml(row.entries || 0) + '</td><td class="numeric">' + escapeHtml(fmtPct(row.hit_1_2_rate, 0, true)) +
+          '</td><td class="numeric">' + escapeHtml(fmtPct(row.hit_3_5_rate, 0, true)) + '</td><td class="numeric ' +
+          pctClass(row.avg_max_drift) + '">' + escapeHtml(fmtPct(row.avg_max_drift, 2, true)) + '</td><td class="reason-cell">' +
+          escapeHtml(row.next_action || "—") + '</td></tr>';
+      }).join("") : emptyRow(6, "Scoreboard-ul nu are suficiente observații.");
+
+      const opportunityRows = arrayValue(opportunity.top_opportunity_cost).map(objectValue);
+      byId("opportunityRows").innerHTML = opportunityRows.length ? opportunityRows.slice(0, 30).map(function(row) {
+        return '<tr><td class="symbol-cell">' + escapeHtml(row.trade_symbol || row.symbol || "—") + '</td><td>' +
+          escapeHtml(row.movement_type || "—") + '</td><td class="numeric ' + pctClass(row.max_drift) + '">' +
+          escapeHtml(fmtPct(row.max_drift, 2, true)) + '</td><td>' + escapeHtml(arrayValue(row.hit_thresholds).join(", ") || "—") +
+          '</td><td class="reason-cell">' + escapeHtml(row.last_reason || "—") + '</td></tr>';
+      }).join("") : emptyRow(5, "Nu există cost de oportunitate activ.");
+    }
+
+    function detailCard(label, value, meta, cssClass) {
+      return '<div class="detail-card"><div class="detail-card-label">' + escapeHtml(label) + '</div><div class="detail-card-value ' +
+        escapeHtml(cssClass || "") + '">' + escapeHtml(value) + '</div><div class="detail-card-meta">' + escapeHtml(meta) + '</div></div>';
+    }
+
+    function emptyRow(columns, text) {
+      return '<tr><td colspan="' + columns + '"><div class="empty">' + escapeHtml(text) + '</div></td></tr>';
+    }
+
+    function candidateCollections() {
+      const data = objectValue(UI.snapshot);
+      const scanRows = arrayValue(data.scan_rows).map(function(row) { return Object.assign({ _source: "scan" }, objectValue(row)); });
+      const known = new Set(scanRows.map(function(row) { return row.trade_symbol || row.scan_symbol || row.symbol; }));
+      const candidateRows = arrayValue(data.rows).filter(function(row) {
+        return !known.has(row.trade_symbol || row.scan_symbol || row.symbol);
+      }).map(function(row) { return Object.assign({ _source: "candidate" }, objectValue(row)); });
+      const filtered = arrayValue(data.filtered).map(function(row) {
+        return Object.assign({ _source: "filtered", scan_status: "filtered", status: "filtered" }, objectValue(row));
+      });
+      return { live: scanRows.concat(candidateRows), filtered: filtered };
+    }
+
+    function isReadyCandidate(row) {
+      const text = [row.scan_status, row.entry_readiness, row.alert_state, row.status].join(" ").toLowerCase();
+      return text.indexOf("candidate") >= 0 || text.indexOf("buy_ready") >= 0 || text.indexOf("ready") >= 0 || text.indexOf("confirmed") >= 0;
+    }
+
+    function isWatchCandidate(row) {
+      const text = [row.scan_status, row.entry_readiness, row.alert_state, row.status].join(" ").toLowerCase();
+      return text.indexOf("watch") >= 0 || text.indexOf("possible") >= 0 || text.indexOf("armed") >= 0;
+    }
+
+    function candidateState(row) {
+      return row.entry_readiness || row.scan_status || row.alert_state || row.status || "—";
+    }
+
+    function renderCandidates() {
+      const groups = candidateCollections();
+      const ready = groups.live.filter(isReadyCandidate);
+      const watch = groups.live.filter(isWatchCandidate);
+      setText("candidateReadyCount", String(ready.length));
+      setText("candidateWatchCount", String(watch.length));
+      setText("candidateFilteredCount", String(groups.filtered.length));
+
+      let rows = UI.candidateFilter === "filtered" ? groups.filtered : groups.live;
+      if (UI.candidateFilter === "ready") rows = ready;
+      if (UI.candidateFilter === "watch") rows = watch;
+      const query = UI.candidateQuery.trim().toLowerCase();
+      if (query) {
+        rows = rows.filter(function(row) {
+          return [row.symbol, row.scan_symbol, row.trade_symbol, row.status, row.scan_status, row.entry_readiness, row.reason, row.movement_type]
+            .join(" ").toLowerCase().indexOf(query) >= 0;
+        });
+      }
+      UI.renderedCandidates = rows;
+
+      byId("candidateRows").innerHTML = rows.length ? rows.slice(0, 200).map(function(row, index) {
+        const bookTape = [row.liquidity_tier, row.seller_control, row.pair_confirmation].filter(Boolean).join(" · ") || "—";
+        const updated = row.updated_ts || row.ts || row.first_seen_ts;
+        return '<tr class="clickable" tabindex="0" aria-label="Deschide auditul candidatului ' + escapeHtml(row.trade_symbol || row.scan_symbol || row.symbol || "") + '" data-detail-kind="candidate" data-detail-index="' + index + '">' +
+          '<td class="symbol-cell">' + escapeHtml(row.trade_symbol || row.scan_symbol || row.symbol || "—") + '</td>' +
+          '<td>' + pill(candidateState(row), toneFromStatus(candidateState(row))) + '</td>' +
+          '<td>' + escapeHtml(row.movement_type || row.movement_family || "—") + '</td>' +
+          '<td class="numeric">' + escapeHtml(finiteNumber(row.score, 0).toFixed(1)) + '</td>' +
+          '<td class="numeric">' + escapeHtml(fmtPrice(row.last_price)) + '</td>' +
+          '<td class="numeric ' + pctClass(row.f30m) + '">' + escapeHtml(fmtPct(row.f30m, 2, true)) + '</td>' +
+          '<td class="numeric ' + pctClass(row.f1h) + '">' + escapeHtml(fmtPct(row.f1h, 2, true)) + '</td>' +
+          '<td>' + escapeHtml(row.volume_state || row.volume_quality || "—") + '</td>' +
+          '<td class="reason-cell">' + escapeHtml(bookTape) + '</td>' +
+          '<td>' + escapeHtml(fmtTs(updated, true)) + '</td>' +
+          '<td class="reason-cell">' + escapeHtml(row.reason || row.movement_summary || row.movement_next_focus || "—") + '</td>' +
+        '</tr>';
+      }).join("") : emptyRow(11, "Nicio monedă nu corespunde filtrului selectat.");
+    }
+
+    function renderTrades() {
+      const history = arrayValue(objectValue(UI.snapshot).trade_history).map(objectValue);
+      UI.renderedTrades = history;
+      const pnls = history.map(tradeNetPct);
+      const wins = pnls.filter(function(value) { return value > 0; }).length;
+      const total = pnls.reduce(function(sum, value) { return sum + value; }, 0);
+      const average = pnls.length ? total / pnls.length : 0;
+      const avgMfe = history.length ? history.reduce(function(sum, row) { return sum + finiteNumber(row.max_unrealized_pct, 0); }, 0) / history.length : 0;
+      const avgMae = history.length ? history.reduce(function(sum, row) { return sum + finiteNumber(row.min_unrealized_pct, 0); }, 0) / history.length : 0;
+      const feeExact = history.filter(function(row) { return String(row.pnl_data_quality || "").indexOf("EXACT") >= 0; }).length;
+
+      setText("tradeTotal", String(history.length));
+      setText("tradeWinRate", history.length ? (wins / history.length * 100).toFixed(1).replace(".", ",") + "%" : "—");
+      setText("tradeNetTotal", history.length ? fmtPct(total, 2, false) : "—");
+      byId("tradeNetTotal").className = pctClass(total);
+
+      byId("tradeCards").innerHTML =
+        detailCard("PnL mediu net", history.length ? fmtPct(average, 3, false) : "—", "Per tranzacție închisă", pctClass(average)) +
+        detailCard("MFE mediu", history.length ? fmtPct(avgMfe, 2, false) : "—", "Excursie favorabilă maximă", pctClass(avgMfe)) +
+        detailCard("MAE mediu", history.length ? fmtPct(avgMae, 2, false) : "—", "Excursie adversă maximă", pctClass(avgMae)) +
+        detailCard("Accounting exact", history.length ? feeExact + " / " + history.length : "—", "Fill-uri și fee-uri reconciliate", "");
+
+      byId("tradeRows").innerHTML = history.length ? history.slice(0, 300).map(function(row, index) {
+        const pnl = tradeNetPct(row);
+        const hold = finiteNumber(row.hold_sec, finiteNumber(row.sell_ts, 0) - finiteNumber(row.buy_ts, 0));
+        const protection = row.runner_protection_mode || (row.runner_active ? "Runner" : "LIMIT");
+        return '<tr class="clickable" tabindex="0" aria-label="Deschide auditul tranzacției ' + escapeHtml(row.trade_symbol || row.symbol || "") + '" data-detail-kind="trade" data-detail-index="' + index + '">' +
+          '<td class="symbol-cell">' + escapeHtml(row.trade_symbol || row.symbol || "—") + '</td>' +
+          '<td>' + escapeHtml(fmtTs(row.buy_ts, true)) + '</td>' +
+          '<td>' + escapeHtml(fmtTs(row.sell_ts, true)) + '</td>' +
+          '<td>' + escapeHtml(fmtDuration(hold)) + '</td>' +
+          '<td class="numeric">' + escapeHtml(fmtMoney(row.buy_quote_qty)) + '</td>' +
+          '<td class="numeric">' + escapeHtml(fmtMoney(row.sell_quote_qty)) + '</td>' +
+          '<td class="numeric ' + pctClass(pnl) + '">' + escapeHtml(fmtPct(pnl, 3, false)) + '</td>' +
+          '<td class="numeric ' + pctClass(row.max_unrealized_pct) + '">' + escapeHtml(fmtPct(row.max_unrealized_pct, 2, true)) + '</td>' +
+          '<td class="numeric ' + pctClass(row.min_unrealized_pct) + '">' + escapeHtml(fmtPct(row.min_unrealized_pct, 2, true)) + '</td>' +
+          '<td>' + escapeHtml(protection) + '</td>' +
+          '<td class="reason-cell">' + escapeHtml(exitReason(row)) + '</td>' +
+          '<td>' + pill(row.pnl_data_quality || (row.pnl_estimated ? "ESTIMAT" : "—"), row.pnl_estimated ? "warn" : "info") + '</td>' +
+        '</tr>';
+      }).join("") : emptyRow(12, "Istoricul tranzacțiilor este gol.");
+    }
+
+    function systemCard(title, tone, lines) {
+      return '<article class="system-card"><div class="system-card-head"><h3>' + escapeHtml(title) +
+        '</h3><span class="status-dot dot-' + escapeHtml(tone) + '"></span></div><div class="system-lines">' +
+        arrayValue(lines).map(function(line) {
+          return '<div class="system-line"><span>' + escapeHtml(line[0]) + '</span><strong class="' + escapeHtml(line[2] || "") + '">' +
+            escapeHtml(line[1]) + '</strong></div>';
+        }).join("") + '</div></article>';
+    }
+
+    function renderSystem() {
+      const health = objectValue(UI.health);
+      const data = objectValue(UI.snapshot || UI.overview);
+      const meta = objectValue(data.meta);
+      const active = objectValue((UI.overview && UI.overview.active_trade) || data.active_trade);
+      const ws = objectValue(health.websocket);
+      const tape = objectValue(ws.live_tape);
+      const depth = objectValue(ws.live_depth);
+      const uds = objectValue(health.user_data_stream);
+      const logging = objectValue(health.async_logging);
+      const system = systemState();
+      const incident = objectValue(objectValue(UI.overview).operational_incident || health.operational_incident);
+      const reconciliationRequired = Boolean(active.quantity_reconciliation_required || health.active_trade_reconciliation_required);
+      const activeStatusTone = toneFromStatus(active.status || health.active_trade_status);
+      const protectionTone = reconciliationRequired || activeStatusTone === "bad" || /FAILED|UNCERTAIN|RECONCILIATION_REQUIRED|RECONCILE_REQUIRED|UNPROTECTED/.test(String(active.protection_state || health.active_trade_protection_state || "").toUpperCase()) ? "bad" : (isTradeActive(active) ? "good" : "info");
+
+      setText("systemVersion", health.version || meta.app_version || "—");
+      setText("systemRecovery", system.issues.length ? "ATENȚIE" : "Nu");
+      byId("systemRecovery").className = system.issues.length ? "negative" : "positive";
+
+      byId("systemCards").innerHTML =
+        systemCard("Runtime & startup", system.tone, [
+          ["Trading", health.trading_enabled ? "Activ" : "Dezactivat", health.trading_enabled ? "positive" : "info"],
+          ["Runtime ready", health.trading_runtime_ready ? "Da" : "Nu", health.trading_runtime_ready ? "positive" : "warning"],
+          ["Startup reconciled", health.startup_reconciled ? "Da" : "Nu", health.startup_reconciled ? "positive" : "warning"],
+          ["Incident activ", incident.active ? (incident.title || incident.code || "Reconciliere") : "Niciunul", incident.active ? "negative" : ""]
+        ]) +
+        systemCard("Market streams", ws.enabled === false ? "info" : (marketStreamsHealthy(ws) ? "good" : "warn"), [
+          ["Market WS", ws.healthy ? "Sănătos" : (ws.connected ? "Conectat" : "Deconectat"), ws.healthy ? "positive" : "warning"],
+          ["Ultimul mesaj", ws.last_message_age_sec === null || ws.last_message_age_sec === undefined ? "—" : ws.last_message_age_sec + " sec", ""],
+          ["Live tape", tape.healthy ? "Sănătos" : (tape.connected ? "Conectat" : "Degradat"), tape.healthy ? "positive" : "warning"],
+          ["Live depth", depth.healthy ? "Sănătos" : (depth.connected ? "Conectat" : "Degradat"), depth.healthy ? "positive" : "warning"]
+        ]) +
+        systemCard("User Data Stream", uds.enabled === false ? "info" : (streamHealthy(uds, true) ? "good" : "warn"), [
+          ["Conectat", uds.connected ? "Da" : "Nu", uds.connected ? "positive" : "warning"],
+          ["Subscribed", uds.subscribed ? "Da" : "Nu", uds.subscribed ? "positive" : "warning"],
+          ["Ordine urmărite", String(uds.tracked_orders || 0), ""],
+          ["Liste OCO", String(uds.tracked_order_lists || 0), ""]
+        ]) +
+        systemCard("Poziție & protecție", protectionTone, [
+          ["Status", active.status || health.active_trade_status || "IDLE", toneTextClass(toneFromStatus(active.status || health.active_trade_status))],
+          ["Protecție", active.protection_state || health.active_trade_protection_state || "NOT_REQUIRED", protectionTone === "bad" ? "negative" : "positive"],
+          ["Reconciliere qty", reconciliationRequired ? "Necesară" : "Confirmată", reconciliationRequired ? "negative" : "positive"],
+          ["Heartbeat", active.last_heartbeat_ts || health.active_trade_last_heartbeat_ts ? relativeAge(active.last_heartbeat_ts || health.active_trade_last_heartbeat_ts) : "—", ""]
+        ]) +
+        systemCard("Persistență & lock", health.state_persistence_healthy === false ? "bad" : "good", [
+          ["Persistență", health.state_persistence_healthy === false ? "Nesănătoasă" : "Sănătoasă", health.state_persistence_healthy === false ? "negative" : "positive"],
+          ["Recovery", health.state_recovery_required ? "Necesar" : "Nu", health.state_recovery_required ? "negative" : "positive"],
+          ["Account lock", health.binance_account_lock_id_configured ? "Configurat" : "Lipsă", health.binance_account_lock_id_configured ? "positive" : "warning"],
+          ["Instance locks", String(arrayValue(health.runtime_instance_locks).length), ""]
+        ]) +
+        systemCard("Risc & equity", health.equity_data_healthy === false ? "warn" : "good", [
+          ["Equity", fmtMoney(health.last_equity_usdc), ""],
+          ["High watermark", fmtMoney(health.equity_high_watermark_usdc), ""],
+          ["Drawdown", fmtPct(health.equity_drawdown_pct, 2, true), pctClass(health.equity_drawdown_pct)],
+          ["Mod equity", String(health.equity_drawdown_mode || meta.equity_drawdown_mode || "NORMAL").replace(/_/g, " "), ["HARD_HALT", "ENTRY_BLOCKED"].includes(health.equity_drawdown_mode) ? "negative" : (health.equity_drawdown_mode === "RECOVERY_TRADING" ? "warning" : "")],
+          ["Adaptive recovery", String(objectValue(health.adaptive_risk_recovery || meta.adaptive_risk_recovery).state || meta.adaptive_risk_recovery_state || "NORMAL").replace(/_/g, " "), String(objectValue(health.adaptive_risk_recovery || meta.adaptive_risk_recovery).state || "") === "HARD_HALT" ? "negative" : "warning"],
+          ["PnL zi", fmtPct(meta.daily_risk_realized_pnl_pct, 2, true), pctClass(meta.daily_risk_realized_pnl_pct)]
+        ]) +
+        systemCard("Integritate UI/backend", system.issues.length ? "bad" : (system.warnings.length ? "warn" : "good"), [
+          ["Payload", String(objectValue(UI.overview).dashboard_payload_version || "—") + " / " + EXPECTED_DASHBOARD_PAYLOAD_VERSION, arrayValue(UI.contractIssues).length ? "negative" : "positive"],
+          ["Contracte", arrayValue(UI.contractIssues).length ? arrayValue(UI.contractIssues).length + " incompatibile" : "Confirmate", arrayValue(UI.contractIssues).length ? "negative" : "positive"],
+          ["Overview API", UI.overviewSuccessTs ? relativeAge(UI.overviewSuccessTs) : "Niciodată", UI.overviewError ? "warning" : ""],
+          ["Randare", UI.renderError || "Sănătoasă", UI.renderError ? "negative" : "positive"]
+        ]) +
+        systemCard("Admitere după costuri", "info", [
+          ["Model", "Euristic · probabilitate nevalidată", "warning"],
+          ["Limită optimistă de edge net", fmtPct(objectValue(health.entry_payoff_feasibility).net_edge_upper_bound_at_current_cost_pct, 3, true), ""],
+          ["Prag de bază", fmtPct(objectValue(health.entry_payoff_feasibility).canonical_minimum_net_edge_pct, 3), ""],
+          ["Contexte numeric accesibile", String(finiteNumber(objectValue(health.entry_payoff_feasibility).feasible_branch_count, 0)), ""],
+          ["Contexte cu prag inaccesibil", String(finiteNumber(objectValue(health.entry_payoff_feasibility).infeasible_branch_count, 0)), "warning"],
+          ["Condiție", "Spread zero ipotetic; semnalul și riscul se verifică separat", ""]
+        ]) +
+        systemCard("Logging & date", logging.healthy === false ? "bad" : (finiteNumber(logging.queue_ratio, 0) >= .40 ? "warn" : "good"), [
+          ["Async logging", logging.enabled ? "Activ" : "Sincron", ""],
+          ["Queue", String(logging.queue_size || 0) + " / " + String(logging.queue_max_records || 0), ""],
+          ["Stare", logging.healthy === false ? "NESĂNĂTOS" : "Sănătos", logging.healthy === false ? "negative" : "positive"],
+          ["Lag cel mai vechi", finiteNumber(logging.oldest_record_lag_sec, 0).toFixed(1) + " sec", finiteNumber(logging.oldest_record_lag_sec, 0) > finiteNumber(logging.max_lag_sec, 30) ? "negative" : ""],
+          ["Audit prioritar", String(logging.sync_priority_write_count || 0), ""],
+          ["Diagnostic eliminat", String(logging.shed_diagnostic_count || 0), finiteNumber(logging.shed_diagnostic_count, 0) > 0 ? "warning" : ""],
+          ["Dataset research", health.research_dataset_complete === false ? "Incomplet" : "Complet", health.research_dataset_complete === false ? "warning" : "positive"]
+        ]);
+
+      byId("healthRaw").textContent = JSON.stringify(health, null, 2);
+      byId("stateRaw").textContent = JSON.stringify({
+        ui_contract: objectValue(UI.overview).ui_contract || {},
+        contract_issues: arrayValue(UI.contractIssues),
+        system_warnings: arrayValue(system.warnings),
+        meta: meta,
+        scan_stats: objectValue(data.scan_stats),
+        active_trade: active
+      }, null, 2);
+    }
+
+    function renderActiveView() {
+      renderChrome();
+      if (UI.currentView === "overview") renderOverview();
+      if (UI.currentView === "market") renderMarket();
+      if (UI.currentView === "candidates") renderCandidates();
+      if (UI.currentView === "trades") renderTrades();
+      if (UI.currentView === "system") renderSystem();
+    }
+
+    function safelyRenderActiveView() {
+      UI.renderError = "";
+      try {
+        renderActiveView();
+      } catch (error) {
+        UI.renderError = error && error.message ? error.message : String(error || "eroare necunoscută");
+        try { renderChrome(); } catch (ignored) { /* ultima barieră de randare */ }
+      }
+    }
+
+    function setView(view, updateHash) {
+      if (!VIEW_META[view]) view = "overview";
+      UI.currentView = view;
+      document.querySelectorAll("[data-view-panel]").forEach(function(panel) {
+        panel.classList.toggle("active", panel.getAttribute("data-view-panel") === view);
+      });
+      document.querySelectorAll(".nav-button[data-view]").forEach(function(button) {
+        const active = button.getAttribute("data-view") === view;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-current", active ? "page" : "false");
+      });
+      setText("pageTitle", VIEW_META[view][0]);
+      setText("pageSubtitle", VIEW_META[view][1]);
+      if (updateHash !== false && window.location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
+      safelyRenderActiveView();
+      if (view !== "overview" && (!UI.snapshot || Date.now() / 1000 - UI.snapshotSuccessTs > 4)) {
+        if (UI.refreshTimer) window.clearTimeout(UI.refreshTimer);
+        window.setTimeout(refreshData, 0);
+      }
+    }
+
+    function drawerField(label, value, cssClass) {
+      return '<div class="drawer-field"><span>' + escapeHtml(label) + '</span><strong class="' + escapeHtml(cssClass || "") + '">' +
+        escapeHtml(value === undefined || value === null || value === "" ? "—" : value) + '</strong></div>';
+    }
+
+    function drawerSection(title, fields) {
+      return '<section class="drawer-section"><div class="drawer-section-title">' + escapeHtml(title) + '</div><div class="drawer-grid">' +
+        arrayValue(fields).join("") + '</div></section>';
+    }
+
+    function openActiveTradeDrawer() {
+      const active = objectValue(objectValue(overviewData()).active_trade);
+      if (!isTradeActive(active)) return;
+      const buy = finiteNumber(active.buy_price, 0);
+      const current = finiteNumber(active.last_seen_price || active.current_signal_price, 0);
+      const pnl = buy > 0 && current > 0 ? current / buy - 1 : null;
+      const stageDecision = jsonObject(active.staged_runner_decision_json);
+      const runnerPolicy = objectValue(stageDecision.decision);
+      const runnerProbability = runnerPolicy.continuation_probability_source === "heuristic_runner_evidence"
+        ? fmtPct(runnerPolicy.continuation_probability, 1, true) + " · euristică" : "—";
+      const costBasisProfile = jsonObject(active.staged_runner_cost_basis_profile_json);
+      const marketAdmission = jsonObject(active.market_regime_admission_profile_json);
+      const ocoEvent = jsonObject(active.oco_last_event_json);
+      const coverage = exitCoverageLabels(overviewData());
+      const residualQty = finiteNumber(active.residual_base_qty, 0);
+      const protectionState = String(active.protection_state || "—");
+      const reconciliationRequired = Boolean(active.quantity_reconciliation_required);
+
+      setText("drawerTitle", active.base_asset || active.symbol || "Poziție activă");
+      setText("drawerSubtitle", "Audit live: execuție, OCO, runner, Adaptive Hold și recovery");
+      byId("drawerBody").innerHTML =
+        drawerSection("Execuție BUY", [
+          drawerField("Status", active.status),
+          drawerField("Simbol analiză", active.scan_symbol),
+          drawerField("Simbol execuție", active.symbol),
+          drawerField("PnL nerealizat", pnl === null ? "Nereconciliat" : fmtPct(pnl, 3, false), pnl === null ? "warning" : pctClass(pnl)),
+          drawerField("Preț BUY", fmtPrice(active.buy_price)),
+          drawerField("Preț curent", fmtPrice(current)),
+          drawerField("Investit", fmtMoney(active.buy_quote_qty)),
+          drawerField("Cantitate cumpărată", fmtQty(active.buy_qty)),
+          drawerField("Cantitate netă", fmtQty(active.net_buy_qty)),
+          drawerField("Calitate accounting", active.accounting_data_quality || (active.buy_price_estimated ? "ESTIMAT" : "—")),
+          drawerField("Calitate fee BUY", active.buy_fee_quality),
+          drawerField("Fee BUY", fmtMoney(active.buy_fee_usdc)),
+          drawerField("BUY order ID", active.buy_order_id),
+          drawerField("BUY client ID", active.buy_client_order_id),
+          drawerField("Status ordin BUY", active.buy_order_status),
+          drawerField("Timp BUY", fmtTs(active.buy_ts || active.buy_transact_time))
+        ]) +
+        drawerSection("Protecție curentă", [
+          drawerField("Ordine la exchange", coverage.exchange),
+          drawerField("Stop software", coverage.software),
+          drawerField("Stare protecție", protectionState, /FAILED|UNCERTAIN|RECONCILIATION_REQUIRED|RECONCILE_REQUIRED|UNPROTECTED/.test(protectionState.toUpperCase()) ? "negative" : "positive"),
+          drawerField("Motiv protecție", active.protection_reason),
+          drawerField("Cantitate în ieșirea urmărită", fmtQty(coverage.trackedQty)),
+          drawerField("Cantitate reziduală", fmtQty(residualQty), residualQty > 0 ? "warning" : ""),
+          drawerField("Reconciliere cantitate", reconciliationRequired ? "NECESARĂ" : "Confirmată", reconciliationRequired ? "negative" : "positive"),
+          drawerField("Target activ", fmtPrice(active.target_sell_price)),
+          drawerField("Target inițial", fmtPrice(active.original_target_sell_price)),
+          drawerField("Target extins", fmtPrice(active.extended_target_sell_price)),
+          drawerField("Floor stop", fmtPrice(active.oco_floor_stop_price)),
+          drawerField("Floor limit", fmtPrice(active.oco_floor_limit_price)),
+          drawerField("Ultima schimbare", fmtTs(active.protection_last_ts))
+        ]) +
+        drawerSection("OCO și ordine", [
+          drawerField("OCO list ID", active.oco_order_list_id),
+          drawerField("OCO client list ID", active.oco_list_client_order_id),
+          drawerField("Target order ID", active.oco_target_order_id),
+          drawerField("Target client ID", active.oco_target_client_order_id),
+          drawerField("Floor order ID", active.oco_floor_order_id),
+          drawerField("Floor client ID", active.oco_floor_client_order_id),
+          drawerField("Sell order ID", active.sell_order_id),
+          drawerField("Sell client ID", active.sell_client_order_id),
+          drawerField("Sell status", active.sell_order_status),
+          drawerField("Ultimul eveniment OCO", ocoEvent.event_type || ocoEvent.execution_type || ocoEvent.status || "—")
+        ]) +
+        drawerSection("Staged OCO / runner", [
+          drawerField("Stare", active.staged_runner_state),
+          drawerField("Etapă", active.staged_runner_stage),
+          drawerField("Scor", active.staged_runner_score),
+          drawerField("Forță", active.staged_runner_strength),
+          drawerField("Bază cost OCO", finiteNumber(active.staged_runner_cost_basis_last_ts, 0) > 0 ? (active.staged_runner_cost_basis_eligible ? "ELIGIBILĂ" : "BLOCATĂ") : "În așteptare", finiteNumber(active.staged_runner_cost_basis_last_ts, 0) > 0 && !active.staged_runner_cost_basis_eligible ? "warning" : "positive"),
+          drawerField("Motiv bază cost", active.staged_runner_cost_basis_reason || costBasisProfile.reason),
+          drawerField("Verificare bază cost", fmtTs(active.staged_runner_cost_basis_last_ts)),
+          drawerField("Sursă evaluare fee", arrayValue(costBasisProfile.trusted_valuation_sources).join(", ") || "—"),
+          drawerField("Confirmări", active.staged_runner_confirmation_count),
+          drawerField("Trailing efectiv", finiteNumber(active.staged_runner_trailing_delta_bips, 0) > 0 ? finiteNumber(active.staged_runner_trailing_delta_bips, 0).toFixed(0) + " bips" : "Stop fix"),
+          drawerField("Trailing cerut", finiteNumber(active.staged_runner_trailing_requested_bips, 0) > 0 ? finiteNumber(active.staged_runner_trailing_requested_bips, 0).toFixed(0) + " bips" : "—"),
+          drawerField("Maxim sigur", finiteNumber(active.staged_runner_trailing_max_safe_bips, 0) > 0 ? finiteNumber(active.staged_runner_trailing_max_safe_bips, 0).toFixed(0) + " bips" : "—"),
+          drawerField("Decizie trailing", active.staged_runner_trailing_reason || "Neevaluat"),
+          drawerField("Floor high-water", fmtPct(active.staged_runner_floor_high_water_pct, 2, true)),
+          drawerField("Ultima evaluare", fmtTs(active.staged_runner_last_eval_ts)),
+          drawerField("Ultima tranziție", fmtTs(active.staged_runner_last_transition_ts)),
+          drawerField("Secvență tranziție", active.staged_runner_transition_sequence),
+          drawerField("Decizie", runnerPolicy.action || stageDecision.action ||
+            (typeof stageDecision.decision === "string" ? stageDecision.decision : "") || stageDecision.reason || "—"),
+          drawerField("Motiv decizie", arrayValue(runnerPolicy.reasons).join(", ")),
+          drawerField("Probabilitate continuare", runnerProbability),
+          drawerField("Prag avantaj OCO", fmtPct(stageDecision.minimum_incremental_edge_pct, 3, true)),
+          drawerField("Runner activ", active.runner_active ? "Da" : "Nu"),
+          drawerField("Floor armat", active.runner_floor_armed ? "Da" : "Nu"),
+          drawerField("Floor declanșat", active.runner_floor_exit_triggered ? "Da" : "Nu")
+        ]) +
+        drawerSection("Regim la intrare", [
+          drawerField("Stare piață", marketAdmission.market_state || objectValue(marketAdmission.market).state),
+          drawerField("Heat", marketAdmission.market_heat || objectValue(marketAdmission.market).market_heat),
+          drawerField("Lider relativ", marketAdmission.relative_strength_leader === true ? "Da" : (marketAdmission.relative_strength_leader === false ? "Nu" : "—")),
+          drawerField("Confirmare tape + book", marketAdmission.strong_live_confirmation === true ? "Da" : (marketAdmission.strong_live_confirmation === false ? "Nu" : "—")),
+          drawerField("Edge net", fmtPct(marketAdmission.net_expectancy_pct, 3, true)),
+          drawerField("Edge minim", fmtPct(marketAdmission.required_net_edge_pct, 3, true)),
+          drawerField("Probabilitate", fmtPct(marketAdmission.probability_tp_before_invalidation, 1, true)),
+          drawerField("Prag probabilitate", fmtPct(marketAdmission.required_probability, 1, true))
+        ]) +
+        drawerSection("Split core / runner", [
+          drawerField("Core order ID", active.runner_core_order_id),
+          drawerField("Core client ID", active.runner_core_client_order_id),
+          drawerField("Core cantitate", fmtQty(active.runner_core_qty)),
+          drawerField("Core target", fmtPrice(active.runner_core_target_price)),
+          drawerField("Core status", active.runner_core_status),
+          drawerField("Runner cantitate", fmtQty(active.runner_leg_qty))
+        ]) +
+        drawerSection("Adaptive Hold", [
+          drawerField("Acțiune", active.adaptive_hold_action),
+          drawerField("Stare", active.adaptive_hold_state),
+          drawerField("Motiv", active.adaptive_hold_reason),
+          drawerField("Orizont recomandat", fmtDuration(active.adaptive_hold_recommended_horizon_sec)),
+          drawerField("Probabilitate target", fmtPct(active.adaptive_hold_target_probability, 1, true)),
+          drawerField("Probabilitate recovery", fmtPct(active.adaptive_hold_recovery_probability, 1, true)),
+          drawerField("Sănătate structurală", active.adaptive_hold_structural_health),
+          drawerField("Atribuire piață", active.adaptive_hold_market_attribution),
+          drawerField("Actualizat", fmtTs(active.adaptive_hold_updated_ts)),
+          drawerField("Teză post-BUY", active.post_buy_thesis_health),
+          drawerField("Motiv teză", active.post_buy_thesis_reason || active.runner_reason || active.chosen_reason),
+          drawerField("Teză actualizată", fmtTs(active.post_buy_thesis_updated_ts))
+        ]) +
+        drawerSection("Freshness & recovery", [
+          drawerField("Heartbeat", fmtTs(active.last_heartbeat_ts) + " · " + relativeAge(active.last_heartbeat_ts)),
+          drawerField("Ultima reconciliere", fmtTs(active.last_reconcile_ts) + " · " + relativeAge(active.last_reconcile_ts)),
+          drawerField("Poziție recuperată", active.recovered_position ? "Da" : "Nu"),
+          drawerField("Eroare", active.error || "Niciuna", active.error ? "negative" : "")
+        ]) +
+        '<details class="raw-details"><summary>Proiecția live completă</summary><pre class="raw">' + escapeHtml(JSON.stringify(active, null, 2)) + '</pre></details>';
+      openDrawer();
+    }
+
+    function openCandidateDrawer(row) {
+      if (!row) return;
+      const title = row.trade_symbol || row.scan_symbol || row.symbol || "Candidat";
+      setText("drawerTitle", title);
+      setText("drawerSubtitle", "Auditul setup-ului și al pipeline-ului");
+      byId("drawerBody").innerHTML =
+        drawerSection("Decizie", [
+          drawerField("Stare", candidateState(row)),
+          drawerField("Scan status", row.scan_status),
+          drawerField("Alert state", row.alert_state),
+          drawerField("Entry readiness", row.entry_readiness),
+          drawerField("Scor", finiteNumber(row.score, 0).toFixed(2)),
+          drawerField("Mișcare", row.movement_type || row.movement_family)
+        ]) +
+        drawerSection("Preț și impuls", [
+          drawerField("Preț USDC", fmtPrice(row.last_price)),
+          drawerField("24h", fmtPct(row.change_24h, 2, true), pctClass(row.change_24h)),
+          drawerField("30m", fmtPct(row.f30m, 2, true), pctClass(row.f30m)),
+          drawerField("1h", fmtPct(row.f1h, 2, true), pctClass(row.f1h)),
+          drawerField("Vol ratio", finiteNumber(row.vol_ratio, 0).toFixed(2)),
+          drawerField("Vol USDC 24h", fmtCompact(row.trade_qv24h))
+        ]) +
+        drawerSection("Confirmări live", [
+          drawerField("Pair confirmation", row.pair_confirmation),
+          drawerField("Seller control", row.seller_control),
+          drawerField("Liquidity", row.liquidity_tier),
+          drawerField("Execution participation", row.execution_participation),
+          drawerField("Fake-bounce risk", row.fake_bounce_risk),
+          drawerField("Fază", row.detection_phase)
+        ]) +
+        drawerSection("Explicație", [
+          drawerField("Motiv", row.reason || row.movement_summary),
+          drawerField("Next focus", row.movement_next_focus),
+          drawerField("Actualizat", fmtTs(row.updated_ts || row.ts))
+        ]) +
+        '<details class="raw-details"><summary>Payload complet</summary><pre class="raw">' + escapeHtml(JSON.stringify(row, null, 2)) + '</pre></details>';
+      openDrawer();
+    }
+
+    function openTradeDrawer(row) {
+      if (!row) return;
+      const pnl = tradeNetPct(row);
+      const hold = finiteNumber(row.hold_sec, finiteNumber(row.sell_ts, 0) - finiteNumber(row.buy_ts, 0));
+      setText("drawerTitle", row.trade_symbol || row.symbol || "Tranzacție");
+      setText("drawerSubtitle", "Execuție, rezultat și context de ieșire");
+      byId("drawerBody").innerHTML =
+        drawerSection("Rezultat", [
+          drawerField("PnL net", fmtPct(pnl, 3, false), pctClass(pnl)),
+          drawerField("PnL brut", fmtPct(row.gross_pnl_pct !== undefined ? row.gross_pnl_pct : row.pnl_pct_vs_buy, 3, true), pctClass(row.gross_pnl_pct)),
+          drawerField("MFE", fmtPct(row.max_unrealized_pct, 2, true), pctClass(row.max_unrealized_pct)),
+          drawerField("MAE", fmtPct(row.min_unrealized_pct, 2, true), pctClass(row.min_unrealized_pct)),
+          drawerField("Durată", fmtDuration(hold)),
+          drawerField("Calitate PnL", row.pnl_data_quality || (row.pnl_estimated ? "ESTIMAT" : "—"))
+        ]) +
+        drawerSection("Execuție", [
+          drawerField("Buy", fmtTs(row.buy_ts)),
+          drawerField("Preț buy", fmtPrice(row.buy_price)),
+          drawerField("Sell", fmtTs(row.sell_ts)),
+          drawerField("Preț sell", fmtPrice(row.sell_price)),
+          drawerField("Investit", fmtMoney(row.buy_quote_qty)),
+          drawerField("Încasat", fmtMoney(row.sell_quote_qty))
+        ]) +
+        drawerSection("Protecție și ieșire", [
+          drawerField("Mod runner", row.runner_protection_mode || (row.runner_active ? "Runner" : "LIMIT")),
+          drawerField("Runner activ", row.runner_active ? "Da" : "Nu"),
+          drawerField("Floor armat", row.runner_floor_armed ? "Da" : "Nu"),
+          drawerField("Floor declanșat", row.runner_floor_exit_triggered ? "Da" : "Nu"),
+          drawerField("Motiv ieșire", exitReason(row)),
+          drawerField("Status terminal", row.sell_terminal_order_status || row.status)
+        ]) +
+        drawerSection("Context", [
+          drawerField("Mișcare", row.movement_type || row.movement_family),
+          drawerField("Teză post-BUY", row.post_buy_thesis_health),
+          drawerField("Risc drawdown", row.entry_drawdown_risk),
+          drawerField("Decision trace", row.decision_trace_id)
+        ]) +
+        '<details class="raw-details"><summary>Payload complet</summary><pre class="raw">' + escapeHtml(JSON.stringify(row, null, 2)) + '</pre></details>';
+      openDrawer();
+    }
+
+    function openDrawer() {
+      const backdrop = byId("drawerBackdrop");
+      if (!backdrop.classList.contains("open")) UI.drawerReturnFocus = document.activeElement;
+      const appShell = document.querySelector(".app-shell");
+      if (appShell) appShell.setAttribute("inert", "");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      byId("drawerClose").focus();
+    }
+
+    function closeDrawer() {
+      const backdrop = byId("drawerBackdrop");
+      if (!backdrop.classList.contains("open")) return;
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      const appShell = document.querySelector(".app-shell");
+      if (appShell) appShell.removeAttribute("inert");
+      const returnFocus = UI.drawerReturnFocus;
+      UI.drawerReturnFocus = null;
+      if (returnFocus && returnFocus.isConnected && typeof returnFocus.focus === "function") returnFocus.focus();
+    }
+
+    async function fetchJson(url) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(function() { controller.abort(); }, 6000);
+      try {
+        const response = await fetch(url, { cache: "no-store", signal: controller.signal, headers: { "Accept": "application/json" } });
+        if (!response.ok) throw new Error(url + " a răspuns HTTP " + response.status);
+        return await response.json();
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    async function refreshData() {
+      if (UI.refreshInFlight) return;
+      UI.refreshInFlight = true;
+      UI.lastAttemptTs = Date.now() / 1000;
+      const refreshButton = byId("refreshButton");
+      if (refreshButton) refreshButton.classList.add("loading");
+      try {
+        const now = Date.now() / 1000;
+        const requests = [
+          { key: "overview", promise: fetchJson("/api/ui/overview") },
+          { key: "health", promise: fetchJson("/api/health") }
+        ];
+        if (UI.currentView !== "overview" && (!UI.snapshot || now - UI.snapshotSuccessTs > 4)) {
+          requests.push({ key: "snapshot", promise: fetchJson("/api/state") });
+        }
+        const results = await Promise.allSettled(requests.map(function(item) { return item.promise; }));
+        const errors = [];
+        results.forEach(function(result, index) {
+          const key = requests[index].key;
+          const successTs = Date.now() / 1000;
+          const fallbackError = key === "overview" ? "api/ui/overview indisponibil" : (key === "health" ? "api/health indisponibil" : "api/state indisponibil");
+          if (result.status === "fulfilled") {
+            if (key === "overview") {
+              UI.overview = objectValue(result.value);
+              UI.overviewSuccessTs = successTs;
+              UI.overviewError = "";
+            }
+            if (key === "health") {
+              UI.health = objectValue(result.value);
+              UI.healthSuccessTs = successTs;
+              UI.healthError = "";
+            }
+            if (key === "snapshot") {
+              UI.snapshot = objectValue(result.value);
+              UI.snapshotSuccessTs = successTs;
+              UI.snapshotError = "";
+            }
+          } else {
+            const message = result.reason && result.reason.message ? result.reason.message : fallbackError;
+            errors.push(message);
+            if (key === "overview") UI.overviewError = message;
+            if (key === "health") UI.healthError = message;
+            if (key === "snapshot") UI.snapshotError = message;
+          }
+        });
+        if (UI.overviewSuccessTs && UI.healthSuccessTs) UI.lastSuccessTs = Math.min(UI.overviewSuccessTs, UI.healthSuccessTs);
+        else UI.lastSuccessTs = Math.max(UI.overviewSuccessTs, UI.healthSuccessTs);
+        UI.lastError = errors.join(" · ");
+        UI.contractIssues = validateContracts();
+      } catch (error) {
+        UI.lastError = error && error.message ? error.message : String(error || "actualizare eșuată");
+        UI.overviewError = UI.overviewError || UI.lastError;
+      } finally {
+        UI.refreshInFlight = false;
+        if (refreshButton) refreshButton.classList.remove("loading");
+        safelyRenderActiveView();
+        scheduleRefresh();
+      }
+    }
+
+    function scheduleRefresh() {
+      if (UI.refreshTimer) window.clearTimeout(UI.refreshTimer);
+      const interval = document.hidden ? 10000 : (UI.currentView === "overview" ? 2000 : 3000);
+      UI.refreshTimer = window.setTimeout(refreshData, interval);
+    }
+
+    document.querySelectorAll(".nav-button[data-view]").forEach(function(button) {
+      button.addEventListener("click", function() { setView(button.getAttribute("data-view")); });
+    });
+
+    document.querySelectorAll("[data-open-view]").forEach(function(button) {
+      button.addEventListener("click", function() { setView(button.getAttribute("data-open-view")); });
+    });
+
+    document.querySelectorAll("[data-candidate-filter]").forEach(function(button) {
+      button.addEventListener("click", function() {
+        UI.candidateFilter = button.getAttribute("data-candidate-filter") || "all";
+        document.querySelectorAll("[data-candidate-filter]").forEach(function(item) {
+          item.classList.toggle("active", item === button);
+        });
+        renderCandidates();
+      });
+    });
+
+    byId("candidateSearch").addEventListener("input", function(event) {
+      UI.candidateQuery = event.target.value || "";
+      renderCandidates();
+    });
+
+    function openDetailRow(row) {
+      if (!row) return;
+      const index = Number(row.getAttribute("data-detail-index"));
+      const kind = row.getAttribute("data-detail-kind");
+      if (kind === "candidate") openCandidateDrawer(UI.renderedCandidates[index]);
+      if (kind === "trade") openTradeDrawer(UI.renderedTrades[index]);
+      if (kind === "overview-trade") openTradeDrawer(arrayValue(overviewData().trade_history)[index]);
+    }
+
+    document.addEventListener("click", function(event) {
+      openDetailRow(event.target.closest("[data-detail-kind]"));
+    });
+
+    byId("activeDetailsButton").addEventListener("click", openActiveTradeDrawer);
+    byId("drawerClose").addEventListener("click", closeDrawer);
+    byId("drawerBackdrop").addEventListener("click", function(event) {
+      if (event.target === byId("drawerBackdrop")) closeDrawer();
+    });
+    document.addEventListener("keydown", function(event) {
+      const detailRow = event.target.closest && event.target.closest("[data-detail-kind]");
+      if (detailRow && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openDetailRow(detailRow);
+        return;
+      }
+      const backdrop = byId("drawerBackdrop");
+      if (event.key === "Escape" && backdrop.classList.contains("open")) {
+        event.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (event.key === "Tab" && backdrop.classList.contains("open")) {
+        const focusable = Array.from(backdrop.querySelectorAll('button:not([disabled]), summary, [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    byId("refreshButton").addEventListener("click", function() {
+      if (UI.refreshTimer) window.clearTimeout(UI.refreshTimer);
+      refreshData();
+    });
+
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) refreshData();
+      else scheduleRefresh();
+    });
+
+    window.addEventListener("hashchange", function() {
+      setView(window.location.hash.replace("#", "") || "overview", false);
+    });
+
+    window.setInterval(renderChrome, 1000);
+    setView(window.location.hash.replace("#", "") || "overview", false);
+    refreshData();
+  </script>
+</body>
+</html>
