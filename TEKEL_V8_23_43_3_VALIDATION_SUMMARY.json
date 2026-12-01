@@ -1,0 +1,21 @@
+{
+  "version": "TEKEL_V8_23_43_3_TRADE_CONTRACT_AUDIT_FIX",
+  "baseline": "TEKEL_V8_23_43_2_RESPONSIVE_ENTRY_DECISION",
+  "functional_tests": {
+    "passed": 680,
+    "failed": 0,
+    "modules": 45,
+    "new_tests": 16,
+    "network_attempts": 0
+  },
+  "compile_sources": 85,
+  "static_issues": 0,
+  "ui_dom_scenarios": 13,
+  "full_release_gate": "FAIL_DEPENDENCY_LOCK_MISMATCH",
+  "pyright": "NOT_RUN_NOT_INSTALLED",
+  "strategy_profitability": "NEEDS_VALIDATION",
+  "early_exit_F2": "INCONCLUSIVE_NOT_ACTIVATED",
+  "deployed": false,
+  "live_orders_sent": 0,
+  "exact_archive_validation": "External delivery report produced after packaging"
+}

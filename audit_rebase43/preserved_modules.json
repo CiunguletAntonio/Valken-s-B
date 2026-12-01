@@ -1,0 +1,50 @@
+[
+  {
+    "file": "detection_intelligence.py",
+    "sha256": "572b3af920807f511e049ac8425614725eb7ed9a24e03a36df3982d5a2d3b55f"
+  },
+  {
+    "file": "tekel_lifecycle_gate.py",
+    "sha256": "69e3b7c59efae62fda3175a9ef93a38723f8fdbff610d31c508ad756dc5e48ea"
+  },
+  {
+    "file": "tekel_unified_decision.py",
+    "sha256": "e999e7a6d43f7801ff8f76854793dd91873e1b037c7510b172dfa30e5f356945"
+  },
+  {
+    "file": "tekel_execution_accounting.py",
+    "sha256": "3ec281877238186cfce588af085887d14fc301fd5db8eee30c765fcfcf99d75e"
+  },
+  {
+    "file": "tekel_staged_profit_runner.py",
+    "sha256": "1af9c26082733b219fa4ce13dd4aab24f6713ccb302f02cc153749de6771d266"
+  },
+  {
+    "file": "tekel_paper_engine.py",
+    "sha256": "b36a904465afa807d9ec283fed107d3993b76fdb44b569ba8db5d6cbaf824ad0"
+  },
+  {
+    "file": "tekel_state_schema.py",
+    "sha256": "16923bfdfaa05e0cd70ceb82194f4bb6df62b22a9c8ecec2bc89bc10ea9092cf"
+  },
+  {
+    "file": "tekel_adaptive_risk_recovery.py",
+    "sha256": "77c6aa4ac9d29450a34227da698e47ad840fdddc07e4a57011bef65099c4f0c3"
+  },
+  {
+    "file": "market_stream.py",
+    "sha256": "1819853097ce3c2c1b5db17ceb77a15ba0b65c163f904f28355cc653c16403ed"
+  },
+  {
+    "file": "user_data_stream.py",
+    "sha256": "4c9dc07116e8b4f588a08cd2e910cf1501a9ba1cce74f8c7bb63c1d75d22b542"
+  },
+  {
+    "file": "tekel_binance_order_safety.py",
+    "sha256": "2598092931bc0c8b896ffd4ce3598d7d74c92ed7717dfdd96f707601407aa84d"
+  },
+  {
+    "file": "tekel_expectancy_calibration.py",
+    "sha256": "99d9ac086f23da39288107e7f019e6ff2d78ac3a3a87a4b7787e1a505246887d"
+  }
+]

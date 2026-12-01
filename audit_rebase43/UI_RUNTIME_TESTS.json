@@ -1,0 +1,16 @@
+[
+  {
+    "fixture": "ui_fixture.json",
+    "exit": 0,
+    "output": [
+      "{\"tekel_v82324_ui_runtime_check\":\"ok\",\"fetches\":5,\"schedules\":8,\"scenarios\":13,\"real_backend_fixture\":true}"
+    ]
+  },
+  {
+    "fixture": "ui_future_geometry_fixture.json",
+    "exit": 0,
+    "output": [
+      "{\"tekel_v82324_ui_runtime_check\":\"ok\",\"fetches\":5,\"schedules\":8,\"scenarios\":13,\"real_backend_fixture\":true}"
+    ]
+  }
+]

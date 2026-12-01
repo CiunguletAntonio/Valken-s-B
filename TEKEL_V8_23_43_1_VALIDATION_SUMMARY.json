@@ -1,0 +1,402 @@
+{
+  "release": "TEKEL_V8_23_43_1_BASELINE_UI_CONTRACT_FIX",
+  "baseline_zip_sha256": "e197552572e47b1cf2e96903651fc909cfc067d6dcf9aca886cef80166a93218",
+  "tests": {
+    "modules": [
+      {
+        "module": "tekel_replay_tests",
+        "passed": 1,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 1
+      },
+      {
+        "module": "tekel_runtime_guard_tests",
+        "passed": 1,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 1
+      },
+      {
+        "module": "tekel_v82310_instance_stream_logging_tests",
+        "passed": 18,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 18
+      },
+      {
+        "module": "tekel_v82311_validation_filter_tests",
+        "passed": 19,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 19
+      },
+      {
+        "module": "tekel_v82312_detection_lifecycle_tests",
+        "passed": 25,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 25
+      },
+      {
+        "module": "tekel_v82312_single_slot_scan_depth_tests",
+        "passed": 14,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 14
+      },
+      {
+        "module": "tekel_v82313_live_admission_reliability_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82314_fixed_allocation_tests",
+        "passed": 6,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 6
+      },
+      {
+        "module": "tekel_v82315_adaptive_hold_tests",
+        "passed": 21,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 21
+      },
+      {
+        "module": "tekel_v82316_false_negative_pipeline_tests",
+        "passed": 8,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 8
+      },
+      {
+        "module": "tekel_v82317_execution_recovery_tests",
+        "passed": 18,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 18
+      },
+      {
+        "module": "tekel_v82318_residual_safety_tests",
+        "passed": 34,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 34
+      },
+      {
+        "module": "tekel_v82319_validation_stream_state_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v8231_safety_integration_tests",
+        "passed": 20,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 20
+      },
+      {
+        "module": "tekel_v82320_live_endpoint_preflight_tests",
+        "passed": 12,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 12
+      },
+      {
+        "module": "tekel_v82321_null_safety_contract_tests",
+        "passed": 19,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 19
+      },
+      {
+        "module": "tekel_v82322_staged_oco_runner_tests",
+        "passed": 24,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 24
+      },
+      {
+        "module": "tekel_v82323_command_center_ui_tests",
+        "passed": 24,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 24
+      },
+      {
+        "module": "tekel_v82324_ui_integration_tests",
+        "passed": 29,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 29
+      },
+      {
+        "module": "tekel_v82325_protection_stream_tests",
+        "passed": 6,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 6
+      },
+      {
+        "module": "tekel_v82326_equity_recovery_tests",
+        "passed": 8,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 8
+      },
+      {
+        "module": "tekel_v82327_adaptive_risk_recovery_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82328_final_integration_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82329_live_configuration_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82329_oco_fee_regime_payoff_tests",
+        "passed": 13,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 13
+      },
+      {
+        "module": "tekel_v8232_execution_reliability_tests",
+        "passed": 99,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 99
+      },
+      {
+        "module": "tekel_v82330_live_incident_integration_tests",
+        "passed": 17,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 17
+      },
+      {
+        "module": "tekel_v82332_execution_truth_profit_exit_tests",
+        "passed": 14,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 14
+      },
+      {
+        "module": "tekel_v82333_exact_oco_ui_runtime_tests",
+        "passed": 12,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 12
+      },
+      {
+        "module": "tekel_v82334_recovery_quantity_ui_tests",
+        "passed": 7,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 7
+      },
+      {
+        "module": "tekel_v82336_release_state_isolation_tests",
+        "passed": 7,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 7
+      },
+      {
+        "module": "tekel_v82338_architecture_phase1_tests",
+        "passed": 8,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 8
+      },
+      {
+        "module": "tekel_v82339_shadow_gate_state_ownership_tests",
+        "passed": 10,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 10
+      },
+      {
+        "module": "tekel_v82340_full_funnel_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82341_market_context_depth_funnel_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      },
+      {
+        "module": "tekel_v82342_execution_order_authority_tests",
+        "passed": 12,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 12
+      },
+      {
+        "module": "tekel_v82343_1_baseline_ui_tests",
+        "passed": 10,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 10
+      },
+      {
+        "module": "tekel_v82343_structural_entry_authority_tests",
+        "passed": 8,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 8
+      },
+      {
+        "module": "tekel_v8236_startup_recovery_tests",
+        "passed": 6,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 6
+      },
+      {
+        "module": "tekel_v8237_finalization_ownership_risk_tests",
+        "passed": 12,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 12
+      },
+      {
+        "module": "tekel_v8238_log_integrity_stream_tests",
+        "passed": 15,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 15
+      },
+      {
+        "module": "tekel_v8239_stream_epoch_research_durability_tests",
+        "passed": 19,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 19
+      },
+      {
+        "module": "tekel_v823_decision_tests",
+        "passed": 9,
+        "failed": 0,
+        "exit": 0,
+        "discovered": 9
+      }
+    ],
+    "passed": 648,
+    "failed": 0,
+    "network_attempts": 0
+  },
+  "new_tests": 10,
+  "compile": {
+    "files": 82,
+    "exit": 0,
+    "bytecode_written": false
+  },
+  "static": {
+    "issues": 0,
+    "exit": 0
+  },
+  "javascript_dom_harness": [
+    {
+      "fixture": "ui_fixture.json",
+      "exit": 0,
+      "output": [
+        "{\"tekel_v82324_ui_runtime_check\":\"ok\",\"fetches\":5,\"schedules\":8,\"scenarios\":13,\"real_backend_fixture\":true}"
+      ]
+    },
+    {
+      "fixture": "ui_future_geometry_fixture.json",
+      "exit": 0,
+      "output": [
+        "{\"tekel_v82324_ui_runtime_check\":\"ok\",\"fetches\":5,\"schedules\":8,\"scenarios\":13,\"real_backend_fixture\":true}"
+      ]
+    }
+  ],
+  "checks": {
+    "shell": [
+      {
+        "file": "collect_audit_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "run_botafin_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "run_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "setup_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "start_live_canary_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "start_live_mac.sh",
+        "exit": 0
+      },
+      {
+        "file": "validate_release.sh",
+        "exit": 0
+      },
+      {
+        "file": "validate_types.sh",
+        "exit": 0
+      }
+    ],
+    "full_release_gate": {
+      "exit": 1,
+      "reason": "dependency lock mismatch"
+    },
+    "pyright": null,
+    "node_cli": null,
+    "javascript_tool_runtime": "executed separately, 13 scenarios on each of 2 real Flask fixture sets"
+  },
+  "preflight": {
+    "analysis": {
+      "exit": 0,
+      "messages": [
+        "critical_guardrails_template_mismatch: {}",
+        "trading_enabled: False",
+        "OK: .env exista. Live trading este dezactivat; mod curent=safe/UI."
+      ]
+    },
+    "live": {
+      "exit": 1,
+      "messages": [
+        "critical_guardrails_template_mismatch: {}",
+        "trading_enabled: True"
+      ]
+    }
+  },
+  "financial_validation": "NOT_PERFORMED",
+  "live_deployment": "NOT_PERFORMED",
+  "current_account_reconciled": false,
+  "full_release_gate_passed": false
+}

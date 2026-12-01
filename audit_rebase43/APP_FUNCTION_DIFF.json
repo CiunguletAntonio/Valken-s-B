@@ -1,0 +1,11 @@
+{
+  "app_functions_changed": [
+    "home",
+    "api_ui_overview",
+    "force_market_sell_after_timeout"
+  ],
+  "app_functions_added": [
+    "_ui_contract_snapshot"
+  ],
+  "app_functions_removed": []
+}

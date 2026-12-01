@@ -1,0 +1,12 @@
+{
+  "include": ["*.py"],
+  "exclude": [
+    ".venv",
+    "venv",
+    "logs",
+    "__pycache__"
+  ],
+  "typeCheckingMode": "standard",
+  "useLibraryCodeForTypes": true,
+  "reportMissingTypeStubs": false
+}

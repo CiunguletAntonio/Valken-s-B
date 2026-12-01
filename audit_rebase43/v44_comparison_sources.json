@@ -1,0 +1,8 @@
+{
+  "zip_sha256": "256ffde0793e23db4a6c953a6d3cb3f19a00dc616fa7601ae9408ae02d7ea368",
+  "inspected_files": {
+    "app.py": "017bd04b1aff47daa3b3ad3fd381dab990befed27cce8855765b155c19b8c2bb",
+    "templates/index.html": "a12dd5057c5de59411f1642fabee60e34b10d4bcf10cf5c5c9721cc90196e392",
+    "tekel_staged_profit_runner.py": "1af9c26082733b219fa4ce13dd4aab24f6713ccb302f02cc153749de6771d266"
+  }
+}

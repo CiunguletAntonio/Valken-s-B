@@ -1,0 +1,50 @@
+# Local configuration and credentials; only the blank example is versioned.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/tekel_release_live_env.snapshot
+
+# Account state, journals, research output and caches generated at runtime.
+/logs/
+/botafin_state.json
+/botafin_state.json.tmp
+/botafin_trades.jsonl
+/exchange_metadata_cache.json
+/botafin.log
+/tekel_execution_audit.log
+/tekel_runtime_instance.lock
+/.tekel_update_pending.json
+/.tekel_update_backups/
+/audit/
+
+# Python and local tooling.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+node_modules/
+.DS_Store
+*.swp
+*.swo
+
+# Personal backups and archives; the already-uploaded original release is retained.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.sqlite
+*.sqlite3
+*.db
+*.bak

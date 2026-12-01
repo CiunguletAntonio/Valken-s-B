@@ -1,0 +1,982 @@
+{
+  "baseline_version": "TEKEL_V8_23_43_2_RESPONSIVE_ENTRY_DECISION",
+  "candidate_version": "TEKEL_V8_23_43_3_TRADE_CONTRACT_AUDIT_FIX",
+  "files_excluding_manifest_itself": [
+    {
+      "file": ".env",
+      "status": "IDENTICAL",
+      "bytes": 47730,
+      "sha256": "330081be90426fc65409d1589453fe6da245cefc80f9a1c5d9a7e70937913092"
+    },
+    {
+      "file": ".env.example",
+      "status": "IDENTICAL",
+      "bytes": 47753,
+      "sha256": "5cc2b7c60acaead8866cf16070636b63e07bac2343f74e211f0a791fd663c476"
+    },
+    {
+      "file": ".vscode/settings.json",
+      "status": "IDENTICAL",
+      "bytes": 240,
+      "sha256": "f65ab0a0036cfe4461454176aa772563a413663ba113bc38bee71469f926e322"
+    },
+    {
+      "file": "README_MAC.md",
+      "status": "CHANGED",
+      "bytes": 20203,
+      "sha256": "6b1566560b9bae01003696aa74120cec0438f0b0b79ba3e802305ac486b96bcf"
+    },
+    {
+      "file": "TEKEL_V8_23_43_1_CHANGE_MANIFEST.json",
+      "status": "IDENTICAL",
+      "bytes": 14773,
+      "sha256": "d939513fbc15064de11abf6552ae15ff8e6c7a0289e6c697b1b7ee7d5373c617"
+    },
+    {
+      "file": "TEKEL_V8_23_43_1_REBASE_UI_REPORT.md",
+      "status": "IDENTICAL",
+      "bytes": 10453,
+      "sha256": "eef80ae35d862323267a06e9eb6f73d77ab55ed1875fde7f484024a8addb9d16"
+    },
+    {
+      "file": "TEKEL_V8_23_43_1_VALIDATION_SUMMARY.json",
+      "status": "IDENTICAL",
+      "bytes": 9338,
+      "sha256": "7187eb19c05f58987fdeee4ded6c9678476846d1080807d0f03d0a72f0747e9d"
+    },
+    {
+      "file": "TEKEL_V8_23_43_2_AUDIT_DECISIONS.md",
+      "status": "IDENTICAL",
+      "bytes": 27320,
+      "sha256": "0b61f1f4293c1dcf996c3c17757acbc5efe0be0b23d3b7f6b37dca6ad3d52593"
+    },
+    {
+      "file": "TEKEL_V8_23_43_2_CHANGE_MANIFEST.json",
+      "status": "IDENTICAL",
+      "bytes": 23323,
+      "sha256": "95238426561ea6be74b8dc8a0b0672fb8077ff32029719c050f57215a0eb75e6"
+    },
+    {
+      "file": "TEKEL_V8_23_43_2_SYMBOLS_244.csv",
+      "status": "IDENTICAL",
+      "bytes": 108101,
+      "sha256": "7a0579494ed8d552008cf8a586d31368f9995078c0df77ac372f6f0087828a13"
+    },
+    {
+      "file": "TEKEL_V8_23_43_2_SYMBOL_DIAGNOSTIC.md",
+      "status": "IDENTICAL",
+      "bytes": 10312,
+      "sha256": "e6be4013391a48a2cbec61e8dde559aea2ed42626652da999d1d19d58505c8d7"
+    },
+    {
+      "file": "TEKEL_V8_23_43_2_VALIDATION_SUMMARY.json",
+      "status": "IDENTICAL",
+      "bytes": 846,
+      "sha256": "6ff2907b6fdfcce9d24d1ad6235cb3e36ba79f1b1a73823611beef7ca2be7bca"
+    },
+    {
+      "file": "TEKEL_V8_23_43_3_FIRST_TRADE_AUDIT.md",
+      "status": "ADDED",
+      "bytes": 22875,
+      "sha256": "a841ff26b1f60c3a0b7b95b25f7166af62b731a682ee5311307b654dd60cde71"
+    },
+    {
+      "file": "TEKEL_V8_23_43_3_SYMBOLS_244.csv",
+      "status": "ADDED",
+      "bytes": 97233,
+      "sha256": "3eafbabcf99320b16236fd9584c37471a01a0136da8d0104e1ea207cec7840e1"
+    },
+    {
+      "file": "TEKEL_V8_23_43_3_SYMBOL_DIAGNOSTIC.md",
+      "status": "ADDED",
+      "bytes": 7370,
+      "sha256": "7522d06eb223bf2ed9649ddb374d2db5ce5b2e7b09c039ee9df4ebc7c022db49"
+    },
+    {
+      "file": "TEKEL_V8_23_43_3_VALIDATION_SUMMARY.json",
+      "status": "ADDED",
+      "bytes": 645,
+      "sha256": "80eb44db178d30927ca175d8c3c0742db519e12e78e4d3c029281b0e1bcb0ce8"
+    },
+    {
+      "file": "TEKEL_V8_23_43_CHANGE_MANIFEST.json",
+      "status": "IDENTICAL",
+      "bytes": 1815,
+      "sha256": "bf5f79e7a18c9fb4d69016ebb93f68e9a0508188ef9d39a47c43ca8d8f53cb51"
+    },
+    {
+      "file": "TEKEL_V8_23_43_LONG_RUN_AUDIT_REPORT.md",
+      "status": "IDENTICAL",
+      "bytes": 13428,
+      "sha256": "95020f416c812b4a13b41b7e7cd9bd224919808774c94ece0350b2ee52a900b2"
+    },
+    {
+      "file": "TEKEL_V8_23_43_VALIDATION_SUMMARY.txt",
+      "status": "IDENTICAL",
+      "bytes": 300,
+      "sha256": "64015cbbb3754a985ecfecd6ce1d8471caa2a07d7eacc0fe83d6283e5ce5fd5d"
+    },
+    {
+      "file": "__pycache__/app.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 1694451,
+      "sha256": "bf59040deb70be1d31087d8f0e2af65228c5b169ed4fc2aac76e3b7941bdee1b"
+    },
+    {
+      "file": "__pycache__/detection_intelligence.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 61485,
+      "sha256": "202515ced1f3fdad8f00f9f497cce5be69b70a4492d0832aeefed367a7d070da"
+    },
+    {
+      "file": "__pycache__/market_stream.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 132512,
+      "sha256": "cc74c4d46daf7f93ed93d164057a7b0d84dc23a6d0ff69440ea160666be7ec35"
+    },
+    {
+      "file": "__pycache__/tekel_adaptive_hold_engine.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 41385,
+      "sha256": "3c75aca9df506477fb74202dbb1dd67934a9e11795b55afdb2d204154cbf67de"
+    },
+    {
+      "file": "__pycache__/tekel_adaptive_risk_recovery.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 41976,
+      "sha256": "1a39ffc28b16e4d0bbf955787989fb960e17a87784355db780a5dcce517f38ba"
+    },
+    {
+      "file": "__pycache__/tekel_authority_contract.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 6301,
+      "sha256": "77827250b321a9d60abe19d4c6357242493eb599fa992af703b2c938ec0e23ab"
+    },
+    {
+      "file": "__pycache__/tekel_binance_order_safety.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 9966,
+      "sha256": "a3decece7d35a0a9e037ea6f9c15b3632dac78b9b443937a69872b065f5a82b6"
+    },
+    {
+      "file": "__pycache__/tekel_endpoint_security.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 8225,
+      "sha256": "af06f9bb5f820809d7a9ab7c84b23a2435ed5afd6558883ae0af8f9798494bf3"
+    },
+    {
+      "file": "__pycache__/tekel_execution_accounting.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 16360,
+      "sha256": "cae7781710c666bda408303a8fd6a997e859dd88dc6d8884b080ee105ad959fd"
+    },
+    {
+      "file": "__pycache__/tekel_expectancy_calibration.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 30250,
+      "sha256": "39acaa9cb7467e04bb3679cab23a20e1e1470e57e1cf24039d71ae5e3036da89"
+    },
+    {
+      "file": "__pycache__/tekel_funnel_trace.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 29307,
+      "sha256": "93efb029894ba0e5ab5049bf44e8885577eeb6395ca1089a0cc8283f2bcc6838"
+    },
+    {
+      "file": "__pycache__/tekel_gate_matrix.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 9419,
+      "sha256": "67659924bb0fff36e86c4ecb94d9075d4986e5f34f6ff06452f62838323096c9"
+    },
+    {
+      "file": "__pycache__/tekel_lifecycle_gate.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 28432,
+      "sha256": "3181c29957e8a41dce9bdfea934ce461836756e9e1a5b604d66ec326ad8b2690"
+    },
+    {
+      "file": "__pycache__/tekel_market_context.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 20006,
+      "sha256": "fbb30c5e836989bcdff2d38f303e7d88495db9daad9c022a8db07880b643c197"
+    },
+    {
+      "file": "__pycache__/tekel_paper_engine.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 46514,
+      "sha256": "08c2dd43a59d2411d948fc086360274c99deaf95815c9d0cf6781c534aaac804"
+    },
+    {
+      "file": "__pycache__/tekel_process_lock.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 13377,
+      "sha256": "d025bd001992cef9268f9606e0a9272ac7a7214628204283e9ad6c08bb0feb20"
+    },
+    {
+      "file": "__pycache__/tekel_research_outcomes.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 66511,
+      "sha256": "6e8679ce921a2a525a510548ec6a227670174ae3129c7719cf6fb429b2faaf4d"
+    },
+    {
+      "file": "__pycache__/tekel_runtime_config.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 5104,
+      "sha256": "14b198a2d99c2641f58a03e8e1be6f4df29bd40114098a4dc9a473a11d87e420"
+    },
+    {
+      "file": "__pycache__/tekel_scan_reliability.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 23706,
+      "sha256": "4f0498272d1008d7fb36fd0a0d6027ee4b0ebb1fc66a65c49fd39f7ee18769a1"
+    },
+    {
+      "file": "__pycache__/tekel_staged_profit_runner.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 31694,
+      "sha256": "b2b4bf14267d52811e8b8621fc73f2a76fad2353e2e2a91431854b8cf95ac563"
+    },
+    {
+      "file": "__pycache__/tekel_state_ownership.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 8579,
+      "sha256": "ce02763f26cbdf40af9a59a9f05ad319463d0d650f40d1d6052f85df1392b68b"
+    },
+    {
+      "file": "__pycache__/tekel_state_schema.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 21878,
+      "sha256": "9383eaa469f6052650771083f0c1db8a666d41cccb2f2cf666c51b5ba2a60d67"
+    },
+    {
+      "file": "__pycache__/tekel_test_support.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 2131,
+      "sha256": "fe18b4598206dc043b014bbf9cd491862fcb1b004cb0e225e6e3924c5d0df14d"
+    },
+    {
+      "file": "__pycache__/tekel_type_contracts.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 2522,
+      "sha256": "35e09a90a08220270e5fd7428a0a08700a0dfb5bc002d1a7cb9938ed581a5853"
+    },
+    {
+      "file": "__pycache__/tekel_unified_decision.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 72937,
+      "sha256": "48a571f757f262e1e7f39f70e72da02f3cd1d82d9e5d93396d64023d28c717a7"
+    },
+    {
+      "file": "__pycache__/tekel_v8232_execution_reliability_tests.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 212935,
+      "sha256": "8ac7b02a697afe332a71fede37e33d4b51dd4c790d64c6553f0e31a50c9c1dce"
+    },
+    {
+      "file": "__pycache__/user_data_stream.cpython-314.pyc",
+      "status": "IDENTICAL",
+      "bytes": 59868,
+      "sha256": "07dff8483d3bf572af49a9e3fc76b5408717270ab7913d540f0f495bc5a5ce80"
+    },
+    {
+      "file": "app.py",
+      "status": "CHANGED",
+      "bytes": 1575685,
+      "sha256": "14caca21d48c3843fda5d56e2e40bbdb60370633b58305468c5a777af684cc62"
+    },
+    {
+      "file": "audit_rebase43/APP_FUNCTION_DIFF.json",
+      "status": "IDENTICAL",
+      "bytes": 200,
+      "sha256": "3ce8043873de4c086d0822f2848b14a159a55fe040da3cb7286c83028dd9418d"
+    },
+    {
+      "file": "audit_rebase43/ORCHESTRATION_AND_SKILLS.json",
+      "status": "IDENTICAL",
+      "bytes": 5166,
+      "sha256": "898248ef6e11f02eac6c23c8bad00332a9979b7138f36872754e1ce85fe41c2f"
+    },
+    {
+      "file": "audit_rebase43/SYMBOLS_WITH_CLOSED_TRADES.json",
+      "status": "IDENTICAL",
+      "bytes": 251,
+      "sha256": "3908d83f30d589cd3aaacd14f28fe93375c064d659a030f3ea7d3aade67e20b2"
+    },
+    {
+      "file": "audit_rebase43/TRADES_43_ATTACHED_31.json",
+      "status": "IDENTICAL",
+      "bytes": 26196,
+      "sha256": "ea947a09f84b119f04fc1d997adb8ed843dd020dfb45649dcedd9a970f4b9594"
+    },
+    {
+      "file": "audit_rebase43/UI_RUNTIME_TESTS.json",
+      "status": "IDENTICAL",
+      "bytes": 434,
+      "sha256": "14494bd34733aa153066f75b51e463ad589ac343f6af15408bd850dd145d6224"
+    },
+    {
+      "file": "audit_rebase43/archive43_summary.json",
+      "status": "IDENTICAL",
+      "bytes": 580,
+      "sha256": "d2980f3aef6c8730a1349f0bace5bcef1cca6195675d85a04812b915b4c9ea8e"
+    },
+    {
+      "file": "audit_rebase43/code_zip_inventory.json",
+      "status": "IDENTICAL",
+      "bytes": 18128,
+      "sha256": "1ae72fc5592ebf1431b0ba907db82039ce6fe29a6dbebd2fe8446e635461d9da"
+    },
+    {
+      "file": "audit_rebase43/logs_zip_inventory.json",
+      "status": "IDENTICAL",
+      "bytes": 9224,
+      "sha256": "d7a6b086c1f2f9b15a92a7c52be1f4c8a39ab35d19dbebf5c7653fd8c94990bb"
+    },
+    {
+      "file": "audit_rebase43/main_logs_metadata.json",
+      "status": "IDENTICAL",
+      "bytes": 5510,
+      "sha256": "09f3f937298c953db7a48da0691a6f04e01ba78a97bd1f0b73e50ca61d4c0f11"
+    },
+    {
+      "file": "audit_rebase43/preserved_modules.json",
+      "status": "IDENTICAL",
+      "bytes": 1573,
+      "sha256": "e1970ab4ac604fb01582ad49a0c185cc74cc235a9fbcf1269fb9eb698e538fd4"
+    },
+    {
+      "file": "audit_rebase43/static_module_and_function_inventory.json",
+      "status": "IDENTICAL",
+      "bytes": 156234,
+      "sha256": "c0d4bbd1d56270023b2d69a0c316a71e9b7e079a5c19f99fe33e38538f105a74"
+    },
+    {
+      "file": "audit_rebase43/ui_bug_reproduced_v51.json",
+      "status": "IDENTICAL",
+      "bytes": 203,
+      "sha256": "752d0409d17e61e1ad4a8d85543d894645a5dd3cb2b32d80292ebf749736113c"
+    },
+    {
+      "file": "audit_rebase43/v44_comparison_sources.json",
+      "status": "IDENTICAL",
+      "bytes": 396,
+      "sha256": "73d0ac4049f6887eca6a9505b3648993e29f7ec901cfd722821d3465e8db38f4"
+    },
+    {
+      "file": "botafin_env_check.py",
+      "status": "CHANGED",
+      "bytes": 25892,
+      "sha256": "7723d25d96938f42efc2a426365176a78132d8a98da0aa608470830da8134274"
+    },
+    {
+      "file": "collect_audit_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 217,
+      "sha256": "5b4c968c8009f5d1ce2ff8e0f15c4109c694a928fea97552925b49e753593005"
+    },
+    {
+      "file": "conftest.py",
+      "status": "IDENTICAL",
+      "bytes": 717,
+      "sha256": "3dea91ac5442f335a6868df62eba635907cda989a4f5d6c896d914e274599e78"
+    },
+    {
+      "file": "detection_intelligence.py",
+      "status": "IDENTICAL",
+      "bytes": 48403,
+      "sha256": "572b3af920807f511e049ac8425614725eb7ed9a24e03a36df3982d5a2d3b55f"
+    },
+    {
+      "file": "fixtures/v43_3_zec_input_contract.json",
+      "status": "ADDED",
+      "bytes": 4906,
+      "sha256": "320cb368c96d487144e0a0683408e56f554fedf48d34b19a42391c9c8b8e507e"
+    },
+    {
+      "file": "market_stream.py",
+      "status": "IDENTICAL",
+      "bytes": 93542,
+      "sha256": "1819853097ce3c2c1b5db17ceb77a15ba0b65c163f904f28355cc653c16403ed"
+    },
+    {
+      "file": "pyrightconfig.json",
+      "status": "IDENTICAL",
+      "bytes": 204,
+      "sha256": "c51f21c4ea2d06ca16949a44ba37858a4f822628548b9bf3ed03b86fffc78902"
+    },
+    {
+      "file": "requirements-typecheck.lock",
+      "status": "IDENTICAL",
+      "bytes": 183,
+      "sha256": "6e96ba5ffca79a58bcbd287abf2b707f99fb6bbd7be2c518252ff4b7cf00af4b"
+    },
+    {
+      "file": "requirements.lock",
+      "status": "IDENTICAL",
+      "bytes": 467,
+      "sha256": "7263428074fbaba981a0872f6a503c4aaace7b77f4c9a012ddca6682cc542e7f"
+    },
+    {
+      "file": "requirements.txt",
+      "status": "IDENTICAL",
+      "bytes": 106,
+      "sha256": "f4398c018b0a285683bd9b020dc1022e952434b05445773a36efcb37c752152c"
+    },
+    {
+      "file": "run_botafin_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 75,
+      "sha256": "4bcc71445aab46856ec10688491976897549c51f6508635e60683f4811a42146"
+    },
+    {
+      "file": "run_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 211,
+      "sha256": "4011e3c5a4778dcdb87d1799cf544621f2b983a4baa5665a0ee7ff51563f08d6"
+    },
+    {
+      "file": "setup_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 830,
+      "sha256": "508c4a45bb3ff76ed342ad6bab797a8f6a0246e2282d72d1553b51b22dbd71d1"
+    },
+    {
+      "file": "start_live_canary_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 3349,
+      "sha256": "c605ed6075d4f9a4d5e877bcbd3f37bb81140a7d46a87c2f6e9d85d28f7c8e15"
+    },
+    {
+      "file": "start_live_mac.sh",
+      "status": "IDENTICAL",
+      "bytes": 3184,
+      "sha256": "0893fc12a28fac9b6330e001dedbf1e53e266479534fbd97d7b17e29db0b6d13"
+    },
+    {
+      "file": "tekel_adaptive_hold_engine.py",
+      "status": "CHANGED",
+      "bytes": 35349,
+      "sha256": "b9369e4bba6212a53d5b7bbc67d23032ae3e1cd4ce48c05c806d3f1b648cd83e"
+    },
+    {
+      "file": "tekel_adaptive_risk_recovery.py",
+      "status": "IDENTICAL",
+      "bytes": 32815,
+      "sha256": "77c6aa4ac9d29450a34227da698e47ad840fdddc07e4a57011bef65099c4f0c3"
+    },
+    {
+      "file": "tekel_authority_contract.py",
+      "status": "IDENTICAL",
+      "bytes": 5293,
+      "sha256": "d8960c1f7da3d8c78208f0676de153b324f8b3c2621028b76b911e438eb997dd"
+    },
+    {
+      "file": "tekel_binance_order_safety.py",
+      "status": "IDENTICAL",
+      "bytes": 6933,
+      "sha256": "2598092931bc0c8b896ffd4ce3598d7d74c92ed7717dfdd96f707601407aa84d"
+    },
+    {
+      "file": "tekel_compile_check.py",
+      "status": "IDENTICAL",
+      "bytes": 1036,
+      "sha256": "8504971c3a5ea28d6cdbc7d22bd444adb5137e4006856e68c9bc175a87589905"
+    },
+    {
+      "file": "tekel_dependency_check.py",
+      "status": "CHANGED",
+      "bytes": 5586,
+      "sha256": "8ea4f45ebecda67c8e0ee9f528c4b10f5336ed687dc2827a4a46994456c751c9"
+    },
+    {
+      "file": "tekel_endpoint_security.py",
+      "status": "IDENTICAL",
+      "bytes": 5016,
+      "sha256": "1f84f6cd376dc178285206a8d91c957dd61e8c61192d4db83d03af03ad57035d"
+    },
+    {
+      "file": "tekel_execution_accounting.py",
+      "status": "IDENTICAL",
+      "bytes": 12450,
+      "sha256": "3ec281877238186cfce588af085887d14fc301fd5db8eee30c765fcfcf99d75e"
+    },
+    {
+      "file": "tekel_expectancy_calibration.py",
+      "status": "IDENTICAL",
+      "bytes": 20285,
+      "sha256": "99d9ac086f23da39288107e7f019e6ff2d78ac3a3a87a4b7787e1a505246887d"
+    },
+    {
+      "file": "tekel_funnel_analysis.py",
+      "status": "IDENTICAL",
+      "bytes": 12805,
+      "sha256": "202e0e4e09e5c32872204cc0858217177994114e23f74b5c48617666858c76ad"
+    },
+    {
+      "file": "tekel_funnel_trace.py",
+      "status": "IDENTICAL",
+      "bytes": 20112,
+      "sha256": "16f967277ae9333a06da13002c441eac7f2b56a01a4897756638823d1ed8d3fd"
+    },
+    {
+      "file": "tekel_gate_matrix.py",
+      "status": "IDENTICAL",
+      "bytes": 5605,
+      "sha256": "29ef1fc17fe00d649e956d8cf31b6b237fcbdc7ab21c814d7344ba1e11182c19"
+    },
+    {
+      "file": "tekel_gate_value_analysis.py",
+      "status": "IDENTICAL",
+      "bytes": 11070,
+      "sha256": "47f681df27c7e523611afb3b9e9a89d83a60458dfb4a16b9bec6050f63ac11e6"
+    },
+    {
+      "file": "tekel_learning_replay.py",
+      "status": "IDENTICAL",
+      "bytes": 31165,
+      "sha256": "a522197a6063941e524caaba4f54380275325f84f0ce07c62fa41929b84b834a"
+    },
+    {
+      "file": "tekel_lifecycle_gate.py",
+      "status": "IDENTICAL",
+      "bytes": 23258,
+      "sha256": "69e3b7c59efae62fda3175a9ef93a38723f8fdbff610d31c508ad756dc5e48ea"
+    },
+    {
+      "file": "tekel_log_learning_audit.py",
+      "status": "IDENTICAL",
+      "bytes": 7738,
+      "sha256": "ddf712cc1c1a3d9df120439e0b48f61366f6486f1471fb4c472b641dea5630bc"
+    },
+    {
+      "file": "tekel_market_context.py",
+      "status": "IDENTICAL",
+      "bytes": 11969,
+      "sha256": "2fa9028008f9a80be4edafd13da5ed750f1ef28ad9ea346a93f4bc001eeb0ed4"
+    },
+    {
+      "file": "tekel_paper_engine.py",
+      "status": "IDENTICAL",
+      "bytes": 31535,
+      "sha256": "b36a904465afa807d9ec283fed107d3993b76fdb44b569ba8db5d6cbaf824ad0"
+    },
+    {
+      "file": "tekel_process_lock.py",
+      "status": "IDENTICAL",
+      "bytes": 6912,
+      "sha256": "f6768433102b3e98bdb5d047f6c45875ab2f69512caac47a5406286c24981480"
+    },
+    {
+      "file": "tekel_release_packager.py",
+      "status": "IDENTICAL",
+      "bytes": 4010,
+      "sha256": "fb41083eb1cb585709a0a88550cf6a2cdbdae8131788d2121ed858aba59e4e7d"
+    },
+    {
+      "file": "tekel_replay_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 5985,
+      "sha256": "ff7c0d9acfeab270de22b3ab4932de664e74d801a751a21e8728485988c2a59c"
+    },
+    {
+      "file": "tekel_research_outcomes.py",
+      "status": "IDENTICAL",
+      "bytes": 45741,
+      "sha256": "7dc1659133b27f904213452dd5ea77ed686ef7af339e5ebb9e27bd6f9aa3c06f"
+    },
+    {
+      "file": "tekel_runtime_config.py",
+      "status": "IDENTICAL",
+      "bytes": 2670,
+      "sha256": "d402b7ec1b83a0330175afa814a132ed4a8c47a6ece2a8309cca9547d26f2f87"
+    },
+    {
+      "file": "tekel_runtime_guard_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 2582,
+      "sha256": "8766eabc2205099333c71972557218ad128fae2c409a7bb2bfbc14e31fac3bb6"
+    },
+    {
+      "file": "tekel_scan_reliability.py",
+      "status": "IDENTICAL",
+      "bytes": 16105,
+      "sha256": "fa01f270e10939500ae7f09a9219ba211fb4305dc91454f023ec65433bd50ff8"
+    },
+    {
+      "file": "tekel_staged_profit_runner.py",
+      "status": "IDENTICAL",
+      "bytes": 26090,
+      "sha256": "1af9c26082733b219fa4ce13dd4aab24f6713ccb302f02cc153749de6771d266"
+    },
+    {
+      "file": "tekel_state_ownership.py",
+      "status": "IDENTICAL",
+      "bytes": 5569,
+      "sha256": "dfbec8b76c452206388af91c6792fffa9e21a618ce1cd229048660d6a57732a9"
+    },
+    {
+      "file": "tekel_state_schema.py",
+      "status": "IDENTICAL",
+      "bytes": 18303,
+      "sha256": "16923bfdfaa05e0cd70ceb82194f4bb6df62b22a9c8ecec2bc89bc10ea9092cf"
+    },
+    {
+      "file": "tekel_static_audit.py",
+      "status": "IDENTICAL",
+      "bytes": 11431,
+      "sha256": "f1a993bca3818ed901084869a31b937b7c708cac4cb2b1e573e929b68834887f"
+    },
+    {
+      "file": "tekel_test_runner.py",
+      "status": "CHANGED",
+      "bytes": 7447,
+      "sha256": "69840bb3d6663864b89e7c39479922a5df77c46a256d8bd822c1a98babc3e6a1"
+    },
+    {
+      "file": "tekel_test_support.py",
+      "status": "IDENTICAL",
+      "bytes": 1231,
+      "sha256": "e239c58f6a3a642aa236b7580560896c1f1f04ab52413bc22478746ba826b7f5"
+    },
+    {
+      "file": "tekel_trade_contract_audit.py",
+      "status": "ADDED",
+      "bytes": 4181,
+      "sha256": "c0d41525d2db95020eec4a4dde795423c31c7707d67b73a2fd36dfb4beb5b57c"
+    },
+    {
+      "file": "tekel_type_contracts.py",
+      "status": "IDENTICAL",
+      "bytes": 1292,
+      "sha256": "96bae6fffb1f10af6374150a3d535b814f590d6747e84e050d3204d97ffb50ef"
+    },
+    {
+      "file": "tekel_ui_fixture.py",
+      "status": "IDENTICAL",
+      "bytes": 1147,
+      "sha256": "c0f81ae43631d66351ae2857201f2991a046572fd42090dcf259ea96bd445c75"
+    },
+    {
+      "file": "tekel_unified_decision.py",
+      "status": "IDENTICAL",
+      "bytes": 57241,
+      "sha256": "e999e7a6d43f7801ff8f76854793dd91873e1b037c7510b172dfa30e5f356945"
+    },
+    {
+      "file": "tekel_v82310_instance_stream_logging_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 15014,
+      "sha256": "98220bbc00650b87531ec2d605f3ff2ee49a32309838f6f77e5fdaa498440533"
+    },
+    {
+      "file": "tekel_v82311_validation_filter_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 14448,
+      "sha256": "6659827ba15a7e4b487552d55a8b39ce0af2a7649b636ca31c40fdc504c789a8"
+    },
+    {
+      "file": "tekel_v82312_detection_lifecycle_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 18616,
+      "sha256": "9d46b09a04711163b47a09c918a7fe4429b94904eabea581be234f60882f5740"
+    },
+    {
+      "file": "tekel_v82312_single_slot_scan_depth_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 16832,
+      "sha256": "9d6cd6e03459d7673fade3845630c100a90d23b998c3f521bcfd9ddf6febf486"
+    },
+    {
+      "file": "tekel_v82313_live_admission_reliability_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 10120,
+      "sha256": "9cfd4a2bb2ba9028c944f2e68f5395ca78fa795f4c934e3ca44a47fb4b53c2ed"
+    },
+    {
+      "file": "tekel_v82314_fixed_allocation_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 4747,
+      "sha256": "6388993c82601f5f626cfb48b84b8b902528264aab8b9476dab3c12d97354607"
+    },
+    {
+      "file": "tekel_v82315_adaptive_hold_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 14184,
+      "sha256": "67921699a7190aa26a48325c45ce683932ff616a0a07d6b03c48c95da023e58a"
+    },
+    {
+      "file": "tekel_v82316_false_negative_pipeline_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 13668,
+      "sha256": "0d52e27cd957d01aa844d13a7173443ad039e909a535cf716ce21431ad872ad3"
+    },
+    {
+      "file": "tekel_v82317_execution_recovery_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 18505,
+      "sha256": "9b23d3b596b8c45a8269d11579d592ef290296a11365a7bdbcf31a854b7c0e84"
+    },
+    {
+      "file": "tekel_v82318_residual_safety_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 24940,
+      "sha256": "b21f6da0e079246b21b86024135ac53f2959f9656eb566984ec2c156b639ed24"
+    },
+    {
+      "file": "tekel_v82319_validation_stream_state_tests.py",
+      "status": "CHANGED",
+      "bytes": 5604,
+      "sha256": "cd072cbe0e1767f6d8a45bf0825262cdfb4e1cb5c3be85ca3faa80c80513c788"
+    },
+    {
+      "file": "tekel_v8231_safety_integration_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 31856,
+      "sha256": "4980946ef74c0ea95421b8e223a283ec616a267ff8a5383682ea74dede0d73dc"
+    },
+    {
+      "file": "tekel_v82320_live_endpoint_preflight_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 10386,
+      "sha256": "739702b4672d4f39570d5c2a2cc915e0ed6eb64ada45e058c0815fbb3fcea0ad"
+    },
+    {
+      "file": "tekel_v82321_null_safety_contract_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 18656,
+      "sha256": "630f2441d66b76d5b0326dc7c01eb92c367a9e53ce0e50900c07e85eb1b38f04"
+    },
+    {
+      "file": "tekel_v82322_staged_oco_runner_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 36977,
+      "sha256": "58de74267bac396abec7394e13a1fcafc998a3c8f1fe93c51f52827e1741fd7f"
+    },
+    {
+      "file": "tekel_v82323_command_center_ui_tests.py",
+      "status": "CHANGED",
+      "bytes": 11060,
+      "sha256": "350f20fe59036ee458c175ddfe4161793e2692ba9dee5307665a2baedb397787"
+    },
+    {
+      "file": "tekel_v82324_ui_integration_tests.py",
+      "status": "CHANGED",
+      "bytes": 17075,
+      "sha256": "322b2b91c7987d46bf9a039a19a6151e6baeb2c95f0d60268b076dd95b3683c3"
+    },
+    {
+      "file": "tekel_v82324_ui_runtime_check.js",
+      "status": "IDENTICAL",
+      "bytes": 10781,
+      "sha256": "9c7c306680bcabf954a1e772c13a81639b942bb36310c19eded237b80ff10579"
+    },
+    {
+      "file": "tekel_v82325_protection_stream_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 14989,
+      "sha256": "ec3119cc85c908580f0c54b912c1dff055e25e7cffc4893251a8cddb9fce3122"
+    },
+    {
+      "file": "tekel_v82326_equity_recovery_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 9586,
+      "sha256": "da0a169cbe71c55d537b04f35d4ade8f65489dd5fc57bc95ecc32b97e41844b3"
+    },
+    {
+      "file": "tekel_v82327_adaptive_risk_recovery_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 12651,
+      "sha256": "079fa0fe8320bd513781c4b18ee8f757f63e46ac1a6d9ab6599eed8e9168403c"
+    },
+    {
+      "file": "tekel_v82328_final_integration_tests.py",
+      "status": "CHANGED",
+      "bytes": 10056,
+      "sha256": "cf066bb30a72740ca57126ffc3fd465778b67cccdbadc7d7aa44e2f97318dafa"
+    },
+    {
+      "file": "tekel_v82329_live_configuration_tests.py",
+      "status": "CHANGED",
+      "bytes": 12083,
+      "sha256": "848dbc1f16ce0396e39a68261701d9914e1a6db08e70a4fcf108c65f3cd523a6"
+    },
+    {
+      "file": "tekel_v82329_oco_fee_regime_payoff_tests.py",
+      "status": "CHANGED",
+      "bytes": 15260,
+      "sha256": "ae510b5b7a8587007264a5f4a419eec10b3f1c6a79878bc112cc951030943f3a"
+    },
+    {
+      "file": "tekel_v8232_execution_reliability_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 97273,
+      "sha256": "556f30c8be8a336f74dd5141a98649db9a4ec5a1bcc95ef30455fa1c3445e3e0"
+    },
+    {
+      "file": "tekel_v82330_live_incident_integration_tests.py",
+      "status": "CHANGED",
+      "bytes": 15073,
+      "sha256": "b022799696b3ab2ba34aecb0231c2b9875433fb3f6a6e85c9442c179fc47c3c2"
+    },
+    {
+      "file": "tekel_v82332_execution_truth_profit_exit_tests.py",
+      "status": "CHANGED",
+      "bytes": 15492,
+      "sha256": "77674ebe1938386a72db06154fff21874f270a56bfde73076c127c0d976bcb3d"
+    },
+    {
+      "file": "tekel_v82333_exact_oco_ui_runtime_tests.py",
+      "status": "CHANGED",
+      "bytes": 23041,
+      "sha256": "932b3017720e6cc7e6d552ca1359a0db084e2719d7f16472c71c70ab743981ba"
+    },
+    {
+      "file": "tekel_v82334_recovery_quantity_ui_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 7578,
+      "sha256": "92ca0b4f2440bb3e2ddc7ff2e572651c117135bebaae50c14914b568ab86ffb6"
+    },
+    {
+      "file": "tekel_v82336_release_state_isolation_tests.py",
+      "status": "CHANGED",
+      "bytes": 7936,
+      "sha256": "3d25f8ce539ebde64186ba29b657f845281dc90f2761c258d1862e5913683e21"
+    },
+    {
+      "file": "tekel_v82338_architecture_phase1_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 5775,
+      "sha256": "194b8cf3b6271247a512ea867fa8d685ab3c89762607fafae024e92531d51269"
+    },
+    {
+      "file": "tekel_v82339_shadow_gate_state_ownership_tests.py",
+      "status": "CHANGED",
+      "bytes": 14815,
+      "sha256": "2e97e7327db2e09f27c815d8b3cdd2a2c1ffc41e39546c90bd9746f648565efb"
+    },
+    {
+      "file": "tekel_v82340_full_funnel_tests.py",
+      "status": "CHANGED",
+      "bytes": 8620,
+      "sha256": "77d82734d7925867fee957ac41c0b6161498de633906014141140a6c39c76330"
+    },
+    {
+      "file": "tekel_v82341_market_context_depth_funnel_tests.py",
+      "status": "CHANGED",
+      "bytes": 11724,
+      "sha256": "f6a4b6e49b8b6ec31224b78b044c72cb8f2f1153d9c6b557e57b41d4046b9948"
+    },
+    {
+      "file": "tekel_v82342_execution_order_authority_tests.py",
+      "status": "CHANGED",
+      "bytes": 11989,
+      "sha256": "7aa4899506e40d4128991e58982323a671a10e708a9c76ce06884b0a688b8b20"
+    },
+    {
+      "file": "tekel_v82343_1_baseline_ui_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 4647,
+      "sha256": "38a2ac70380f256db9aa4704eb15542724ab9d7d6c9103dcddb439b6944a45f9"
+    },
+    {
+      "file": "tekel_v82343_2_responsive_entry_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 13027,
+      "sha256": "36013eb2cf3544fc8a4dbb5302999387324f5585448dd7f2e54c10917955c437"
+    },
+    {
+      "file": "tekel_v82343_3_trade_contract_tests.py",
+      "status": "ADDED",
+      "bytes": 12232,
+      "sha256": "f5d6cf290f2b1dd332183b83ef57a3ab995acfc5db5aa3902a9da0b79227a8f1"
+    },
+    {
+      "file": "tekel_v82343_structural_entry_authority_tests.py",
+      "status": "CHANGED",
+      "bytes": 8214,
+      "sha256": "c431d024f1ce6524f5a2897470e5fa03b08521ccf9dd8a4da15f3bb07b731156"
+    },
+    {
+      "file": "tekel_v8236_startup_recovery_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 7835,
+      "sha256": "fe88cc5d4243636cadb690eefe444e95ce31a6273716a4cbfceb67f34fa56a22"
+    },
+    {
+      "file": "tekel_v8237_finalization_ownership_risk_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 13225,
+      "sha256": "33fc4bd3ef54886d6f9a9d672bdfcbfa886021290ae8129a918c2deec7f7788b"
+    },
+    {
+      "file": "tekel_v8238_log_integrity_stream_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 16741,
+      "sha256": "0347a6ceae75bfec6f9e81e8291ed760ccf27bbbe87181d91f0cf3abbfc72567"
+    },
+    {
+      "file": "tekel_v8239_stream_epoch_research_durability_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 23185,
+      "sha256": "3f84ea8824d43d14423815eed282a861b28c1a45fe24bcd42571747db511e1f5"
+    },
+    {
+      "file": "tekel_v823_decision_tests.py",
+      "status": "IDENTICAL",
+      "bytes": 12595,
+      "sha256": "9a832465fb7c3d766354cf145e65cc52aa4d138c5cc28c6ce7a51de23fe3e1b5"
+    },
+    {
+      "file": "tekel_validation_sandbox.py",
+      "status": "IDENTICAL",
+      "bytes": 7794,
+      "sha256": "952ebb8f5f7362126bc9c801eae09ec4014c00b0fa22ca97d06552376e1ba02c"
+    },
+    {
+      "file": "templates/index.html",
+      "status": "CHANGED",
+      "bytes": 138107,
+      "sha256": "2855f4f40976f637c84d2cff4de204709ad7fea6a734ec97bfc7eb1a32596259"
+    },
+    {
+      "file": "user_data_stream.py",
+      "status": "IDENTICAL",
+      "bytes": 39074,
+      "sha256": "4c9dc07116e8b4f588a08cd2e910cf1501a9ba1cce74f8c7bb63c1d75d22b542"
+    },
+    {
+      "file": "validate_release.sh",
+      "status": "CHANGED",
+      "bytes": 1649,
+      "sha256": "b270f38f68b2af0291371271b9d8a7f86d560f8838076a691d04effbe652087f"
+    },
+    {
+      "file": "validate_types.sh",
+      "status": "IDENTICAL",
+      "bytes": 561,
+      "sha256": "65b95c0e1c4cc99ffde919b315cc4262cb4537cb7591bfd2594c448485c85b5d"
+    }
+  ],
+  "missing_baseline_files": [],
+  "removed_app_functions": [],
+  "modified_app_functions": [
+    "_apply_execution_accounting_to_history",
+    "_classify_instant_execution_trigger",
+    "_rebase_stale_alert_locked",
+    "_attach_shadow_gate_matrix_locked",
+    "_pick_best_alert_candidate_locked",
+    "_place_buy_and_sell_for_candidate",
+    "scan_loop"
+  ],
+  "unchanged_core_function_AST": {
+    "_canonical_candidate_admission_block": true,
+    "_market_regime_candidate_admission_block": true,
+    "trade_start_block_reason_locked": true,
+    "force_market_sell_after_timeout": true,
+    "monitor_active_trade_once": true,
+    "_place_paper_trade_for_candidate": true,
+    "register_closed_trade_outcome_locked": true
+  },
+  "financial_config_bytes_identical": true,
+  "scope_note": "Input forwarding and alias may change decisions; no threshold or risk policy calibration applied"
+}

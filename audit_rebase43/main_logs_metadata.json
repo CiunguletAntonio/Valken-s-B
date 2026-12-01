@@ -1,0 +1,210 @@
+[
+  {
+    "member": "logs/botafin.log.20.gz",
+    "lines": 10456,
+    "first": "2026-10-20 20:34:54,607",
+    "last": "2026-10-20 23:11:00,266",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.14.gz",
+    "lines": 7871,
+    "first": "2026-10-21 07:43:19,342",
+    "last": "2026-10-21 09:49:17,212",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.10.gz",
+    "lines": 8767,
+    "first": "2026-10-21 15:10:43,301",
+    "last": "2026-10-21 16:57:55,961",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.24.gz",
+    "lines": 10582,
+    "first": "2026-10-20 15:12:50,563",
+    "last": "2026-10-20 16:55:13,678",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log",
+    "lines": 681,
+    "first": "2026-10-22 18:07:02,734",
+    "last": "2026-10-22 18:23:40,047",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.11.gz",
+    "lines": 9733,
+    "first": "2026-10-21 12:59:30,599",
+    "last": "2026-10-21 15:10:39,261",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.21.gz",
+    "lines": 9338,
+    "first": "2026-10-20 19:08:35,790",
+    "last": "2026-10-20 20:34:54,606",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.15.gz",
+    "lines": 7792,
+    "first": "2026-10-21 05:32:59,334",
+    "last": "2026-10-21 07:43:12,548",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.5.gz",
+    "lines": 11237,
+    "first": "2026-10-21 23:45:47,863",
+    "last": "2026-10-22 03:33:26,188",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.1.gz",
+    "lines": 8086,
+    "first": "2026-10-22 15:42:40,432",
+    "last": "2026-10-22 18:06:54,028",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.4.gz",
+    "lines": 13158,
+    "first": "2026-10-22 03:33:39,960",
+    "last": "2026-10-22 08:55:53,605",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.18.gz",
+    "lines": 9343,
+    "first": "2026-10-21 00:05:48,895",
+    "last": "2026-10-21 01:41:00,499",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.3.gz",
+    "lines": 11622,
+    "first": "2026-10-22 08:55:53,607",
+    "last": "2026-10-22 13:23:02,357",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.7.gz",
+    "lines": 10742,
+    "first": "2026-10-21 19:00:08,039",
+    "last": "2026-10-21 21:16:55,807",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.6.gz",
+    "lines": 10731,
+    "first": "2026-10-21 21:16:55,808",
+    "last": "2026-10-21 23:45:47,862",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.19.gz",
+    "lines": 10029,
+    "first": "2026-10-20 23:11:13,095",
+    "last": "2026-10-21 00:05:48,894",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.2.gz",
+    "lines": 8047,
+    "first": "2026-10-22 13:23:04,372",
+    "last": "2026-10-22 15:42:40,432",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.12.gz",
+    "lines": 10837,
+    "first": "2026-10-21 10:37:54,717",
+    "last": "2026-10-21 12:59:30,587",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.9.gz",
+    "lines": 9486,
+    "first": "2026-10-21 16:57:56,969",
+    "last": "2026-10-21 18:12:35,106",
+    "errors_critical_by_event": {
+      "emergency_position_loss_exit_triggered": 1,
+      "global_risk_guard_armed": 1,
+      "adaptive_post_loss_recovery_armed": 1
+    },
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.22.gz",
+    "lines": 9939,
+    "first": "2026-10-20 17:21:14,383",
+    "last": "2026-10-20 19:08:35,790",
+    "errors_critical_by_event": {
+      "emergency_position_loss_exit_triggered": 1
+    },
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.16.gz",
+    "lines": 9634,
+    "first": "2026-10-21 03:35:53,001",
+    "last": "2026-10-21 05:32:59,334",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.23.gz",
+    "lines": 10757,
+    "first": "2026-10-20 16:55:13,678",
+    "last": "2026-10-20 17:21:14,382",
+    "errors_critical_by_event": {
+      "trade_start_blocked_required_execution_stream_unhealthy": 1
+    },
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.17.gz",
+    "lines": 7731,
+    "first": "2026-10-21 01:41:00,499",
+    "last": "2026-10-21 03:35:53,001",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.13.gz",
+    "lines": 9612,
+    "first": "2026-10-21 09:49:18,223",
+    "last": "2026-10-21 10:37:54,717",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  },
+  {
+    "member": "logs/botafin.log.8.gz",
+    "lines": 9619,
+    "first": "2026-10-21 18:12:35,107",
+    "last": "2026-10-21 19:00:08,039",
+    "errors_critical_by_event": {},
+    "version_mentions": {}
+  }
+]
