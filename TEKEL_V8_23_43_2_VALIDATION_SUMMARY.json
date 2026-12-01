@@ -1,0 +1,33 @@
+{
+  "app_version": "TEKEL_V8_23_43_2_RESPONSIVE_ENTRY_DECISION",
+  "baseline": "TEKEL_V8_23_43_1_BASELINE_UI_CONTRACT_FIX",
+  "functional_suite": {
+    "passed": 664,
+    "failed": 0,
+    "modules": 44,
+    "network_attempts": 0,
+    "new_tests": 16,
+    "state": "PASS"
+  },
+  "compile": {
+    "python_files": 83,
+    "bytecode_written": false,
+    "state": "PASS"
+  },
+  "static_audit": {
+    "issues": 0,
+    "state": "PASS"
+  },
+  "ui_runtime": {
+    "scenarios": 13,
+    "real_flask_fixture": true,
+    "dom_simulated": true,
+    "state": "PASS"
+  },
+  "full_release_gate": "FAIL_DEPENDENCY_LOCK_MISMATCH",
+  "pyright": "NOT_RUN_NOT_INSTALLED",
+  "financial_profitability": "NEEDS_VALIDATION",
+  "live_exchange_orders_sent": 0,
+  "deployed": false,
+  "exact_archive_verification": "See external delivery report; performed after packaging"
+}

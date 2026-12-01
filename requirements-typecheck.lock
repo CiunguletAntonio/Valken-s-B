@@ -1,0 +1,5 @@
+# Reproducible static type-check toolchain for TEKEL V8.23.33.
+# Runtime dependencies remain isolated in requirements.lock.
+pyright==1.1.405
+nodeenv==1.10.0
+typing_extensions==4.16.0

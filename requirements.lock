@@ -1,0 +1,17 @@
+# Complete runtime dependency graph validated for V8.23.33 on Python 3.12.
+# Keep direct and transitive versions deterministic; regenerate only after the
+# full disposable-sandbox release gate passes with the proposed graph.
+Flask==3.1.3
+Werkzeug==3.1.8
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+blinker==1.9.0
+click==8.4.2
+itsdangerous==2.2.0
+requests==2.34.2
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+urllib3==2.7.0
+python-dotenv==1.2.3
+websocket-client==1.9.0

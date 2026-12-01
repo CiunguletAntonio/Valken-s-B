@@ -1,0 +1,46 @@
+{
+  "version": "TEKEL_V8_23_43_STRUCTURAL_ENTRY_AUTHORITY_CALIBRATION",
+  "baseline": "TEKEL_V8_23_42_EXECUTION_ORDER_AUTHORITY_SEMANTIC_HARDENING",
+  "purpose": "Long-run log-driven structural entry authority calibration without strategy bypasses.",
+  "production_functions_removed": [],
+  "behavior_changes": [
+    "Normalize signed live pullback semantics in trade-path engine.",
+    "Full micro-retest directness credit only for structurally qualified reset evidence.",
+    "Watch late vertical reclaim extension without structural reset.",
+    "Watch flat aged BUY_READY reclaim without qualified reset.",
+    "Block dormant-liquidity alert-peak reclaim without retest when entry timing becomes high/severe.",
+    "Preserve component entry-timing severity as aggregate risk floor.",
+    "Complete historical MFE/MAE with authoritative terminal fill for learning integrity."
+  ],
+  "intentionally_unchanged": [
+    "OCO/staged profit runner contract",
+    "98% free-USDC allocation policy",
+    "emergency stop policy",
+    "Adaptive Hold 4h base / 10h normal horizon",
+    "market-context authority contract from V8.23.42"
+  ],
+  "validation": {
+    "compile_python_files": 79,
+    "static_audit_issues": 0,
+    "tests_passed": 635,
+    "tests_failed": 1,
+    "failure": "environment-only clean subprocess missing Flask"
+  },
+  "live_sample": {
+    "closed_trades": 12,
+    "wins": 9,
+    "net_pnl_sum_pct": 3.7471553480081945,
+    "direct_n": 7,
+    "direct_wins": 4,
+    "direct_net_sum_pct": -3.0839846438832694,
+    "controlled_retest_n": 5,
+    "controlled_retest_wins": 5,
+    "controlled_retest_net_sum_pct": 6.831139991891464
+  },
+  "targeted_replay": {
+    "historical_winners_remaining_executable": 9,
+    "APT": "WATCH_SHAKEOUT",
+    "BNB": "WATCH_SHAKEOUT",
+    "NEAR": "BLOCK_ENTRY_DRAWDOWN"
+  }
+}
