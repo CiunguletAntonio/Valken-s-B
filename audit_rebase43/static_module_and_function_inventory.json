@@ -1,0 +1,6594 @@
+{
+  "imports": {
+    "app.py": [
+      "detection_intelligence",
+      "market_stream",
+      "tekel_adaptive_hold_engine",
+      "tekel_adaptive_risk_recovery",
+      "tekel_authority_contract",
+      "tekel_binance_order_safety",
+      "tekel_endpoint_security",
+      "tekel_execution_accounting",
+      "tekel_expectancy_calibration",
+      "tekel_funnel_trace",
+      "tekel_gate_matrix",
+      "tekel_lifecycle_gate",
+      "tekel_market_context",
+      "tekel_paper_engine",
+      "tekel_process_lock",
+      "tekel_research_outcomes",
+      "tekel_runtime_config",
+      "tekel_scan_reliability",
+      "tekel_staged_profit_runner",
+      "tekel_state_ownership",
+      "tekel_state_schema",
+      "tekel_type_contracts",
+      "tekel_unified_decision",
+      "user_data_stream"
+    ],
+    "botafin_env_check.py": [
+      "tekel_endpoint_security",
+      "tekel_runtime_config"
+    ],
+    "conftest.py": [],
+    "detection_intelligence.py": [],
+    "market_stream.py": [],
+    "tekel_adaptive_hold_engine.py": [
+      "tekel_type_contracts"
+    ],
+    "tekel_adaptive_risk_recovery.py": [],
+    "tekel_authority_contract.py": [],
+    "tekel_binance_order_safety.py": [],
+    "tekel_compile_check.py": [],
+    "tekel_dependency_check.py": [],
+    "tekel_endpoint_security.py": [],
+    "tekel_execution_accounting.py": [],
+    "tekel_expectancy_calibration.py": [
+      "tekel_type_contracts"
+    ],
+    "tekel_funnel_analysis.py": [],
+    "tekel_funnel_trace.py": [],
+    "tekel_gate_matrix.py": [],
+    "tekel_gate_value_analysis.py": [],
+    "tekel_learning_replay.py": [
+      "tekel_type_contracts",
+      "tekel_unified_decision"
+    ],
+    "tekel_lifecycle_gate.py": [
+      "tekel_unified_decision"
+    ],
+    "tekel_log_learning_audit.py": [],
+    "tekel_market_context.py": [],
+    "tekel_paper_engine.py": [],
+    "tekel_process_lock.py": [],
+    "tekel_release_packager.py": [],
+    "tekel_replay_tests.py": [
+      "tekel_learning_replay"
+    ],
+    "tekel_research_outcomes.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_type_contracts"
+    ],
+    "tekel_runtime_config.py": [],
+    "tekel_runtime_guard_tests.py": [],
+    "tekel_scan_reliability.py": [],
+    "tekel_staged_profit_runner.py": [],
+    "tekel_state_ownership.py": [],
+    "tekel_state_schema.py": [],
+    "tekel_static_audit.py": [],
+    "tekel_test_support.py": [],
+    "tekel_type_contracts.py": [],
+    "tekel_unified_decision.py": [],
+    "tekel_v82310_instance_stream_logging_tests.py": [
+      "tekel_process_lock",
+      "tekel_v8232_execution_reliability_tests",
+      "user_data_stream"
+    ],
+    "tekel_v82311_validation_filter_tests.py": [
+      "tekel_test_support",
+      "tekel_v8232_execution_reliability_tests",
+      "tekel_validation_sandbox"
+    ],
+    "tekel_v82312_detection_lifecycle_tests.py": [
+      "tekel_lifecycle_gate",
+      "tekel_unified_decision"
+    ],
+    "tekel_v82312_single_slot_scan_depth_tests.py": [
+      "market_stream",
+      "tekel_expectancy_calibration",
+      "tekel_log_learning_audit",
+      "tekel_research_outcomes",
+      "tekel_scan_reliability",
+      "tekel_unified_decision",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82313_live_admission_reliability_tests.py": [
+      "market_stream",
+      "tekel_research_outcomes",
+      "tekel_scan_reliability",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82314_fixed_allocation_tests.py": [
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82315_adaptive_hold_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82316_false_negative_pipeline_tests.py": [
+      "tekel_log_learning_audit",
+      "tekel_research_outcomes",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82317_execution_recovery_tests.py": [
+      "tekel_binance_order_safety",
+      "tekel_expectancy_calibration",
+      "tekel_state_schema"
+    ],
+    "tekel_v82318_residual_safety_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_state_schema"
+    ],
+    "tekel_v82319_validation_stream_state_tests.py": [
+      "tekel_dependency_check",
+      "tekel_state_schema",
+      "tekel_test_support",
+      "tekel_v8232_execution_reliability_tests",
+      "user_data_stream"
+    ],
+    "tekel_v8231_safety_integration_tests.py": [
+      "tekel_execution_accounting",
+      "tekel_expectancy_calibration",
+      "tekel_paper_engine",
+      "tekel_runtime_config",
+      "tekel_state_schema",
+      "tekel_test_support",
+      "tekel_unified_decision",
+      "user_data_stream"
+    ],
+    "tekel_v82320_live_endpoint_preflight_tests.py": [
+      "market_stream",
+      "tekel_endpoint_security",
+      "user_data_stream"
+    ],
+    "tekel_v82321_null_safety_contract_tests.py": [
+      "tekel_execution_accounting",
+      "tekel_learning_replay",
+      "tekel_research_outcomes",
+      "tekel_state_schema",
+      "tekel_type_contracts"
+    ],
+    "tekel_v82322_staged_oco_runner_tests.py": [
+      "tekel_execution_accounting",
+      "tekel_staged_profit_runner",
+      "tekel_state_schema",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82323_command_center_ui_tests.py": [],
+    "tekel_v82324_ui_integration_tests.py": [],
+    "tekel_v82325_protection_stream_tests.py": [
+      "market_stream",
+      "tekel_binance_order_safety"
+    ],
+    "tekel_v82326_equity_recovery_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_state_schema"
+    ],
+    "tekel_v82327_adaptive_risk_recovery_tests.py": [
+      "tekel_adaptive_risk_recovery",
+      "tekel_state_schema"
+    ],
+    "tekel_v82328_final_integration_tests.py": [
+      "tekel_paper_engine"
+    ],
+    "tekel_v82329_live_configuration_tests.py": [],
+    "tekel_v82329_oco_fee_regime_payoff_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_adaptive_risk_recovery",
+      "tekel_staged_profit_runner"
+    ],
+    "tekel_v8232_execution_reliability_tests.py": [
+      "market_stream",
+      "tekel_paper_engine",
+      "tekel_state_schema",
+      "tekel_test_support",
+      "user_data_stream"
+    ],
+    "tekel_v82330_live_incident_integration_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_adaptive_risk_recovery",
+      "tekel_state_schema"
+    ],
+    "tekel_v82332_execution_truth_profit_exit_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_adaptive_risk_recovery",
+      "tekel_execution_accounting",
+      "tekel_expectancy_calibration",
+      "tekel_staged_profit_runner",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82333_exact_oco_ui_runtime_tests.py": [
+      "tekel_staged_profit_runner",
+      "tekel_v8232_execution_reliability_tests",
+      "user_data_stream"
+    ],
+    "tekel_v82334_recovery_quantity_ui_tests.py": [
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82336_release_state_isolation_tests.py": [
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82338_architecture_phase1_tests.py": [
+      "tekel_authority_contract",
+      "tekel_market_context",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82339_shadow_gate_state_ownership_tests.py": [
+      "tekel_gate_matrix",
+      "tekel_research_outcomes",
+      "tekel_state_ownership",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82340_full_funnel_tests.py": [
+      "tekel_funnel_analysis",
+      "tekel_funnel_trace"
+    ],
+    "tekel_v82341_market_context_depth_funnel_tests.py": [
+      "market_stream",
+      "tekel_funnel_analysis",
+      "tekel_funnel_trace",
+      "tekel_gate_value_analysis",
+      "tekel_market_context",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82342_execution_order_authority_tests.py": [
+      "tekel_adaptive_hold_engine",
+      "tekel_adaptive_risk_recovery",
+      "tekel_expectancy_calibration",
+      "tekel_market_context",
+      "tekel_unified_decision",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v82343_structural_entry_authority_tests.py": [
+      "tekel_unified_decision",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v8236_startup_recovery_tests.py": [
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v8237_finalization_ownership_risk_tests.py": [
+      "tekel_execution_accounting",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v8238_log_integrity_stream_tests.py": [
+      "detection_intelligence",
+      "market_stream",
+      "tekel_log_learning_audit",
+      "tekel_research_outcomes",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v8239_stream_epoch_research_durability_tests.py": [
+      "market_stream",
+      "tekel_paper_engine",
+      "tekel_research_outcomes",
+      "tekel_v8232_execution_reliability_tests"
+    ],
+    "tekel_v823_decision_tests.py": [
+      "tekel_unified_decision"
+    ],
+    "tekel_validation_sandbox.py": [],
+    "user_data_stream.py": []
+  },
+  "functions": {
+    "app.py": [
+      {
+        "name": "_dependency_install_message",
+        "line": 92
+      },
+      {
+        "name": "_clean_env_raw",
+        "line": 120
+      },
+      {
+        "name": "_stdlib_dotenv_values",
+        "line": 127
+      },
+      {
+        "name": "dotenv_values",
+        "line": 152
+      },
+      {
+        "name": "load_dotenv",
+        "line": 172
+      },
+      {
+        "name": "_clean_env_value",
+        "line": 315
+      },
+      {
+        "name": "_env_first_non_empty",
+        "line": 323
+      },
+      {
+        "name": "_env_truthy",
+        "line": 332
+      },
+      {
+        "name": "_env_int",
+        "line": 337
+      },
+      {
+        "name": "_env_float",
+        "line": 347
+      },
+      {
+        "name": "_env_decimal",
+        "line": 357
+      },
+      {
+        "name": "_env_first_raw",
+        "line": 367
+      },
+      {
+        "name": "_env_truthy_any",
+        "line": 376
+      },
+      {
+        "name": "_env_int_any",
+        "line": 380
+      },
+      {
+        "name": "_env_float_any",
+        "line": 389
+      },
+      {
+        "name": "_env_decimal_any",
+        "line": 398
+      },
+      {
+        "name": "_env_diagnostics",
+        "line": 407
+      },
+      {
+        "name": "env_error_message",
+        "line": 474
+      },
+      {
+        "name": "assert_live_credentials_ready",
+        "line": 493
+      },
+      {
+        "name": "print_startup_banner",
+        "line": 549
+      },
+      {
+        "name": "_runtime_mode_label",
+        "line": 1914
+      },
+      {
+        "name": "acquire_runtime_instance_locks",
+        "line": 1924
+      },
+      {
+        "name": "release_runtime_instance_locks",
+        "line": 1954
+      },
+      {
+        "name": "_is_priority_audit_event",
+        "line": 2168
+      },
+      {
+        "name": "BoundedFallbackQueueHandler",
+        "line": 2173
+      },
+      {
+        "name": "DrainingQueueListener",
+        "line": 2215
+      },
+      {
+        "name": "PriorityAuditFilter",
+        "line": 2233
+      },
+      {
+        "name": "stop_log_queue_listener_once",
+        "line": 2240
+      },
+      {
+        "name": "_gzip_log_namer",
+        "line": 2258
+      },
+      {
+        "name": "_gzip_log_rotator",
+        "line": 2262
+      },
+      {
+        "name": "log_event",
+        "line": 2310
+      },
+      {
+        "name": "logging_health_snapshot",
+        "line": 2319
+      },
+      {
+        "name": "log_event_delta",
+        "line": 2380
+      },
+      {
+        "name": "_user_data_rate_limit_callback",
+        "line": 2454
+      },
+      {
+        "name": "start_market_stream",
+        "line": 2499
+      },
+      {
+        "name": "start_user_data_stream",
+        "line": 2506
+      },
+      {
+        "name": "maybe_log_websocket_status",
+        "line": 2517
+      },
+      {
+        "name": "is_market_stream_healthy",
+        "line": 2531
+      },
+      {
+        "name": "periodic_market_stream_health",
+        "line": 2583
+      },
+      {
+        "name": "is_user_data_stream_healthy",
+        "line": 2621
+      },
+      {
+        "name": "wait_for_required_user_data_stream",
+        "line": 2637
+      },
+      {
+        "name": "wait_for_required_market_stream",
+        "line": 2695
+      },
+      {
+        "name": "record_perf_metric",
+        "line": 2733
+      },
+      {
+        "name": "log_latency_stage",
+        "line": 2757
+      },
+      {
+        "name": "perf_snapshot",
+        "line": 2768
+      },
+      {
+        "name": "maybe_log_perf_summary",
+        "line": 2786
+      },
+      {
+        "name": "safe_float",
+        "line": 2803
+      },
+      {
+        "name": "safe_decimal",
+        "line": 2811
+      },
+      {
+        "name": "extract_epoch_from_client_order_id",
+        "line": 2819
+      },
+      {
+        "name": "next_client_order_epoch_token",
+        "line": 2845
+      },
+      {
+        "name": "_safe_client_id_asset_token",
+        "line": 2854
+      },
+      {
+        "name": "_normalize_buy_suffix_from_linked_order_suffix",
+        "line": 2871
+      },
+      {
+        "name": "infer_buy_client_id_from_sell_client_id",
+        "line": 2887
+      },
+      {
+        "name": "_buy_suffix_from_client_order_id",
+        "line": 2905
+      },
+      {
+        "name": "build_linked_client_order_id",
+        "line": 2920
+      },
+      {
+        "name": "build_runtime_client_order_id",
+        "line": 2934
+      },
+      {
+        "name": "safe_int_required",
+        "line": 2940
+      },
+      {
+        "name": "safe_int",
+        "line": 2954
+      },
+      {
+        "name": "safe_optional_int",
+        "line": 2969
+      },
+      {
+        "name": "pct",
+        "line": 2983
+      },
+      {
+        "name": "decimal_pct_change",
+        "line": 2988
+      },
+      {
+        "name": "clamp",
+        "line": 3000
+      },
+      {
+        "name": "ema",
+        "line": 3005
+      },
+      {
+        "name": "decimal_to_str",
+        "line": 3018
+      },
+      {
+        "name": "floor_to_step",
+        "line": 3026
+      },
+      {
+        "name": "ceil_to_step",
+        "line": 3033
+      },
+      {
+        "name": "BinanceAPIError",
+        "line": 3047
+      },
+      {
+        "name": "BinanceRateLimitCooldownError",
+        "line": 3058
+      },
+      {
+        "name": "_response_payload",
+        "line": 3067
+      },
+      {
+        "name": "_retry_after_seconds",
+        "line": 3075
+      },
+      {
+        "name": "_rate_limit_cooldown_remaining_sec",
+        "line": 3110
+      },
+      {
+        "name": "_arm_binance_rate_limit_cooldown_seconds",
+        "line": 3115
+      },
+      {
+        "name": "_arm_binance_rate_limit_cooldown",
+        "line": 3145
+      },
+      {
+        "name": "_raise_if_binance_rate_limit_cooldown_active",
+        "line": 3152
+      },
+      {
+        "name": "_request",
+        "line": 3171
+      },
+      {
+        "name": "public_get_json",
+        "line": 3229
+      },
+      {
+        "name": "sync_binance_time",
+        "line": 3246
+      },
+      {
+        "name": "_signed_url",
+        "line": 3260
+      },
+      {
+        "name": "signed_request",
+        "line": 3271
+      },
+      {
+        "name": "get_account_info",
+        "line": 3354
+      },
+      {
+        "name": "get_asset_free_balance",
+        "line": 3359
+      },
+      {
+        "name": "place_spot_order",
+        "line": 3368
+      },
+      {
+        "name": "query_order",
+        "line": 3398
+      },
+      {
+        "name": "get_my_trades",
+        "line": 3412
+      },
+      {
+        "name": "_trade_rows_as_fills",
+        "line": 3421
+      },
+      {
+        "name": "_hydrate_order_fills",
+        "line": 3437
+      },
+      {
+        "name": "_commission_asset_usdc_price",
+        "line": 3480
+      },
+      {
+        "name": "_summarize_binance_order",
+        "line": 3562
+      },
+      {
+        "name": "_accounting_from_snapshot",
+        "line": 3590
+      },
+      {
+        "name": "cancel_order",
+        "line": 3625
+      },
+      {
+        "name": "cancel_replace_limit_sell_order",
+        "line": 3630
+      },
+      {
+        "name": "cancel_order_list",
+        "line": 3658
+      },
+      {
+        "name": "place_oco_sell_order",
+        "line": 3672
+      },
+      {
+        "name": "_extract_oco_orders",
+        "line": 3726
+      },
+      {
+        "name": "get_open_orders",
+        "line": 3748
+      },
+      {
+        "name": "_is_excluded_symbol",
+        "line": 3759
+      },
+      {
+        "name": "_is_delisting_symbol",
+        "line": 3768
+      },
+      {
+        "name": "get_exchange_info",
+        "line": 3776
+      },
+      {
+        "name": "get_exchange_pairs_usdt_and_usdc",
+        "line": 3809
+      },
+      {
+        "name": "_clone_klines",
+        "line": 3856
+      },
+      {
+        "name": "get_klines",
+        "line": 3861
+      },
+      {
+        "name": "get_daily_klines",
+        "line": 3886
+      },
+      {
+        "name": "symbol_had_day_over_25pct_last_3_closed",
+        "line": 3891
+      },
+      {
+        "name": "_utc_day_key",
+        "line": 3920
+      },
+      {
+        "name": "_daily_risk_next_reset_ts",
+        "line": 3925
+      },
+      {
+        "name": "_account_equity_usdc_snapshot",
+        "line": 3936
+      },
+      {
+        "name": "_adaptive_risk_recovery_config",
+        "line": 3998
+      },
+      {
+        "name": "_adaptive_risk_recovery_profile_snapshot_locked",
+        "line": 4034
+      },
+      {
+        "name": "_current_adaptive_risk_recovery_profile_locked",
+        "line": 4083
+      },
+      {
+        "name": "_equity_drawdown_mode",
+        "line": 4095
+      },
+      {
+        "name": "refresh_equity_drawdown_guard",
+        "line": 4107
+      },
+      {
+        "name": "_roll_daily_risk_state_locked",
+        "line": 4281
+      },
+      {
+        "name": "_publish_daily_risk_meta_locked",
+        "line": 4314
+      },
+      {
+        "name": "_daily_risk_block_reason_locked",
+        "line": 4326
+      },
+      {
+        "name": "_arm_daily_risk_stop_locked",
+        "line": 4343
+      },
+      {
+        "name": "_global_risk_metrics_locked",
+        "line": 4365
+      },
+      {
+        "name": "_publish_global_risk_meta_locked",
+        "line": 4381
+      },
+      {
+        "name": "_global_risk_block_reason_locked",
+        "line": 4390
+      },
+      {
+        "name": "_arm_global_risk_stop_locked",
+        "line": 4406
+      },
+      {
+        "name": "_refresh_daily_filter_cache_sync",
+        "line": 4424
+      },
+      {
+        "name": "_daily_filter_refresh_worker",
+        "line": 4532
+      },
+      {
+        "name": "refresh_daily_filter_cache",
+        "line": 4546
+      },
+      {
+        "name": "daily_filter_block_reason",
+        "line": 4589
+      },
+      {
+        "name": "parse_klines",
+        "line": 4599
+      },
+      {
+        "name": "extract_symbol_filters",
+        "line": 4614
+      },
+      {
+        "name": "market_quantity_constraints",
+        "line": 4695
+      },
+      {
+        "name": "build_market_sell_quantity_plan",
+        "line": 4711
+      },
+      {
+        "name": "validate_market_sell_order",
+        "line": 4735
+      },
+      {
+        "name": "_validate_price_filter",
+        "line": 4810
+      },
+      {
+        "name": "_validate_limit_sell_constraints",
+        "line": 4826
+      },
+      {
+        "name": "validate_limit_sell_order",
+        "line": 4857
+      },
+      {
+        "name": "validate_oco_sell_order",
+        "line": 4867
+      },
+      {
+        "name": "ret_window",
+        "line": 4902
+      },
+      {
+        "name": "segment_returns",
+        "line": 4909
+      },
+      {
+        "name": "vol_ratio_last",
+        "line": 4921
+      },
+      {
+        "name": "vol_ratio_last_2bars",
+        "line": 4930
+      },
+      {
+        "name": "clean_score",
+        "line": 4941
+      },
+      {
+        "name": "upper_wick_ratio_last",
+        "line": 4956
+      },
+      {
+        "name": "recent_low_distance",
+        "line": 4965
+      },
+      {
+        "name": "recent_high_breakout",
+        "line": 4975
+      },
+      {
+        "name": "recent_higher_low",
+        "line": 4985
+      },
+      {
+        "name": "btc_guard",
+        "line": 5000
+      },
+      {
+        "name": "score_reversal",
+        "line": 5008
+      },
+      {
+        "name": "classify_reversal",
+        "line": 5049
+      },
+      {
+        "name": "is_signal_status",
+        "line": 5075
+      },
+      {
+        "name": "_raw_ignition_probe",
+        "line": 5080
+      },
+      {
+        "name": "_raw_reclaim_continuation_probe",
+        "line": 5092
+      },
+      {
+        "name": "build_liquidity_profile",
+        "line": 5105
+      },
+      {
+        "name": "_sum_recent_quote_volume",
+        "line": 5180
+      },
+      {
+        "name": "_close_location_last",
+        "line": 5190
+      },
+      {
+        "name": "_last_candle_green",
+        "line": 5205
+      },
+      {
+        "name": "_quote_volume_quality",
+        "line": 5214
+      },
+      {
+        "name": "_runtime_reference_trade_notional_usdc",
+        "line": 5230
+      },
+      {
+        "name": "build_volume_vitality_profile",
+        "line": 5251
+      },
+      {
+        "name": "compact_audit_json",
+        "line": 5437
+      },
+      {
+        "name": "decode_audit_json",
+        "line": 5455
+      },
+      {
+        "name": "active_trade_audit_payload",
+        "line": 5472
+      },
+      {
+        "name": "_trade_effective_buy_ts",
+        "line": 5664
+      },
+      {
+        "name": "_append_oco_lifecycle_event_locked",
+        "line": 5674
+      },
+      {
+        "name": "ReversalRow",
+        "line": 5688
+      },
+      {
+        "name": "ActiveTrade",
+        "line": 5746
+      },
+      {
+        "name": "_set_startup_reconciliation_state_locked",
+        "line": 6600
+      },
+      {
+        "name": "preflight_live_trading_environment",
+        "line": 6624
+      },
+      {
+        "name": "_active_trade_from_dict",
+        "line": 6734
+      },
+      {
+        "name": "_atomic_write_json_file",
+        "line": 6744
+      },
+      {
+        "name": "save_runtime_state_locked",
+        "line": 6769
+      },
+      {
+        "name": "persist_runtime_state",
+        "line": 6876
+      },
+      {
+        "name": "require_runtime_state_persisted_locked",
+        "line": 6882
+      },
+      {
+        "name": "load_runtime_state_from_disk",
+        "line": 6893
+      },
+      {
+        "name": "set_state_recovery_required_locked",
+        "line": 7098
+      },
+      {
+        "name": "clear_state_recovery_locked",
+        "line": 7151
+      },
+      {
+        "name": "mark_position_unprotected_locked",
+        "line": 7199
+      },
+      {
+        "name": "enter_awaiting_manual_reconcile_locked",
+        "line": 7224
+      },
+      {
+        "name": "reset_trade_state",
+        "line": 7270
+      },
+      {
+        "name": "clear_candidates_locked",
+        "line": 7276
+      },
+      {
+        "name": "active_trade_in_progress",
+        "line": 7282
+      },
+      {
+        "name": "_latest_post_sell_tracker_for_symbol_locked",
+        "line": 7287
+      },
+      {
+        "name": "_latest_post_loss_tracker_for_symbol_locked",
+        "line": 7310
+      },
+      {
+        "name": "_post_loss_reentry_profile_locked",
+        "line": 7328
+      },
+      {
+        "name": "_post_sell_reentry_profile_locked",
+        "line": 7427
+      },
+      {
+        "name": "is_blocked_from_immediate_reentry",
+        "line": 7577
+      },
+      {
+        "name": "_playbook_signature_parts_from_mapping",
+        "line": 7587
+      },
+      {
+        "name": "_playbook_signature_from_mapping",
+        "line": 7597
+      },
+      {
+        "name": "_playbook_signatures_from_mapping",
+        "line": 7603
+      },
+      {
+        "name": "_prune_playbook_performance_ledger_locked",
+        "line": 7623
+      },
+      {
+        "name": "_playbook_performance_metrics",
+        "line": 7641
+      },
+      {
+        "name": "_playbook_performance_profile_locked",
+        "line": 7708
+      },
+      {
+        "name": "_register_playbook_outcome_locked",
+        "line": 7772
+      },
+      {
+        "name": "_normalize_closed_trade_outcome",
+        "line": 7847
+      },
+      {
+        "name": "_append_calibration_outcome",
+        "line": 7870
+      },
+      {
+        "name": "flush_close_effects_outbox_once",
+        "line": 7921
+      },
+      {
+        "name": "register_closed_trade_outcome_locked",
+        "line": 7950
+      },
+      {
+        "name": "trade_start_block_reason_locked",
+        "line": 8059
+      },
+      {
+        "name": "_closed_trade_id",
+        "line": 8126
+      },
+      {
+        "name": "add_trade_history_row",
+        "line": 8141
+      },
+      {
+        "name": "_closed_trade_state_snapshot_locked",
+        "line": 8153
+      },
+      {
+        "name": "_restore_closed_trade_state_snapshot_locked",
+        "line": 8181
+      },
+      {
+        "name": "_commit_closed_trade_state_locked",
+        "line": 8232
+      },
+      {
+        "name": "_rotate_jsonl_if_needed",
+        "line": 8275
+      },
+      {
+        "name": "_jsonl_contains_close_id",
+        "line": 8291
+      },
+      {
+        "name": "_append_jsonl_bounded",
+        "line": 8306
+      },
+      {
+        "name": "append_trade_journal",
+        "line": 8321
+      },
+      {
+        "name": "append_research_journal",
+        "line": 8332
+      },
+      {
+        "name": "_post_sell_tracker_key",
+        "line": 8344
+      },
+      {
+        "name": "_start_post_sell_continuation_tracker_locked",
+        "line": 8351
+      },
+      {
+        "name": "_classify_post_sell_continuation",
+        "line": 8430
+      },
+      {
+        "name": "_update_post_sell_continuation_tracker_locked",
+        "line": 8471
+      },
+      {
+        "name": "_loss_exit_initial_classification",
+        "line": 8593
+      },
+      {
+        "name": "_start_post_loss_recovery_tracker_locked",
+        "line": 8617
+      },
+      {
+        "name": "_classify_post_loss_recovery",
+        "line": 8691
+      },
+      {
+        "name": "_update_post_loss_recovery_tracker_locked",
+        "line": 8724
+      },
+      {
+        "name": "estimated_fee_metrics",
+        "line": 8817
+      },
+      {
+        "name": "get_ticker_price_decimal",
+        "line": 8839
+      },
+      {
+        "name": "get_market_snapshot",
+        "line": 8851
+      },
+      {
+        "name": "get_asset_balance_detail",
+        "line": 8885
+      },
+      {
+        "name": "_dust_threshold_for_symbol",
+        "line": 8894
+      },
+      {
+        "name": "_is_archived_or_missing_order_error",
+        "line": 8916
+      },
+      {
+        "name": "_active_trade_has_structural_position",
+        "line": 8932
+      },
+      {
+        "name": "_clear_invalid_active_trade_locked",
+        "line": 8963
+      },
+      {
+        "name": "_position_recovery_threshold",
+        "line": 8989
+      },
+      {
+        "name": "_rounded_recovered_balance_sell_plan",
+        "line": 9005
+      },
+      {
+        "name": "_recover_unprotected_position_from_balance_candidate",
+        "line": 9017
+      },
+      {
+        "name": "_enter_open_sell_recovery_required",
+        "line": 9118
+      },
+      {
+        "name": "_recover_linked_buy_accounting_for_sell",
+        "line": 9186
+      },
+      {
+        "name": "_enter_unowned_balance_recovery_required",
+        "line": 9234
+      },
+      {
+        "name": "_recover_live_position_from_account_balances",
+        "line": 9270
+      },
+      {
+        "name": "_recover_external_sell_order_from_account_trades",
+        "line": 9579
+      },
+      {
+        "name": "finalize_active_trade_external",
+        "line": 9706
+      },
+      {
+        "name": "_complete_closed_trade_path_extrema_with_terminal_fill",
+        "line": 9834
+      },
+      {
+        "name": "_apply_execution_accounting_to_history",
+        "line": 9859
+      },
+      {
+        "name": "finalize_active_trade_from_order",
+        "line": 9964
+      },
+      {
+        "name": "_current_market_heat_locked",
+        "line": 10094
+      },
+      {
+        "name": "_is_major_asset",
+        "line": 10102
+      },
+      {
+        "name": "_movement_priority",
+        "line": 10107
+      },
+      {
+        "name": "_classify_signal_progress_quality",
+        "line": 10155
+      },
+      {
+        "name": "_classify_entry_timing_geometry",
+        "line": 10236
+      },
+      {
+        "name": "_classify_entry_drawdown_risk",
+        "line": 10437
+      },
+      {
+        "name": "_should_block_entry_drawdown_risk",
+        "line": 10567
+      },
+      {
+        "name": "_entry_drawdown_can_defer_to_live_revalidation",
+        "line": 10589
+      },
+      {
+        "name": "_entry_drawdown_live_revalidation_block",
+        "line": 10618
+      },
+      {
+        "name": "_volume_live_confirmation_block",
+        "line": 10647
+      },
+      {
+        "name": "_dec_from_float",
+        "line": 10704
+      },
+      {
+        "name": "_candidate_has_strong_live_participation",
+        "line": 10714
+      },
+      {
+        "name": "_build_instant_microstructure_profile",
+        "line": 10733
+      },
+      {
+        "name": "_classify_instant_execution_trigger",
+        "line": 10766
+      },
+      {
+        "name": "_instant_execution_should_block",
+        "line": 11484
+      },
+      {
+        "name": "_lifecycle_gate_config",
+        "line": 11490
+      },
+      {
+        "name": "_data_quality_config",
+        "line": 11560
+      },
+      {
+        "name": "_finalist_competition_config",
+        "line": 11573
+      },
+      {
+        "name": "_tradeability_config",
+        "line": 11586
+      },
+      {
+        "name": "_thesis_progress_config",
+        "line": 11599
+      },
+      {
+        "name": "_post_buy_capital_competition_config",
+        "line": 11614
+      },
+      {
+        "name": "_adaptive_hold_config",
+        "line": 11626
+      },
+      {
+        "name": "_market_regime_entry_config",
+        "line": 11687
+      },
+      {
+        "name": "_market_regime_candidate_admission_block",
+        "line": 11706
+      },
+      {
+        "name": "_current_data_quality_profile",
+        "line": 11719
+      },
+      {
+        "name": "_tradeability_profile_snapshot_locked",
+        "line": 11738
+      },
+      {
+        "name": "_current_tradeability_profile_locked",
+        "line": 11749
+      },
+      {
+        "name": "_tradeability_candidate_admission_block",
+        "line": 11757
+      },
+      {
+        "name": "_playbook_probation_admission_block",
+        "line": 11802
+      },
+      {
+        "name": "_shadow_executable_alternative_profile",
+        "line": 11859
+      },
+      {
+        "name": "_capital_competition_profile_for_active_trade",
+        "line": 11907
+      },
+      {
+        "name": "_sync_unified_candidate_profiles",
+        "line": 11925
+      },
+      {
+        "name": "_canonical_candidate_admission_block",
+        "line": 11979
+      },
+      {
+        "name": "_counterfactual_decision_input",
+        "line": 12167
+      },
+      {
+        "name": "_fixed_trade_spend_from_free_usdc",
+        "line": 12216
+      },
+      {
+        "name": "_minimum_free_usdc_for_fixed_trade",
+        "line": 12227
+      },
+      {
+        "name": "_candidate_allocation_profile",
+        "line": 12232
+      },
+      {
+        "name": "_candidate_unified_audit_fields",
+        "line": 12262
+      },
+      {
+        "name": "_evaluate_static_lifecycle_profile",
+        "line": 12279
+      },
+      {
+        "name": "_sync_candidate_lifecycle_static_audit",
+        "line": 12310
+      },
+      {
+        "name": "_legacy_entry_guard_audit_profile",
+        "line": 12328
+      },
+      {
+        "name": "_enrich_instant_profile_with_lifecycle",
+        "line": 12349
+      },
+      {
+        "name": "_classify_stale_opportunity_rebase",
+        "line": 12395
+      },
+      {
+        "name": "_rebase_stale_alert_locked",
+        "line": 12487
+      },
+      {
+        "name": "_refresh_live_alert_validity_locked",
+        "line": 12553
+      },
+      {
+        "name": "_prune_live_alert_locked",
+        "line": 12641
+      },
+      {
+        "name": "_selection_router_score",
+        "line": 12671
+      },
+      {
+        "name": "_live_watchlist_pin_symbols_locked",
+        "line": 12748
+      },
+      {
+        "name": "_merge_live_watchlist_symbols_locked",
+        "line": 12779
+      },
+      {
+        "name": "_refresh_live_tape_watchlist_from_candidates",
+        "line": 12790
+      },
+      {
+        "name": "_radar_entry_burst_score",
+        "line": 12824
+      },
+      {
+        "name": "_capital_slot_dominance_guard_locked",
+        "line": 12899
+      },
+      {
+        "name": "_refresh_live_tape_watchlist_from_radar_locked",
+        "line": 13038
+      },
+      {
+        "name": "_candidate_ranking_log_row",
+        "line": 13085
+      },
+      {
+        "name": "_shadow_all_candidate_gates_locked",
+        "line": 13173
+      },
+      {
+        "name": "_attach_shadow_gate_matrix_locked",
+        "line": 13510
+      },
+      {
+        "name": "_pick_best_alert_candidate_locked",
+        "line": 13573
+      },
+      {
+        "name": "_extract_fill_avg",
+        "line": 14477
+      },
+      {
+        "name": "_get_symbol_info",
+        "line": 14485
+      },
+      {
+        "name": "validate_trade_symbol_before_buy",
+        "line": 14498
+      },
+      {
+        "name": "_final_buy_price_drift_guard",
+        "line": 14555
+      },
+      {
+        "name": "find_open_sell_order_by_client_id",
+        "line": 14601
+      },
+      {
+        "name": "_open_sell_remaining_qty",
+        "line": 14618
+      },
+      {
+        "name": "_open_sell_qty_matches_expected",
+        "line": 14625
+      },
+      {
+        "name": "_bot_sell_prefixes",
+        "line": 14643
+      },
+      {
+        "name": "find_open_bot_sell_order",
+        "line": 14658
+      },
+      {
+        "name": "find_any_open_sell_order_for_position",
+        "line": 14713
+      },
+      {
+        "name": "attach_open_sell_order_locked",
+        "line": 14769
+      },
+      {
+        "name": "_is_bot_sell_client_order_id",
+        "line": 14802
+      },
+      {
+        "name": "_remaining_qty_after_order",
+        "line": 14807
+      },
+      {
+        "name": "_set_authoritative_exit_reason_locked",
+        "line": 14814
+      },
+      {
+        "name": "_mark_uncertain_exit_locked",
+        "line": 14823
+      },
+      {
+        "name": "_clear_uncertain_exit_metadata_locked",
+        "line": 14841
+      },
+      {
+        "name": "_restore_protection_after_deterministic_exit_reject",
+        "line": 14851
+      },
+      {
+        "name": "exit_active_trade_with_market_sell",
+        "line": 14917
+      },
+      {
+        "name": "recover_submitted_buy_by_client_id",
+        "line": 15288
+      },
+      {
+        "name": "recover_submitted_sell_by_client_id",
+        "line": 15308
+      },
+      {
+        "name": "attach_exit_sell_order_locked",
+        "line": 15327
+      },
+      {
+        "name": "_schedule_uncertain_exit_retry_locked",
+        "line": 15357
+      },
+      {
+        "name": "_reconcile_uncertain_exit_from_exchange_truth",
+        "line": 15366
+      },
+      {
+        "name": "resolve_uncertain_exit_sell_once",
+        "line": 15583
+      },
+      {
+        "name": "_clear_pending_exchange_identity_locked",
+        "line": 15701
+      },
+      {
+        "name": "_query_sell_by_client_id_once",
+        "line": 15712
+      },
+      {
+        "name": "_adopt_pending_triggered_oco_floor",
+        "line": 15726
+      },
+      {
+        "name": "resolve_pending_protection_identity_once",
+        "line": 15875
+      },
+      {
+        "name": "retain_uncertain_protection_submission_locked_state",
+        "line": 16202
+      },
+      {
+        "name": "_build_sell_plan",
+        "line": 16243
+      },
+      {
+        "name": "_place_limit_sell_order",
+        "line": 16259
+      },
+      {
+        "name": "_order_aggregate_fill",
+        "line": 16334
+      },
+      {
+        "name": "_adopt_partial_buy_snapshot_locked",
+        "line": 16342
+      },
+      {
+        "name": "_buy_timeout_cancel_and_reconcile",
+        "line": 16409
+      },
+      {
+        "name": "_sell_fill_identity",
+        "line": 16444
+      },
+      {
+        "name": "_merge_sell_execution_ledger_locked",
+        "line": 16451
+      },
+      {
+        "name": "_sell_inventory_residual_from_snapshot",
+        "line": 16537
+      },
+      {
+        "name": "_block_on_sell_inventory_mismatch_locked",
+        "line": 16550
+      },
+      {
+        "name": "_finalize_active_trade_if_inventory_zero",
+        "line": 16564
+      },
+      {
+        "name": "_retain_residual_position_after_sell",
+        "line": 16623
+      },
+      {
+        "name": "protect_position_after_buy_response",
+        "line": 16669
+      },
+      {
+        "name": "_protect_position_after_buy_response_owned",
+        "line": 16732
+      },
+      {
+        "name": "_place_buy_and_sell_for_candidate",
+        "line": 17084
+      },
+      {
+        "name": "_place_paper_trade_for_candidate",
+        "line": 17694
+      },
+      {
+        "name": "monitor_paper_trade_once",
+        "line": 17738
+      },
+      {
+        "name": "maybe_start_trade",
+        "line": 17760
+      },
+      {
+        "name": "retry_protect_unprotected_position_once",
+        "line": 17884
+      },
+      {
+        "name": "_retry_protect_unprotected_position_once_owned",
+        "line": 17890
+      },
+      {
+        "name": "force_market_sell_after_timeout",
+        "line": 18053
+      },
+      {
+        "name": "handle_terminal_sell_order_without_full_fill",
+        "line": 18141
+      },
+      {
+        "name": "_active_trade_live_profile_for_thesis",
+        "line": 18238
+      },
+      {
+        "name": "_adaptive_recovery_metrics_locked",
+        "line": 18263
+      },
+      {
+        "name": "_apply_adaptive_loss_exit_confirmation",
+        "line": 18308
+      },
+      {
+        "name": "maybe_log_active_trade_heartbeat",
+        "line": 18360
+      },
+      {
+        "name": "evaluate_post_buy_thesis_health_snapshot",
+        "line": 18622
+      },
+      {
+        "name": "maybe_exit_on_post_buy_thesis_failure",
+        "line": 18750
+      },
+      {
+        "name": "maybe_enforce_runner_profit_floor",
+        "line": 18835
+      },
+      {
+        "name": "reconcile_manual_or_external_position_once",
+        "line": 18964
+      },
+      {
+        "name": "resolve_uncertain_buy_once",
+        "line": 19118
+      },
+      {
+        "name": "rsi_last",
+        "line": 19177
+      },
+      {
+        "name": "ema_series",
+        "line": 19199
+      },
+      {
+        "name": "macd_hist_last",
+        "line": 19212
+      },
+      {
+        "name": "_active_trade_scan_symbol",
+        "line": 19226
+      },
+      {
+        "name": "_active_trade_exit_profile_snapshot",
+        "line": 19235
+      },
+      {
+        "name": "_target_pct_from_prices",
+        "line": 19274
+      },
+      {
+        "name": "_runner_reprice_limit",
+        "line": 19281
+      },
+      {
+        "name": "_dynamic_runner_floor_pct",
+        "line": 19286
+      },
+      {
+        "name": "_runner_floor_prices",
+        "line": 19310
+      },
+      {
+        "name": "_cancel_replace_new_order_definitely_failed",
+        "line": 19323
+      },
+      {
+        "name": "_restore_limit_after_replacement_failure",
+        "line": 19337
+      },
+      {
+        "name": "_try_upgrade_runner_to_oco_floor",
+        "line": 19394
+      },
+      {
+        "name": "_check_active_oco_completion_before_external_close",
+        "line": 19603
+      },
+      {
+        "name": "_adopt_active_oco_floor_leg_if_triggered",
+        "line": 19681
+      },
+      {
+        "name": "_check_oco_floor_fill_if_target_canceled",
+        "line": 19778
+      },
+      {
+        "name": "_alert_state_needs_persist_locked",
+        "line": 19785
+      },
+      {
+        "name": "persist_alert_state_locked",
+        "line": 19794
+      },
+      {
+        "name": "_market_heat_label",
+        "line": 19800
+      },
+      {
+        "name": "_top_scan_rows",
+        "line": 19811
+      },
+      {
+        "name": "_market_context_observable_symbols",
+        "line": 19832
+      },
+      {
+        "name": "_build_market_context_snapshot",
+        "line": 19868
+      },
+      {
+        "name": "_maybe_publish_market_context_locked",
+        "line": 20106
+      },
+      {
+        "name": "_movement_scoreboard_next_action",
+        "line": 20188
+      },
+      {
+        "name": "_build_movement_research_scoreboard_locked",
+        "line": 20206
+      },
+      {
+        "name": "_dedupe_opportunity_rows_by_symbol",
+        "line": 20284
+      },
+      {
+        "name": "_maybe_log_active_opportunity_cost_locked",
+        "line": 20302
+      },
+      {
+        "name": "_movement_radar_thresholds",
+        "line": 20355
+      },
+      {
+        "name": "_is_movement_radar_candidate",
+        "line": 20365
+      },
+      {
+        "name": "_update_opportunity_radar_locked",
+        "line": 20377
+      },
+      {
+        "name": "_runner_shadow_audit",
+        "line": 20620
+      },
+      {
+        "name": "_is_runner_prearm_candidate",
+        "line": 20634
+      },
+      {
+        "name": "_safe_json_preview",
+        "line": 20689
+      },
+      {
+        "name": "_active_trade_profit_continuation_micro_profile",
+        "line": 20696
+      },
+      {
+        "name": "_score_profit_continuation_profile",
+        "line": 20708
+      },
+      {
+        "name": "evaluate_profit_extension_context",
+        "line": 20782
+      },
+      {
+        "name": "replace_active_sell_order_target",
+        "line": 21038
+      },
+      {
+        "name": "_staged_runner_roundtrip_fee_pct",
+        "line": 21268
+      },
+      {
+        "name": "_staged_runner_cost_basis_profile",
+        "line": 21282
+      },
+      {
+        "name": "_staged_runner_exact_cost_basis",
+        "line": 21427
+      },
+      {
+        "name": "_encode_pending_runner_transition",
+        "line": 21432
+      },
+      {
+        "name": "_build_staged_runner_decision",
+        "line": 21458
+      },
+      {
+        "name": "_resolve_staged_trailing_delta",
+        "line": 21651
+      },
+      {
+        "name": "_prepare_staged_oco_plan",
+        "line": 21674
+      },
+      {
+        "name": "_activate_staged_oco_locked",
+        "line": 21768
+      },
+      {
+        "name": "_restore_previous_oco_after_staged_failure",
+        "line": 21836
+      },
+      {
+        "name": "_execute_staged_oco_transition",
+        "line": 21901
+      },
+      {
+        "name": "_activate_core_runner_locked",
+        "line": 22147
+      },
+      {
+        "name": "_restore_standard_after_core_runner_abort",
+        "line": 22234
+      },
+      {
+        "name": "_execute_core_runner_split_transition",
+        "line": 22273
+      },
+      {
+        "name": "_core_runner_residual_locked",
+        "line": 22562
+      },
+      {
+        "name": "_monitor_core_runner_orders_once",
+        "line": 22566
+      },
+      {
+        "name": "_abort_pending_core_runner_to_standard",
+        "line": 22740
+      },
+      {
+        "name": "_resume_core_runner_oco_submit",
+        "line": 22807
+      },
+      {
+        "name": "resolve_pending_staged_runner_identity_once",
+        "line": 22883
+      },
+      {
+        "name": "_prepare_oco_for_market_exit",
+        "line": 23042
+      },
+      {
+        "name": "_prepare_core_runner_for_market_exit",
+        "line": 23176
+      },
+      {
+        "name": "_execute_exact_fallback_limit_transition",
+        "line": 23256
+      },
+      {
+        "name": "maybe_manage_staged_profit_runner",
+        "line": 23335
+      },
+      {
+        "name": "_runner_extension_protection_gate",
+        "line": 23507
+      },
+      {
+        "name": "maybe_extend_profit_target",
+        "line": 23548
+      },
+      {
+        "name": "_user_data_order_snapshot",
+        "line": 23845
+      },
+      {
+        "name": "maybe_exit_on_emergency_position_loss",
+        "line": 23879
+      },
+      {
+        "name": "monitor_active_trade_once",
+        "line": 23922
+      },
+      {
+        "name": "_monitor_active_trade_once_owned",
+        "line": 23928
+      },
+      {
+        "name": "_recover_open_core_runner_trade_from_orders",
+        "line": 24140
+      },
+      {
+        "name": "_recover_open_oco_trade_from_orders",
+        "line": 24378
+      },
+      {
+        "name": "_reconcile_pending_buy_on_startup",
+        "line": 24647
+      },
+      {
+        "name": "_validate_recorded_open_sell_on_startup",
+        "line": 24763
+      },
+      {
+        "name": "_reconcile_persisted_symbol_absent_from_exchange_universe",
+        "line": 24821
+      },
+      {
+        "name": "_reconcile_active_trade_on_startup_impl",
+        "line": 24918
+      },
+      {
+        "name": "reconcile_active_trade_on_startup",
+        "line": 25338
+      },
+      {
+        "name": "_safe_log10_component",
+        "line": 25401
+      },
+      {
+        "name": "_pair_live_prefilter_score",
+        "line": 25408
+      },
+      {
+        "name": "_select_rest_scan_pairs",
+        "line": 25468
+      },
+      {
+        "name": "_research_execution_window_id",
+        "line": 25557
+      },
+      {
+        "name": "_research_quote_from_ticker_map",
+        "line": 25571
+      },
+      {
+        "name": "_blocked_counterfactual_local_quote",
+        "line": 25585
+      },
+      {
+        "name": "_compact_counterfactual_profile",
+        "line": 25623
+      },
+      {
+        "name": "_blocked_gate_profile_snapshot",
+        "line": 25695
+      },
+      {
+        "name": "_compact_shadow_gate_matrix",
+        "line": 25740
+      },
+      {
+        "name": "_record_blocked_counterfactual_locked",
+        "line": 25781
+      },
+      {
+        "name": "_sync_research_dataset_health_locked",
+        "line": 25875
+      },
+      {
+        "name": "_refresh_research_outcomes_locked",
+        "line": 25900
+      },
+      {
+        "name": "_run_instant_research_decision_locked",
+        "line": 25969
+      },
+      {
+        "name": "_refresh_exchange_pairs_for_startup_reconcile",
+        "line": 26128
+      },
+      {
+        "name": "_active_trade_monitor_cycle_once",
+        "line": 26149
+      },
+      {
+        "name": "active_trade_monitor_loop",
+        "line": 26176
+      },
+      {
+        "name": "_scan_loop_next_wait_sec",
+        "line": 26204
+      },
+      {
+        "name": "scan_loop",
+        "line": 26216
+      },
+      {
+        "name": "_active_operational_incident",
+        "line": 27912
+      },
+      {
+        "name": "apply_dashboard_security_headers",
+        "line": 27972
+      },
+      {
+        "name": "home",
+        "line": 27988
+      },
+      {
+        "name": "api_ui_overview",
+        "line": 27994
+      },
+      {
+        "name": "api_health",
+        "line": 28146
+      },
+      {
+        "name": "api_state",
+        "line": 28244
+      },
+      {
+        "name": "coordinated_shutdown",
+        "line": 28285
+      },
+      {
+        "name": "_signal_shutdown",
+        "line": 28371
+      }
+    ],
+    "botafin_env_check.py": [
+      {
+        "name": "clean",
+        "line": 16
+      },
+      {
+        "name": "looks_like_placeholder",
+        "line": 23
+      },
+      {
+        "name": "parse_dotenv",
+        "line": 34
+      },
+      {
+        "name": "critical_config_audit",
+        "line": 73
+      },
+      {
+        "name": "first",
+        "line": 356
+      }
+    ],
+    "conftest.py": [
+      {
+        "name": "_cleanup",
+        "line": 20
+      }
+    ],
+    "detection_intelligence.py": [
+      {
+        "name": "_pct",
+        "line": 13
+      },
+      {
+        "name": "_clamp",
+        "line": 20
+      },
+      {
+        "name": "_avg",
+        "line": 25
+      },
+      {
+        "name": "_ema",
+        "line": 30
+      },
+      {
+        "name": "_candle_position",
+        "line": 42
+      },
+      {
+        "name": "_body_ratio",
+        "line": 50
+      },
+      {
+        "name": "_upper_wick_ratio",
+        "line": 58
+      },
+      {
+        "name": "_lower_wick_ratio",
+        "line": 66
+      },
+      {
+        "name": "_ret_window",
+        "line": 74
+      },
+      {
+        "name": "_largest_red_midpoint",
+        "line": 81
+      },
+      {
+        "name": "_green_volume_share",
+        "line": 103
+      },
+      {
+        "name": "_red_volume_decay",
+        "line": 118
+      },
+      {
+        "name": "_seller_control_loss",
+        "line": 134
+      },
+      {
+        "name": "_reclaim_quality",
+        "line": 207
+      },
+      {
+        "name": "_volume_quality",
+        "line": 246
+      },
+      {
+        "name": "_pair_confirmation",
+        "line": 302
+      },
+      {
+        "name": "_fake_bounce_risk",
+        "line": 339
+      },
+      {
+        "name": "build_detection_profile",
+        "line": 382
+      },
+      {
+        "name": "_compression_profile",
+        "line": 474
+      },
+      {
+        "name": "_ignition_impulse_quality",
+        "line": 518
+      },
+      {
+        "name": "build_ignition_profile",
+        "line": 573
+      },
+      {
+        "name": "_reclaim_continuation_structure",
+        "line": 655
+      },
+      {
+        "name": "build_reclaim_continuation_profile",
+        "line": 767
+      },
+      {
+        "name": "classify_movement_context",
+        "line": 848
+      },
+      {
+        "name": "evaluate_alert_lifecycle",
+        "line": 1007
+      }
+    ],
+    "market_stream.py": [
+      {
+        "name": "PriceSnapshot",
+        "line": 15
+      },
+      {
+        "name": "MarketStreamCache",
+        "line": 24
+      }
+    ],
+    "tekel_adaptive_hold_engine.py": [
+      {
+        "name": "_f",
+        "line": 32
+      },
+      {
+        "name": "_b",
+        "line": 39
+      },
+      {
+        "name": "_clamp",
+        "line": 43
+      },
+      {
+        "name": "_normalize_thesis_state",
+        "line": 47
+      },
+      {
+        "name": "_market_profile",
+        "line": 77
+      },
+      {
+        "name": "_microstructure_profile",
+        "line": 122
+      },
+      {
+        "name": "_recovery_ratio",
+        "line": 199
+      },
+      {
+        "name": "_structural_score",
+        "line": 207
+      },
+      {
+        "name": "_probabilities",
+        "line": 250
+      },
+      {
+        "name": "_recommended_horizon",
+        "line": 294
+      },
+      {
+        "name": "evaluate_adaptive_hold",
+        "line": 324
+      }
+    ],
+    "tekel_adaptive_risk_recovery.py": [
+      {
+        "name": "_f",
+        "line": 16
+      },
+      {
+        "name": "_i",
+        "line": 24
+      },
+      {
+        "name": "_b",
+        "line": 31
+      },
+      {
+        "name": "_m",
+        "line": 37
+      },
+      {
+        "name": "classify_market_stress",
+        "line": 41
+      },
+      {
+        "name": "evaluate_market_regime_entry",
+        "line": 157
+      },
+      {
+        "name": "build_adaptive_risk_recovery_profile",
+        "line": 414
+      },
+      {
+        "name": "recovery_candidate_requirements",
+        "line": 569
+      },
+      {
+        "name": "evaluate_recovery_candidate",
+        "line": 609
+      }
+    ],
+    "tekel_authority_contract.py": [
+      {
+        "name": "AuthorityDescriptor",
+        "line": 22
+      },
+      {
+        "name": "authority_for_stage",
+        "line": 108
+      },
+      {
+        "name": "authority_fields",
+        "line": 121
+      },
+      {
+        "name": "registered_stage_count",
+        "line": 126
+      },
+      {
+        "name": "registered_authorities",
+        "line": 130
+      }
+    ],
+    "tekel_binance_order_safety.py": [
+      {
+        "name": "MutationErrorClassification",
+        "line": 28
+      },
+      {
+        "name": "_clean_component",
+        "line": 44
+      },
+      {
+        "name": "validate_client_order_id",
+        "line": 55
+      },
+      {
+        "name": "build_client_order_id",
+        "line": 65
+      },
+      {
+        "name": "_extract_payload",
+        "line": 105
+      },
+      {
+        "name": "classify_mutation_exception",
+        "line": 110
+      }
+    ],
+    "tekel_compile_check.py": [
+      {
+        "name": "main",
+        "line": 8
+      }
+    ],
+    "tekel_dependency_check.py": [
+      {
+        "name": "locked_versions",
+        "line": 28
+      },
+      {
+        "name": "dependency_report",
+        "line": 47
+      },
+      {
+        "name": "main",
+        "line": 113
+      }
+    ],
+    "tekel_endpoint_security.py": [
+      {
+        "name": "EndpointSecurityResult",
+        "line": 28
+      },
+      {
+        "name": "_parse_url",
+        "line": 37
+      },
+      {
+        "name": "_validate_rest",
+        "line": 61
+      },
+      {
+        "name": "_validate_market_ws",
+        "line": 79
+      },
+      {
+        "name": "_validate_user_data_ws",
+        "line": 97
+      },
+      {
+        "name": "validate_live_endpoint_security",
+        "line": 115
+      }
+    ],
+    "tekel_execution_accounting.py": [
+      {
+        "name": "dec",
+        "line": 17
+      },
+      {
+        "name": "CommissionComponent",
+        "line": 27
+      },
+      {
+        "name": "OrderAccounting",
+        "line": 40
+      },
+      {
+        "name": "_normalize_fills",
+        "line": 78
+      },
+      {
+        "name": "fills_complete_for_accounting",
+        "line": 85
+      },
+      {
+        "name": "summarize_order",
+        "line": 111
+      },
+      {
+        "name": "realized_trade_accounting",
+        "line": 245
+      }
+    ],
+    "tekel_expectancy_calibration.py": [
+      {
+        "name": "f",
+        "line": 29
+      },
+      {
+        "name": "_read_jsonl",
+        "line": 36
+      },
+      {
+        "name": "_outcome_exclusion_reason",
+        "line": 55
+      },
+      {
+        "name": "normalize_outcome",
+        "line": 88
+      },
+      {
+        "name": "_group_stats",
+        "line": 135
+      },
+      {
+        "name": "_percentile",
+        "line": 176
+      },
+      {
+        "name": "_predict_probability",
+        "line": 191
+      },
+      {
+        "name": "build_calibration_artifact",
+        "line": 198
+      },
+      {
+        "name": "write_calibration_artifact_atomic",
+        "line": 308
+      },
+      {
+        "name": "rebuild_calibration_artifact_from_ledger",
+        "line": 321
+      },
+      {
+        "name": "load_calibration_artifact",
+        "line": 333
+      },
+      {
+        "name": "apply_calibration",
+        "line": 343
+      },
+      {
+        "name": "main",
+        "line": 410
+      }
+    ],
+    "tekel_funnel_analysis.py": [
+      {
+        "name": "_f",
+        "line": 19
+      },
+      {
+        "name": "_journal_paths",
+        "line": 26
+      },
+      {
+        "name": "iter_traces",
+        "line": 38
+      },
+      {
+        "name": "Episode",
+        "line": 87
+      },
+      {
+        "name": "build_episodes",
+        "line": 101
+      },
+      {
+        "name": "_future_path",
+        "line": 138
+      },
+      {
+        "name": "evaluate_episodes",
+        "line": 143
+      },
+      {
+        "name": "summarize",
+        "line": 215
+      },
+      {
+        "name": "write_csv",
+        "line": 257
+      },
+      {
+        "name": "main",
+        "line": 274
+      }
+    ],
+    "tekel_funnel_trace.py": [
+      {
+        "name": "_safe_scalar",
+        "line": 57
+      },
+      {
+        "name": "make_funnel_trace_id",
+        "line": 67
+      },
+      {
+        "name": "new_trace",
+        "line": 72
+      },
+      {
+        "name": "record_stage",
+        "line": 106
+      },
+      {
+        "name": "mark_not_evaluated_after",
+        "line": 135
+      },
+      {
+        "name": "finalize_trace",
+        "line": 147
+      },
+      {
+        "name": "compact_trace",
+        "line": 178
+      },
+      {
+        "name": "terminal_fingerprint",
+        "line": 241
+      },
+      {
+        "name": "FunnelTraceJournal",
+        "line": 258
+      }
+    ],
+    "tekel_gate_matrix.py": [
+      {
+        "name": "GateDecision",
+        "line": 22
+      },
+      {
+        "name": "make_decision",
+        "line": 46
+      },
+      {
+        "name": "error_decision",
+        "line": 78
+      },
+      {
+        "name": "skipped_decision",
+        "line": 97
+      },
+      {
+        "name": "summarize_gate_matrix",
+        "line": 115
+      },
+      {
+        "name": "attach_live_first_blocker",
+        "line": 159
+      }
+    ],
+    "tekel_gate_value_analysis.py": [
+      {
+        "name": "_open_text",
+        "line": 34
+      },
+      {
+        "name": "_iter_log_paths",
+        "line": 40
+      },
+      {
+        "name": "_json_from_log_line",
+        "line": 49
+      },
+      {
+        "name": "iter_events",
+        "line": 71
+      },
+      {
+        "name": "_f",
+        "line": 83
+      },
+      {
+        "name": "_event_ts",
+        "line": 91
+      },
+      {
+        "name": "_new_bucket",
+        "line": 95
+      },
+      {
+        "name": "_update_bucket",
+        "line": 110
+      },
+      {
+        "name": "_finalize_bucket",
+        "line": 131
+      },
+      {
+        "name": "analyze",
+        "line": 156
+      },
+      {
+        "name": "write_csv",
+        "line": 249
+      },
+      {
+        "name": "main",
+        "line": 261
+      }
+    ],
+    "tekel_learning_replay.py": [
+      {
+        "name": "_parse_log_ts",
+        "line": 51
+      },
+      {
+        "name": "_safe_float",
+        "line": 64
+      },
+      {
+        "name": "_pct",
+        "line": 73
+      },
+      {
+        "name": "_is_replay_file",
+        "line": 77
+      },
+      {
+        "name": "_iter_source_lines",
+        "line": 81
+      },
+      {
+        "name": "_event_relevant",
+        "line": 110
+      },
+      {
+        "name": "load_events",
+        "line": 128
+      },
+      {
+        "name": "_same_trade",
+        "line": 184
+      },
+      {
+        "name": "_best_post_sell_tracker",
+        "line": 200
+      },
+      {
+        "name": "_best_post_loss_tracker",
+        "line": 212
+      },
+      {
+        "name": "_classify_after_sell",
+        "line": 226
+      },
+      {
+        "name": "_trade_lifecycle_profile",
+        "line": 239
+      },
+      {
+        "name": "_playbook_signature",
+        "line": 255
+      },
+      {
+        "name": "run_counterfactual_decision_replay",
+        "line": 262
+      },
+      {
+        "name": "analyze",
+        "line": 356
+      },
+      {
+        "name": "main",
+        "line": 592
+      }
+    ],
+    "tekel_lifecycle_gate.py": [
+      {
+        "name": "_f",
+        "line": 25
+      },
+      {
+        "name": "_s",
+        "line": 34
+      },
+      {
+        "name": "_b",
+        "line": 40
+      },
+      {
+        "name": "_add_unique",
+        "line": 44
+      },
+      {
+        "name": "_nested",
+        "line": 49
+      },
+      {
+        "name": "_movement_phase",
+        "line": 54
+      },
+      {
+        "name": "evaluate_lifecycle_gate",
+        "line": 181
+      }
+    ],
+    "tekel_log_learning_audit.py": [
+      {
+        "name": "_open_text",
+        "line": 20
+      },
+      {
+        "name": "_parse_ts",
+        "line": 24
+      },
+      {
+        "name": "iter_records",
+        "line": 31
+      },
+      {
+        "name": "audit_records",
+        "line": 46
+      },
+      {
+        "name": "discover_logs",
+        "line": 142
+      },
+      {
+        "name": "main",
+        "line": 154
+      }
+    ],
+    "tekel_market_context.py": [
+      {
+        "name": "_f",
+        "line": 28
+      },
+      {
+        "name": "_b",
+        "line": 36
+      },
+      {
+        "name": "_population_dispersion",
+        "line": 49
+      },
+      {
+        "name": "row_has_current_return_observation",
+        "line": 56
+      },
+      {
+        "name": "row_has_current_movement_observation",
+        "line": 68
+      },
+      {
+        "name": "_summarize_numeric_population",
+        "line": 75
+      },
+      {
+        "name": "summarize_market_context_rows",
+        "line": 113
+      },
+      {
+        "name": "RollingMarketContextWindow",
+        "line": 199
+      },
+      {
+        "name": "dominant_non_unknown",
+        "line": 280
+      }
+    ],
+    "tekel_paper_engine.py": [
+      {
+        "name": "D",
+        "line": 22
+      },
+      {
+        "name": "_utc_day_key",
+        "line": 26
+      },
+      {
+        "name": "PaperPosition",
+        "line": 31
+      },
+      {
+        "name": "PaperEngine",
+        "line": 46
+      }
+    ],
+    "tekel_process_lock.py": [
+      {
+        "name": "InstanceLockError",
+        "line": 22
+      },
+      {
+        "name": "_HeldLock",
+        "line": 27
+      },
+      {
+        "name": "_safe_host_token",
+        "line": 33
+      },
+      {
+        "name": "account_lock_path",
+        "line": 42
+      },
+      {
+        "name": "project_lock_path",
+        "line": 63
+      },
+      {
+        "name": "_try_lock",
+        "line": 67
+      },
+      {
+        "name": "_unlock",
+        "line": 88
+      },
+      {
+        "name": "_read_existing_metadata",
+        "line": 104
+      },
+      {
+        "name": "RuntimeLockSet",
+        "line": 112
+      }
+    ],
+    "tekel_release_packager.py": [
+      {
+        "name": "_env_secret_violations",
+        "line": 44
+      },
+      {
+        "name": "_include",
+        "line": 58
+      },
+      {
+        "name": "build",
+        "line": 69
+      },
+      {
+        "name": "main",
+        "line": 112
+      }
+    ],
+    "tekel_replay_tests.py": [
+      {
+        "name": "main",
+        "line": 14
+      }
+    ],
+    "tekel_research_outcomes.py": [
+      {
+        "name": "D",
+        "line": 28
+      },
+      {
+        "name": "_fsync_directory",
+        "line": 35
+      },
+      {
+        "name": "_atomic_json_write",
+        "line": 48
+      },
+      {
+        "name": "_journal_files",
+        "line": 64
+      },
+      {
+        "name": "_journal_contains_event_id",
+        "line": 68
+      },
+      {
+        "name": "_append_jsonl_idempotent",
+        "line": 95
+      },
+      {
+        "name": "ResearchOutcomeTracker",
+        "line": 133
+      }
+    ],
+    "tekel_runtime_config.py": [
+      {
+        "name": "LiveTradingDecision",
+        "line": 12
+      },
+      {
+        "name": "clean",
+        "line": 22
+      },
+      {
+        "name": "truthy",
+        "line": 28
+      },
+      {
+        "name": "stdlib_dotenv_values",
+        "line": 32
+      },
+      {
+        "name": "load_env_without_override",
+        "line": 47
+      },
+      {
+        "name": "live_trading_decision",
+        "line": 56
+      }
+    ],
+    "tekel_runtime_guard_tests.py": [
+      {
+        "name": "decimal_pct_change",
+        "line": 12
+      },
+      {
+        "name": "run",
+        "line": 18
+      }
+    ],
+    "tekel_scan_reliability.py": [
+      {
+        "name": "ScanTaskRecord",
+        "line": 23
+      },
+      {
+        "name": "ScanBatchResult",
+        "line": 32
+      },
+      {
+        "name": "BoundedScanExecutor",
+        "line": 56
+      },
+      {
+        "name": "NetworkCircuitSnapshot",
+        "line": 275
+      },
+      {
+        "name": "NetworkCircuitBreaker",
+        "line": 286
+      }
+    ],
+    "tekel_staged_profit_runner.py": [
+      {
+        "name": "_d",
+        "line": 45
+      },
+      {
+        "name": "_clamp",
+        "line": 54
+      },
+      {
+        "name": "RunnerStage",
+        "line": 59
+      },
+      {
+        "name": "RunnerEvidence",
+        "line": 119
+      },
+      {
+        "name": "RunnerDecision",
+        "line": 146
+      },
+      {
+        "name": "stage_by_number",
+        "line": 173
+      },
+      {
+        "name": "next_stage",
+        "line": 177
+      },
+      {
+        "name": "_hard_blockers",
+        "line": 181
+      },
+      {
+        "name": "evidence_score",
+        "line": 226
+      },
+      {
+        "name": "strength_from_score",
+        "line": 249
+      },
+      {
+        "name": "continuation_probability",
+        "line": 259
+      },
+      {
+        "name": "fee_aware_stage_floor",
+        "line": 281
+      },
+      {
+        "name": "trailing_delta_for_stage",
+        "line": 304
+      },
+      {
+        "name": "expected_value_pct",
+        "line": 311
+      },
+      {
+        "name": "_exact_oco_target_pct",
+        "line": 324
+      },
+      {
+        "name": "_exact_fallback_target_pct",
+        "line": 341
+      },
+      {
+        "name": "_decide_exact_profit_protection",
+        "line": 355
+      },
+      {
+        "name": "decide_staged_runner",
+        "line": 453
+      },
+      {
+        "name": "split_sell_quantity",
+        "line": 605
+      }
+    ],
+    "tekel_state_ownership.py": [
+      {
+        "name": "RecoveryTransition",
+        "line": 17
+      },
+      {
+        "name": "arm_recovery_transition",
+        "line": 31
+      },
+      {
+        "name": "clear_recovery_transition",
+        "line": 56
+      },
+      {
+        "name": "PersistedSymbolExchangeTruth",
+        "line": 78
+      },
+      {
+        "name": "classify_persisted_symbol_exchange_truth",
+        "line": 113
+      },
+      {
+        "name": "recovery_invariant_snapshot",
+        "line": 149
+      }
+    ],
+    "tekel_state_schema.py": [
+      {
+        "name": "_finite_decimal",
+        "line": 86
+      },
+      {
+        "name": "_validate_mapping_rows",
+        "line": 98
+      },
+      {
+        "name": "_validate_list_rows",
+        "line": 109
+      },
+      {
+        "name": "validate_runtime_state_payload",
+        "line": 119
+      },
+      {
+        "name": "migrate_state_payload",
+        "line": 181
+      }
+    ],
+    "tekel_static_audit.py": [
+      {
+        "name": "project_python_files",
+        "line": 19
+      },
+      {
+        "name": "_add_target",
+        "line": 32
+      },
+      {
+        "name": "ModuleDefinitionCollector",
+        "line": 40
+      },
+      {
+        "name": "_collect_scope_bound_names",
+        "line": 108
+      },
+      {
+        "name": "UndefinedNameChecker",
+        "line": 215
+      },
+      {
+        "name": "audit_file",
+        "line": 277
+      },
+      {
+        "name": "main",
+        "line": 286
+      }
+    ],
+    "tekel_test_support.py": [
+      {
+        "name": "endpoint_json",
+        "line": 8
+      }
+    ],
+    "tekel_type_contracts.py": [
+      {
+        "name": "dict_or_empty",
+        "line": 15
+      },
+      {
+        "name": "list_or_empty",
+        "line": 22
+      },
+      {
+        "name": "dict_list_or_empty",
+        "line": 29
+      }
+    ],
+    "tekel_unified_decision.py": [
+      {
+        "name": "_f",
+        "line": 57
+      },
+      {
+        "name": "_i",
+        "line": 66
+      },
+      {
+        "name": "_b",
+        "line": 75
+      },
+      {
+        "name": "_s",
+        "line": 79
+      },
+      {
+        "name": "_nested",
+        "line": 85
+      },
+      {
+        "name": "_clamp",
+        "line": 90
+      },
+      {
+        "name": "_unique",
+        "line": 94
+      },
+      {
+        "name": "decision_trace_id",
+        "line": 103
+      },
+      {
+        "name": "build_data_quality_profile",
+        "line": 110
+      },
+      {
+        "name": "assess_trade_path",
+        "line": 224
+      },
+      {
+        "name": "build_net_executable_expectancy",
+        "line": 563
+      },
+      {
+        "name": "normalized_candidate_state",
+        "line": 663
+      },
+      {
+        "name": "_candidate_quality",
+        "line": 714
+      },
+      {
+        "name": "assess_finalist_competition",
+        "line": 744
+      },
+      {
+        "name": "assess_tradeability_regime",
+        "line": 823
+      },
+      {
+        "name": "assess_thesis_progress",
+        "line": 888
+      },
+      {
+        "name": "assess_capital_competition",
+        "line": 964
+      },
+      {
+        "name": "calibration_outcome_record",
+        "line": 1110
+      }
+    ],
+    "tekel_v82310_instance_stream_logging_tests.py": [
+      {
+        "name": "FakeWebSocket",
+        "line": 20
+      },
+      {
+        "name": "CollectingHandler",
+        "line": 32
+      },
+      {
+        "name": "_uds",
+        "line": 41
+      },
+      {
+        "name": "test_project_lock_excludes_second_process_owner",
+        "line": 57
+      },
+      {
+        "name": "test_account_lock_blocks_same_key_across_project_copies",
+        "line": 73
+      },
+      {
+        "name": "test_account_lock_is_enforced_across_real_processes",
+        "line": 95
+      },
+      {
+        "name": "test_explicit_account_identity_blocks_different_api_keys_for_same_account",
+        "line": 142
+      },
+      {
+        "name": "test_account_lock_namespaces_testnet_and_production_without_exposing_key",
+        "line": 166
+      },
+      {
+        "name": "test_user_stream_subscription_ack_timeout_closes_stuck_session",
+        "line": 185
+      },
+      {
+        "name": "test_user_stream_ack_must_match_request_and_cancels_timer",
+        "line": 200
+      },
+      {
+        "name": "test_user_stream_cache_prunes_old_terminal_orders_but_keeps_active",
+        "line": 216
+      },
+      {
+        "name": "test_user_stream_cache_does_not_evict_active_oco_list",
+        "line": 237
+      },
+      {
+        "name": "test_bounded_log_queue_preserves_overflow_synchronously",
+        "line": 249
+      },
+      {
+        "name": "test_log_listener_failed_stop_remains_retryable",
+        "line": 263
+      },
+      {
+        "name": "test_client_order_tokens_are_monotonic_milliseconds",
+        "line": 289
+      },
+      {
+        "name": "test_linked_client_ids_preserve_millisecond_buy_identity",
+        "line": 299
+      },
+      {
+        "name": "test_app_wires_user_stream_bounds_and_ack_timeout",
+        "line": 306
+      },
+      {
+        "name": "test_live_mode_requires_explicit_account_lock_identity",
+        "line": 313
+      },
+      {
+        "name": "test_runtime_lock_is_acquired_before_state_engines_in_main_execution",
+        "line": 330
+      },
+      {
+        "name": "test_signal_shutdown_unwinds_process_after_coordinated_flush",
+        "line": 338
+      },
+      {
+        "name": "test_no_second_resolution_client_order_ids_remain_in_execution_paths",
+        "line": 349
+      },
+      {
+        "name": "run",
+        "line": 359
+      }
+    ],
+    "tekel_v82311_validation_filter_tests.py": [
+      {
+        "name": "_expect_runtime_error",
+        "line": 14
+      },
+      {
+        "name": "_symbol_info",
+        "line": 22
+      },
+      {
+        "name": "_full_filters",
+        "line": 37
+      },
+      {
+        "name": "_daily_row",
+        "line": 52
+      },
+      {
+        "name": "test_extract_symbol_filters_covers_upper_bounds_and_market_lot_size",
+        "line": 56
+      },
+      {
+        "name": "test_market_quantity_constraints_prefer_market_filter",
+        "line": 71
+      },
+      {
+        "name": "test_market_quantity_constraints_fall_back_when_market_filter_disabled",
+        "line": 76
+      },
+      {
+        "name": "test_market_sell_quantity_plan_rounds_and_caps_per_order",
+        "line": 83
+      },
+      {
+        "name": "test_daily_filter_rejects_incomplete_history",
+        "line": 96
+      },
+      {
+        "name": "test_daily_filter_rejects_malformed_or_invalid_candles",
+        "line": 101
+      },
+      {
+        "name": "test_daily_filter_detects_only_closed_daily_pumps",
+        "line": 110
+      },
+      {
+        "name": "test_daily_filter_refresh_persists_unknown_and_fails_closed",
+        "line": 124
+      },
+      {
+        "name": "test_buy_preflight_enforces_market_notional_bounds",
+        "line": 145
+      },
+      {
+        "name": "test_buy_preflight_respects_notional_market_flags",
+        "line": 153
+      },
+      {
+        "name": "test_limit_sell_plan_enforces_qty_price_and_notional_upper_bounds",
+        "line": 167
+      },
+      {
+        "name": "test_limit_sell_plan_returns_tick_and_lot_aligned_values",
+        "line": 176
+      },
+      {
+        "name": "test_market_exit_paths_use_shared_market_quantity_plan",
+        "line": 184
+      },
+      {
+        "name": "test_release_validation_is_disposable_and_scrubs_inherited_secrets",
+        "line": 193
+      },
+      {
+        "name": "test_notional_filters_keep_limit_and_market_constraints_separate",
+        "line": 210
+      },
+      {
+        "name": "test_daily_filter_retries_only_unknown_symbols_without_resetting_full_ttl",
+        "line": 228
+      },
+      {
+        "name": "test_buy_preflight_rejects_unprotectable_estimated_base_quantity",
+        "line": 261
+      },
+      {
+        "name": "test_central_limit_and_oco_validators_enforce_exchange_alignment",
+        "line": 278
+      },
+      {
+        "name": "test_flask_routes_register_and_render_under_installed_runtime",
+        "line": 300
+      },
+      {
+        "name": "run",
+        "line": 308
+      }
+    ],
+    "tekel_v82312_detection_lifecycle_tests.py": [
+      {
+        "name": "_series",
+        "line": 20
+      },
+      {
+        "name": "_constructive_metrics",
+        "line": 41
+      },
+      {
+        "name": "test_detection_components_fail_closed_on_short_history",
+        "line": 58
+      },
+      {
+        "name": "test_constructive_reversal_profile_is_explainable_and_ready",
+        "line": 69
+      },
+      {
+        "name": "test_pair_divergence_blocks_otherwise_constructive_profile",
+        "line": 81
+      },
+      {
+        "name": "test_rejection_volume_is_not_mislabeled_as_participation",
+        "line": 91
+      },
+      {
+        "name": "test_fake_bounce_risk_accumulates_non_compensatory_failures",
+        "line": 104
+      },
+      {
+        "name": "test_fresh_ignition_candidate_requires_structure_and_pair_participation",
+        "line": 114
+      },
+      {
+        "name": "test_overextended_ignition_is_blocked",
+        "line": 124
+      },
+      {
+        "name": "test_reclaim_continuation_candidate_remains_watch_until_survival",
+        "line": 134
+      },
+      {
+        "name": "test_reclaim_continuation_rejects_divergent_execution_pair",
+        "line": 143
+      },
+      {
+        "name": "test_movement_classifier_separates_signal_risk_and_absorption",
+        "line": 151
+      },
+      {
+        "name": "_alert_profile",
+        "line": 166
+      },
+      {
+        "name": "test_alert_lifecycle_matures_then_becomes_buy_ready",
+        "line": 178
+      },
+      {
+        "name": "test_alert_lifecycle_deterioration_is_immediate",
+        "line": 190
+      },
+      {
+        "name": "test_alert_lifecycle_hysteresis_never_creates_buy_permission",
+        "line": 200
+      },
+      {
+        "name": "test_alert_lifecycle_structural_recovery_is_explicit",
+        "line": 212
+      },
+      {
+        "name": "test_quiet_absorption_can_mature_but_not_immediately",
+        "line": 223
+      },
+      {
+        "name": "_candidate",
+        "line": 242
+      },
+      {
+        "name": "_instant",
+        "line": 258
+      },
+      {
+        "name": "_gate_config",
+        "line": 294
+      },
+      {
+        "name": "_path",
+        "line": 305
+      },
+      {
+        "name": "_expectancy",
+        "line": 317
+      },
+      {
+        "name": "_evaluate_with_path",
+        "line": 321
+      },
+      {
+        "name": "test_lifecycle_gate_disabled_is_transparent_allow",
+        "line": 328
+      },
+      {
+        "name": "test_lifecycle_direct_continuation_allows_only_with_durability",
+        "line": 335
+      },
+      {
+        "name": "test_lifecycle_missing_durability_waits",
+        "line": 343
+      },
+      {
+        "name": "test_lifecycle_path_reclassifies_direct_phase_to_controlled_retest",
+        "line": 352
+      },
+      {
+        "name": "test_lifecycle_shakeout_delayed_and_insufficient_paths_wait",
+        "line": 359
+      },
+      {
+        "name": "test_lifecycle_distribution_is_non_compensatory_reject",
+        "line": 371
+      },
+      {
+        "name": "test_lifecycle_old_historical_reclaim_is_rejected_even_with_strong_flow",
+        "line": 378
+      },
+      {
+        "name": "test_lifecycle_peak_chase_cannot_be_rescued_by_tape",
+        "line": 389
+      },
+      {
+        "name": "test_lifecycle_path_and_net_expectancy_can_each_hold_entry",
+        "line": 400
+      },
+      {
+        "name": "test_lifecycle_post_loss_requires_retest_or_fresh_second_cycle",
+        "line": 407
+      },
+      {
+        "name": "main",
+        "line": 423
+      }
+    ],
+    "tekel_v82312_single_slot_scan_depth_tests.py": [
+      {
+        "name": "test_scan_executor_rejects_stale_results_and_prevents_duplicate_inflight",
+        "line": 22
+      },
+      {
+        "name": "test_scan_executor_has_hard_global_inflight_capacity",
+        "line": 50
+      },
+      {
+        "name": "test_network_circuit_opens_only_after_repeated_degradation_and_recovers",
+        "line": 68
+      },
+      {
+        "name": "_stream",
+        "line": 88
+      },
+      {
+        "name": "test_depth_receiver_coalesces_and_heavy_parse_runs_only_in_processor",
+        "line": 107
+      },
+      {
+        "name": "test_depth_processor_rejects_previous_socket_generation",
+        "line": 131
+      },
+      {
+        "name": "test_expectancy_shrinks_uncalibrated_probability_and_caps_target",
+        "line": 141
+      },
+      {
+        "name": "test_validated_probability_requires_minimum_samples",
+        "line": 167
+      },
+      {
+        "name": "test_calibration_does_not_mix_known_paths_via_global_fallback",
+        "line": 184
+      },
+      {
+        "name": "_candidate",
+        "line": 208
+      },
+      {
+        "name": "_record",
+        "line": 218
+      },
+      {
+        "name": "test_research_dual_tracker_enforces_single_capital_slot",
+        "line": 226
+      },
+      {
+        "name": "test_single_slot_price_path_proxy_uses_live_like_failure_thresholds",
+        "line": 242
+      },
+      {
+        "name": "test_schema_v2_migrates_without_inventing_slot_ownership",
+        "line": 263
+      },
+      {
+        "name": "test_raw_radar_capital_slot_is_observation_only",
+        "line": 274
+      },
+      {
+        "name": "test_log_audit_reads_gzip_and_counts_runtime_lifecycle_event",
+        "line": 301
+      },
+      {
+        "name": "test_gzip_rotator_preserves_content_and_removes_source",
+        "line": 311
+      },
+      {
+        "name": "main",
+        "line": 322
+      }
+    ],
+    "tekel_v82313_live_admission_reliability_tests.py": [
+      {
+        "name": "test_scan_executor_processes_full_selected_universe_in_bounded_waves",
+        "line": 17
+      },
+      {
+        "name": "test_canonical_profiles_replace_stale_nested_allow_and_block_watch",
+        "line": 33
+      },
+      {
+        "name": "test_candidate_pool_source_rechecks_canonical_gate_before_append",
+        "line": 59
+      },
+      {
+        "name": "test_depth_defaults_to_server_heartbeat_and_records_session_uptime",
+        "line": 67
+      },
+      {
+        "name": "test_single_slot_fast_no_followthrough_requires_repeated_confirmation",
+        "line": 84
+      },
+      {
+        "name": "test_market_context_ignores_unknown_and_none_for_dominance",
+        "line": 119
+      },
+      {
+        "name": "test_release_configuration_is_explicit_and_fail_closed_without_credentials",
+        "line": 130
+      },
+      {
+        "name": "test_fixed_allocation_uses_98pct_and_ignores_legacy_caps",
+        "line": 152
+      },
+      {
+        "name": "test_live_canary_trade_count_blocks_second_live_buy",
+        "line": 172
+      },
+      {
+        "name": "run",
+        "line": 188
+      }
+    ],
+    "tekel_v82314_fixed_allocation_tests.py": [
+      {
+        "name": "test_fixed_spend_uses_exact_98_percent_then_floors_to_cent",
+        "line": 11
+      },
+      {
+        "name": "test_strategy_quality_cannot_reduce_fixed_allocation",
+        "line": 24
+      },
+      {
+        "name": "test_legacy_caps_are_not_present_in_allocation_implementation",
+        "line": 47
+      },
+      {
+        "name": "test_capital_and_exchange_preflight_run_before_buying_state",
+        "line": 64
+      },
+      {
+        "name": "test_live_configuration_disables_dynamic_and_notional_cap",
+        "line": 77
+      },
+      {
+        "name": "test_minimum_free_balance_math_matches_fixed_policy",
+        "line": 91
+      },
+      {
+        "name": "run",
+        "line": 98
+      }
+    ],
+    "tekel_v82315_adaptive_hold_tests.py": [
+      {
+        "name": "cfg",
+        "line": 12
+      },
+      {
+        "name": "evaluate",
+        "line": 16
+      },
+      {
+        "name": "test_doge_like_47m_no_followthrough_is_hold_not_sell",
+        "line": 30
+      },
+      {
+        "name": "test_severe_multi_factor_failure_can_exit_only_after_four_hour_floor",
+        "line": 37
+      },
+      {
+        "name": "test_three_hour_loss_is_recovery_hold",
+        "line": 48
+      },
+      {
+        "name": "test_recovered_capital_window_can_exit_near_break_even",
+        "line": 55
+      },
+      {
+        "name": "test_doge_like_moderate_drawdown_recovery_is_not_released_before_normal_horizon",
+        "line": 62
+      },
+      {
+        "name": "test_eleven_hour_healthy_recovery_extends_to_sixteen_hours",
+        "line": 71
+      },
+      {
+        "name": "test_eleven_hour_weak_trade_exits_without_extension_evidence",
+        "line": 83
+      },
+      {
+        "name": "test_market_shock_recovery_can_extend_to_twenty_five_hours",
+        "line": 90
+      },
+      {
+        "name": "test_absolute_twenty_five_hour_horizon_exits",
+        "line": 102
+      },
+      {
+        "name": "test_target_zone_is_owned_by_profit_protection_not_strategic_sell",
+        "line": 113
+      },
+      {
+        "name": "_direct_candidate",
+        "line": 119
+      },
+      {
+        "name": "test_doge_like_direct_continuation_peak_is_blocked",
+        "line": 133
+      },
+      {
+        "name": "test_exact_doge_flow_deceleration_is_blocked_even_with_strong_10s_ratio",
+        "line": 139
+      },
+      {
+        "name": "test_direct_continuation_retest_or_refill_prevents_peak_block",
+        "line": 149
+      },
+      {
+        "name": "test_daily_rollover_occurs_before_canary_counter_check",
+        "line": 154
+      },
+      {
+        "name": "test_live_mode_no_longer_disables_counterfactual_research_by_source_contract",
+        "line": 175
+      },
+      {
+        "name": "test_daily_filter_normal_refresh_is_async",
+        "line": 186
+      },
+      {
+        "name": "test_live_configuration_uses_adaptive_research_and_no_one_trade_canary",
+        "line": 198
+      },
+      {
+        "name": "_install_active_trade_with_adaptive_profile",
+        "line": 212
+      },
+      {
+        "name": "test_post_buy_executor_does_not_sell_when_adaptive_engine_says_hold",
+        "line": 225
+      },
+      {
+        "name": "test_post_buy_executor_sells_only_on_fresh_adaptive_exit_profile",
+        "line": 236
+      },
+      {
+        "name": "test_daily_filter_background_refresh_returns_before_network_work_finishes",
+        "line": 252
+      },
+      {
+        "name": "test_counterfactual_research_executes_while_live_trading_flag_is_true",
+        "line": 280
+      },
+      {
+        "name": "run",
+        "line": 292
+      }
+    ],
+    "tekel_v82316_false_negative_pipeline_tests.py": [
+      {
+        "name": "_strong_instant",
+        "line": 14
+      },
+      {
+        "name": "test_heuristic_expectancy_watch_requires_positive_edge_and_strong_live_confirmation",
+        "line": 39
+      },
+      {
+        "name": "test_entry_drawdown_transient_risk_defers_but_hard_peak_risk_does_not",
+        "line": 81
+      },
+      {
+        "name": "test_volume_historical_weakness_requires_live_confirmation_instead_of_hard_veto",
+        "line": 107
+      },
+      {
+        "name": "test_mmt_like_uncalibrated_negative_expectancy_cannot_be_overridden_by_micro_tape",
+        "line": 142
+      },
+      {
+        "name": "test_historical_volume_is_hard_blocked_only_when_order_is_material_to_both_windows",
+        "line": 176
+      },
+      {
+        "name": "test_blocked_counterfactual_tracker_is_deduplicated_and_preserves_gate_context",
+        "line": 204
+      },
+      {
+        "name": "test_log_audit_reports_blocked_counterfactual_learning_stream",
+        "line": 258
+      },
+      {
+        "name": "test_final_buy_reuses_canonical_admission_not_raw_expectancy_action",
+        "line": 271
+      },
+      {
+        "name": "main",
+        "line": 278
+      }
+    ],
+    "tekel_v82317_execution_recovery_tests.py": [
+      {
+        "name": "_active_trade",
+        "line": 27
+      },
+      {
+        "name": "_exchange_info",
+        "line": 40
+      },
+      {
+        "name": "test_client_order_ids_are_legal_for_penguusdc_and_all_runtime_prefixes",
+        "line": 53
+      },
+      {
+        "name": "test_adaptive_exit_id_preserves_buy_link_for_restart_recovery",
+        "line": 64
+      },
+      {
+        "name": "test_mutation_error_classifier_distinguishes_reject_from_uncertainty",
+        "line": 72
+      },
+      {
+        "name": "test_market_exit_prevalidation_blocks_legacy_37_char_id_before_cancel",
+        "line": 83
+      },
+      {
+        "name": "test_deterministic_market_reject_restores_protection_not_unknown",
+        "line": 106
+      },
+      {
+        "name": "test_post_cancel_local_revalidation_failure_restores_protection",
+        "line": 143
+      },
+      {
+        "name": "test_transport_timeout_can_enter_bounded_uncertain_state",
+        "line": 182
+      },
+      {
+        "name": "test_invalid_legacy_exit_id_skips_direct_lookup_and_reprotects_full_inventory",
+        "line": 204
+      },
+      {
+        "name": "test_full_inventory_with_post_exit_trade_activity_requires_reconciliation",
+        "line": 235
+      },
+      {
+        "name": "test_external_open_sell_is_detected_instead_of_duplicate_exit",
+        "line": 260
+      },
+      {
+        "name": "test_startup_impl_refuses_to_confirm_unresolved_unknown_exit",
+        "line": 276
+      },
+      {
+        "name": "test_estimated_bnb_fee_rows_contribute_with_reduced_weight",
+        "line": 289
+      },
+      {
+        "name": "test_authoritative_exit_reason_outranks_thesis_reason",
+        "line": 307
+      },
+      {
+        "name": "test_post_loss_tracker_uses_net_fee_aware_loss",
+        "line": 313
+      },
+      {
+        "name": "test_blocked_counterfactual_profile_is_compact_and_hashed",
+        "line": 328
+      },
+      {
+        "name": "test_broad_stream_no_longer_subscribes_removed_all_market_bookticker",
+        "line": 337
+      },
+      {
+        "name": "test_state_schema_v7_migrates_exit_recovery_fields",
+        "line": 347
+      },
+      {
+        "name": "test_timeout_exit_delegates_to_hardened_market_exit_owner",
+        "line": 358
+      },
+      {
+        "name": "main",
+        "line": 375
+      }
+    ],
+    "tekel_v82318_residual_safety_tests.py": [
+      {
+        "name": "active_trade",
+        "line": 16
+      },
+      {
+        "name": "test_schema_v7_to_v8_capture_fields",
+        "line": 23
+      },
+      {
+        "name": "test_hard_timeout_does_not_sell_at_11h_when_adaptive_horizon_is_16h",
+        "line": 30
+      },
+      {
+        "name": "test_hard_timeout_fires_after_adaptive_16h",
+        "line": 38
+      },
+      {
+        "name": "test_legacy_timeout_applies_when_adaptive_disabled",
+        "line": 53
+      },
+      {
+        "name": "test_monitor_stops_same_cycle_when_timeout_owner_takes_exit",
+        "line": 61
+      },
+      {
+        "name": "_adaptive_trade",
+        "line": 69
+      },
+      {
+        "name": "_capture_cfg",
+        "line": 74
+      },
+      {
+        "name": "test_avax_accelerating_recovery_arms_capture_instead_of_exit",
+        "line": 78
+      },
+      {
+        "name": "test_capture_raises_trailing_floor",
+        "line": 85
+      },
+      {
+        "name": "test_capture_exits_on_trailing_floor_reversal",
+        "line": 91
+      },
+      {
+        "name": "_strong_instant_peak",
+        "line": 97
+      },
+      {
+        "name": "test_avax_freshness_v2_blocks_peak_severe_bid_depletion_even_strong_tape",
+        "line": 103
+      },
+      {
+        "name": "test_severe_bid_depletion_away_from_peak_is_not_global_hard_block",
+        "line": 109
+      },
+      {
+        "name": "test_unowned_material_balance_is_not_auto_adopted_by_default",
+        "line": 115
+      },
+      {
+        "name": "test_unowned_balance_opt_in_preserves_legacy_adoption_path",
+        "line": 124
+      },
+      {
+        "name": "test_startup_awaiting_manual_reconcile_does_not_blind_reprotect",
+        "line": 132
+      },
+      {
+        "name": "test_invalid_legacy_pending_id_is_never_queried",
+        "line": 142
+      },
+      {
+        "name": "test_pending_identity_missing_start_ts_initializes_clock",
+        "line": 151
+      },
+      {
+        "name": "test_pending_resolver_throttles_without_force",
+        "line": 159
+      },
+      {
+        "name": "test_cancel_replace_compound_cancel_success_new_failure_is_detected",
+        "line": 167
+      },
+      {
+        "name": "test_restore_limit_success_returns_protected_selling",
+        "line": 172
+      },
+      {
+        "name": "test_restore_limit_timeout_stays_recovery_required_not_duplicate",
+        "line": 179
+      },
+      {
+        "name": "test_recovery_metrics_require_real_time_span",
+        "line": 186
+      },
+      {
+        "name": "test_v18_config_defaults_fail_closed",
+        "line": 195
+      },
+      {
+        "name": "test_target_replacement_deterministic_reject_restores_old_limit",
+        "line": 203
+      },
+      {
+        "name": "test_target_replacement_timeout_reconciles_without_blind_restore",
+        "line": 212
+      },
+      {
+        "name": "test_cancel_replace_partial_cancel_success_new_failure_restores",
+        "line": 221
+      },
+      {
+        "name": "test_oco_deterministic_reject_after_cancel_restores_limit",
+        "line": 229
+      },
+      {
+        "name": "test_oco_success_response_parse_failure_reconciles_no_blind_restore",
+        "line": 236
+      },
+      {
+        "name": "test_startup_transient_sell_query_preserves_recorded_sell_identity",
+        "line": 244
+      },
+      {
+        "name": "test_unowned_balance_recovery_lock_survives_restart_without_reprotect",
+        "line": 253
+      },
+      {
+        "name": "test_cancel_replace_normal_response_cancel_success_new_failure_is_detected",
+        "line": 261
+      },
+      {
+        "name": "test_cancel_replace_normal_response_partial_success_restores_immediately",
+        "line": 266
+      },
+      {
+        "name": "test_reprotect_deterministic_reject_does_not_enter_uncertain_recovery",
+        "line": 274
+      },
+      {
+        "name": "test_initial_protection_deterministic_reject_does_not_enter_uncertain_recovery",
+        "line": 285
+      },
+      {
+        "name": "test_material_bnb_balance_without_bot_ownership_is_not_silently_ignored",
+        "line": 296
+      },
+      {
+        "name": "test_full_startup_remains_unreconciled_for_unowned_material_balance",
+        "line": 305
+      },
+      {
+        "name": "main",
+        "line": 313
+      }
+    ],
+    "tekel_v82319_validation_stream_state_tests.py": [
+      {
+        "name": "_manager",
+        "line": 18
+      },
+      {
+        "name": "_Socket",
+        "line": 28
+      },
+      {
+        "name": "test_future_runtime_state_schema_is_rejected",
+        "line": 36
+      },
+      {
+        "name": "test_future_runtime_state_file_enters_recovery_lock",
+        "line": 44
+      },
+      {
+        "name": "test_user_stream_accepts_numeric_string_success_status",
+        "line": 59
+      },
+      {
+        "name": "test_user_stream_malformed_subscription_id_fails_session_closed",
+        "line": 69
+      },
+      {
+        "name": "test_user_stream_malformed_status_never_escapes_callback",
+        "line": 83
+      },
+      {
+        "name": "test_real_http_endpoints_return_json_payloads",
+        "line": 94
+      },
+      {
+        "name": "test_complete_dependency_lock_is_exact_and_checker_reports_runtime_truthfully",
+        "line": 102
+      },
+      {
+        "name": "test_scan_rows_bind_their_cycle_timestamp",
+        "line": 126
+      },
+      {
+        "name": "test_missing_tape_branch_has_no_unbound_reawakening_read",
+        "line": 132
+      },
+      {
+        "name": "run",
+        "line": 138
+      }
+    ],
+    "tekel_v8231_safety_integration_tests.py": [
+      {
+        "name": "patched",
+        "line": 46
+      },
+      {
+        "name": "assert_close",
+        "line": 57
+      },
+      {
+        "name": "test_fail_closed_runtime_config",
+        "line": 63
+      },
+      {
+        "name": "test_exact_base_quote_fee_accounting",
+        "line": 88
+      },
+      {
+        "name": "test_sell_base_fee_inventory_accounting",
+        "line": 132
+      },
+      {
+        "name": "test_third_asset_fee_quality_is_not_silently_exact",
+        "line": 157
+      },
+      {
+        "name": "_healthy_feed",
+        "line": 184
+      },
+      {
+        "name": "test_explicit_data_quality_states",
+        "line": 188
+      },
+      {
+        "name": "_thesis_trade",
+        "line": 229
+      },
+      {
+        "name": "_thesis_config",
+        "line": 241
+      },
+      {
+        "name": "test_thesis_precedence_failed_before_degrading",
+        "line": 252
+      },
+      {
+        "name": "test_thesis_precedence_new_cycle_before_stalled",
+        "line": 262
+      },
+      {
+        "name": "_synthetic_calibration_rows",
+        "line": 272
+      },
+      {
+        "name": "test_expectancy_calibration_is_chronological_and_fail_closed",
+        "line": 296
+      },
+      {
+        "name": "test_state_migration_v1_to_current_is_conservative",
+        "line": 331
+      },
+      {
+        "name": "test_user_data_partial_fill_accumulation_and_dedup",
+        "line": 362
+      },
+      {
+        "name": "test_paper_wallet_restart_and_separation",
+        "line": 390
+      },
+      {
+        "name": "_install_flask_stub_if_needed",
+        "line": 406
+      },
+      {
+        "name": "_import_app_safely",
+        "line": 439
+      },
+      {
+        "name": "test_app_buy_to_protection_uses_net_inventory",
+        "line": 451
+      },
+      {
+        "name": "test_app_buy_reconciliation_failure_remains_unprotected",
+        "line": 491
+      },
+      {
+        "name": "test_app_attach_partial_open_sell_tracks_remaining_protection",
+        "line": 522
+      },
+      {
+        "name": "test_external_close_recovers_exact_account_trades",
+        "line": 537
+      },
+      {
+        "name": "test_external_close_refuses_ambiguous_second_buy",
+        "line": 589
+      },
+      {
+        "name": "test_app_finalize_uses_realized_fill_fees",
+        "line": 607
+      },
+      {
+        "name": "test_app_third_asset_fee_valuation_stays_degraded",
+        "line": 654
+      },
+      {
+        "name": "test_app_partial_fill_accounting_stays_degraded",
+        "line": 688
+      },
+      {
+        "name": "test_app_health_state_functions_safe_without_live",
+        "line": 724
+      },
+      {
+        "name": "main",
+        "line": 737
+      }
+    ],
+    "tekel_v82320_live_endpoint_preflight_tests.py": [
+      {
+        "name": "patched_app",
+        "line": 26
+      },
+      {
+        "name": "test_official_live_endpoints_are_accepted",
+        "line": 37
+      },
+      {
+        "name": "test_all_documented_live_rest_hosts_and_ws_api_port_are_accepted",
+        "line": 45
+      },
+      {
+        "name": "test_tls_disable_and_non_tls_schemes_are_rejected",
+        "line": 64
+      },
+      {
+        "name": "test_hostile_or_lookalike_hosts_are_rejected",
+        "line": 80
+      },
+      {
+        "name": "test_credential_destination_paths_and_userinfo_are_rejected",
+        "line": 94
+      },
+      {
+        "name": "test_endpoint_control_characters_are_rejected_before_url_normalization",
+        "line": 110
+      },
+      {
+        "name": "test_accepted_websocket_base_paths_are_canonicalized_once",
+        "line": 124
+      },
+      {
+        "name": "test_app_live_guard_rejects_insecure_destination_before_runtime",
+        "line": 149
+      },
+      {
+        "name": "test_app_live_guard_accepts_official_secure_destinations",
+        "line": 180
+      },
+      {
+        "name": "test_check_only_preflight_covers_runtime_hard_invariants",
+        "line": 205
+      },
+      {
+        "name": "test_check_only_honors_unsafe_process_override",
+        "line": 218
+      },
+      {
+        "name": "test_dependency_recovery_instructions_use_exact_lock",
+        "line": 266
+      },
+      {
+        "name": "main",
+        "line": 272
+      }
+    ],
+    "tekel_v82321_null_safety_contract_tests.py": [
+      {
+        "name": "patched_app",
+        "line": 25
+      },
+      {
+        "name": "_healthy_market_status",
+        "line": 36
+      },
+      {
+        "name": "test_dynamic_container_helpers_reject_incompatible_values",
+        "line": 61
+      },
+      {
+        "name": "test_market_health_rejects_missing_or_corrupt_required_workers",
+        "line": 72
+      },
+      {
+        "name": "test_periodic_health_repairs_missing_depth_processor",
+        "line": 94
+      },
+      {
+        "name": "test_persisted_accounting_filters_corrupt_commission_rows",
+        "line": 124
+      },
+      {
+        "name": "test_queue_listener_uses_a_bounded_blocking_sentinel",
+        "line": 146
+      },
+      {
+        "name": "test_playbook_ledger_repairs_in_memory_corrupt_rows_without_crashing",
+        "line": 153
+      },
+      {
+        "name": "test_playbook_profile_treats_corrupt_nested_memory_as_empty_evidence",
+        "line": 183
+      },
+      {
+        "name": "test_corrupt_unified_profiles_remain_watch_not_executable",
+        "line": 200
+      },
+      {
+        "name": "test_instant_engine_rejects_corrupt_tape_and_depth_profiles",
+        "line": 214
+      },
+      {
+        "name": "test_shadow_and_profit_profiles_cannot_promote_corrupt_nested_payloads",
+        "line": 245
+      },
+      {
+        "name": "test_blocked_gate_snapshot_normalizes_corrupt_profiles",
+        "line": 276
+      },
+      {
+        "name": "test_missing_volume_intelligence_profile_fails_closed",
+        "line": 288
+      },
+      {
+        "name": "test_runtime_state_contract_rejects_risk_and_ledger_corruption",
+        "line": 298
+      },
+      {
+        "name": "test_corrupt_runtime_state_enters_recovery_before_global_load",
+        "line": 327
+      },
+      {
+        "name": "test_research_state_load_sanitizes_dynamic_container_rows",
+        "line": 354
+      },
+      {
+        "name": "test_research_adaptive_proxy_and_diagnostics_filter_corrupt_rows",
+        "line": 388
+      },
+      {
+        "name": "test_counterfactual_replay_treats_corrupt_nested_inputs_as_watch",
+        "line": 419
+      },
+      {
+        "name": "test_learning_analysis_normalizes_corrupt_historical_profiles",
+        "line": 438
+      },
+      {
+        "name": "test_type_validation_uses_the_selected_runtime_interpreter",
+        "line": 472
+      },
+      {
+        "name": "main",
+        "line": 478
+      }
+    ],
+    "tekel_v82322_staged_oco_runner_tests.py": [
+      {
+        "name": "_evidence",
+        "line": 33
+      },
+      {
+        "name": "_decision",
+        "line": 61
+      },
+      {
+        "name": "_runner_decision",
+        "line": 97
+      },
+      {
+        "name": "_active_standard_trade",
+        "line": 117
+      },
+      {
+        "name": "_order",
+        "line": 148
+      },
+      {
+        "name": "_oco_response",
+        "line": 175
+      },
+      {
+        "name": "test_budget_and_quote_pair_contract_remain_binding",
+        "line": 194
+      },
+      {
+        "name": "test_policy_waits_below_preevaluation_and_preevaluates_before_trigger",
+        "line": 201
+      },
+      {
+        "name": "test_noncompensatory_tape_depth_and_market_blockers_keep_standard_tp",
+        "line": 210
+      },
+      {
+        "name": "test_medium_signal_splits_70_30_and_strong_signal_promotes_full_position",
+        "line": 248
+      },
+      {
+        "name": "test_stage_advances_are_monotonic_and_stage_four_requires_exceptional_ignition",
+        "line": 265
+      },
+      {
+        "name": "test_fee_aware_floor_protects_requested_net_after_limit_gap",
+        "line": 277
+      },
+      {
+        "name": "test_split_quantity_is_exact_or_rejected_before_cancel",
+        "line": 298
+      },
+      {
+        "name": "test_binance_trailing_oco_starts_immediately_without_stop_price",
+        "line": 323
+      },
+      {
+        "name": "test_trailing_delta_uses_exchange_minimum_and_falls_back_only_below_it",
+        "line": 349
+      },
+      {
+        "name": "test_all_staged_client_ids_preserve_pengus_buy_link_and_binance_limit",
+        "line": 360
+      },
+      {
+        "name": "test_pending_transition_is_valid_recovery_json_not_truncated_audit_text",
+        "line": 368
+      },
+      {
+        "name": "test_preevaluation_and_trigger_share_two_cycle_confirmation",
+        "line": 387
+      },
+      {
+        "name": "test_shadow_scan_never_suspends_active_order_monitoring_for_shadow_interval",
+        "line": 415
+      },
+      {
+        "name": "test_dedicated_monitor_cycle_is_single_owner_and_respects_live_gates",
+        "line": 423
+      },
+      {
+        "name": "test_oco_to_oco_advance_is_explicit_cancel_confirm_recreate",
+        "line": 454
+      },
+      {
+        "name": "test_medium_split_oco_reject_cancels_core_and_restores_full_standard_qty",
+        "line": 524
+      },
+      {
+        "name": "test_triggered_partial_oco_floor_becomes_the_active_sell_identity",
+        "line": 589
+      },
+      {
+        "name": "test_pending_oco_trigger_race_recovers_the_single_live_floor_leg",
+        "line": 621
+      },
+      {
+        "name": "test_core_runner_monitor_counts_only_one_oco_leg_and_tracks_triggered_floor",
+        "line": 669
+      },
+      {
+        "name": "test_ledger_zero_cannot_close_trade_while_exchange_balance_remains",
+        "line": 713
+      },
+      {
+        "name": "test_market_exit_prevalidates_then_cancels_and_confirms_both_oco_legs",
+        "line": 734
+      },
+      {
+        "name": "test_oco_floor_fill_during_market_exit_cancel_prevents_duplicate_market_sell",
+        "line": 778
+      },
+      {
+        "name": "_accounting",
+        "line": 832
+      },
+      {
+        "name": "test_startup_recovers_exact_core_plus_one_runner_quantity_not_both_oco_legs",
+        "line": 851
+      },
+      {
+        "name": "test_schema_v8_to_v9_adds_complete_staged_runner_recovery_contract",
+        "line": 885
+      },
+      {
+        "name": "main",
+        "line": 900
+      }
+    ],
+    "tekel_v82323_command_center_ui_tests.py": [
+      {
+        "name": "DashboardParser",
+        "line": 18
+      },
+      {
+        "name": "_section",
+        "line": 50
+      },
+      {
+        "name": "test_release_version_is_current",
+        "line": 60
+      },
+      {
+        "name": "test_flask_home_uses_real_template",
+        "line": 64
+      },
+      {
+        "name": "test_dashboard_is_romanian_and_named_command_center",
+        "line": 72
+      },
+      {
+        "name": "test_dashboard_has_no_external_runtime_assets",
+        "line": 78
+      },
+      {
+        "name": "test_desktop_document_is_locked_to_viewport",
+        "line": 83
+      },
+      {
+        "name": "test_overview_explicitly_disables_page_scroll",
+        "line": 90
+      },
+      {
+        "name": "test_primary_desktop_breakpoint_covers_1366x768",
+        "line": 98
+      },
+      {
+        "name": "test_overview_has_exactly_five_decision_kpis",
+        "line": 104
+      },
+      {
+        "name": "test_navigation_and_views_are_one_to_one",
+        "line": 111
+      },
+      {
+        "name": "test_overview_prioritizes_required_information",
+        "line": 118
+      },
+      {
+        "name": "test_research_details_are_removed_from_overview",
+        "line": 129
+      },
+      {
+        "name": "test_secondary_information_has_dedicated_views",
+        "line": 137
+      },
+      {
+        "name": "test_overview_history_is_compact",
+        "line": 144
+      },
+      {
+        "name": "test_candidate_table_uses_decisional_columns_only",
+        "line": 152
+      },
+      {
+        "name": "test_strategy_contracts_remain_visible",
+        "line": 161
+      },
+      {
+        "name": "test_ui_is_read_only",
+        "line": 173
+      },
+      {
+        "name": "test_dynamic_payloads_are_escaped",
+        "line": 180
+      },
+      {
+        "name": "test_no_inline_event_handlers",
+        "line": 187
+      },
+      {
+        "name": "test_refresh_is_non_overlapping_and_no_store",
+        "line": 192
+      },
+      {
+        "name": "test_stale_and_recovery_states_are_escalated",
+        "line": 200
+      },
+      {
+        "name": "test_active_trade_exposes_oco_and_hold_decisions",
+        "line": 208
+      },
+      {
+        "name": "test_menu_state_and_detail_drawers_are_keyboard_safe",
+        "line": 225
+      },
+      {
+        "name": "test_accessibility_landmarks_are_present",
+        "line": 233
+      },
+      {
+        "name": "test_flask_routes_and_security_headers",
+        "line": 244
+      },
+      {
+        "name": "main",
+        "line": 295
+      }
+    ],
+    "tekel_v82324_ui_integration_tests.py": [
+      {
+        "name": "IdParser",
+        "line": 18
+      },
+      {
+        "name": "test_current_release_identity_is_consistent",
+        "line": 41
+      },
+      {
+        "name": "test_strategy_contract_constants_are_unchanged",
+        "line": 46
+      },
+      {
+        "name": "test_overview_contract_is_runtime_backed",
+        "line": 56
+      },
+      {
+        "name": "test_overview_active_projection_covers_live_dependencies",
+        "line": 86
+      },
+      {
+        "name": "test_every_overview_js_dependency_is_projected_by_backend",
+        "line": 111
+      },
+      {
+        "name": "test_effective_buy_timestamp_is_projected",
+        "line": 125
+      },
+      {
+        "name": "test_health_operational_fails_closed_for_reconciliation_and_uncertainty",
+        "line": 140
+      },
+      {
+        "name": "test_contract_mismatch_is_escalated_in_ui",
+        "line": 168
+      },
+      {
+        "name": "test_critical_protection_and_reconciliation_are_escalated",
+        "line": 179
+      },
+      {
+        "name": "test_active_heartbeat_and_payload_freshness_are_monitored",
+        "line": 190
+      },
+      {
+        "name": "test_nested_market_streams_affect_operational_tone",
+        "line": 198
+      },
+      {
+        "name": "test_scan_and_risk_failures_are_visible",
+        "line": 205
+      },
+      {
+        "name": "test_active_trade_has_a_full_audit_drawer",
+        "line": 215
+      },
+      {
+        "name": "test_transitional_trade_does_not_fake_zero_pnl_or_target",
+        "line": 226
+      },
+      {
+        "name": "test_protected_quantity_is_prioritized_in_overview",
+        "line": 233
+      },
+      {
+        "name": "test_renderer_guards_malformed_arrays_and_objects",
+        "line": 239
+      },
+      {
+        "name": "test_polling_cannot_stop_after_fetch_or_render_exception",
+        "line": 247
+      },
+      {
+        "name": "test_render_exceptions_become_visible_alerts",
+        "line": 258
+      },
+      {
+        "name": "test_clickable_rows_are_keyboard_accessible",
+        "line": 264
+      },
+      {
+        "name": "test_drawer_focus_is_trapped_and_restored",
+        "line": 271
+      },
+      {
+        "name": "test_compact_desktop_keeps_confirmation_and_reconciliation_visible",
+        "line": 284
+      },
+      {
+        "name": "test_mobile_restores_every_metric",
+        "line": 291
+      },
+      {
+        "name": "test_overview_remains_no_scroll_at_recommended_desktop",
+        "line": 297
+      },
+      {
+        "name": "test_primary_operational_text_is_readable",
+        "line": 305
+      },
+      {
+        "name": "test_ui_remains_read_only_and_self_contained",
+        "line": 313
+      },
+      {
+        "name": "test_dom_ids_are_unique_and_all_byid_references_exist",
+        "line": 320
+      },
+      {
+        "name": "test_system_raw_diagnostics_include_active_trade_and_contract",
+        "line": 326
+      },
+      {
+        "name": "test_health_and_overview_have_no_store_security_headers",
+        "line": 332
+      },
+      {
+        "name": "test_overview_payload_remains_bounded",
+        "line": 342
+      },
+      {
+        "name": "main",
+        "line": 383
+      }
+    ],
+    "tekel_v82325_protection_stream_tests.py": [
+      {
+        "name": "_install_dependency_stubs",
+        "line": 15
+      },
+      {
+        "name": "patched",
+        "line": 168
+      },
+      {
+        "name": "noop",
+        "line": 179
+      },
+      {
+        "name": "reset_trade",
+        "line": 183
+      },
+      {
+        "name": "buy_fill",
+        "line": 197
+      },
+      {
+        "name": "open_sell",
+        "line": 220
+      },
+      {
+        "name": "test_duplicate_binance_client_identity_requires_reconciliation",
+        "line": 232
+      },
+      {
+        "name": "test_concurrent_buy_fill_observers_submit_exactly_one_protective_sell",
+        "line": 242
+      },
+      {
+        "name": "test_duplicate_submit_response_adopts_exact_existing_order",
+        "line": 295
+      },
+      {
+        "name": "test_false_unprotected_state_with_known_order_id_reconciles_open_sell",
+        "line": 320
+      },
+      {
+        "name": "test_strategy_contracts_remain_unchanged",
+        "line": 361
+      },
+      {
+        "name": "_capture_stream_run",
+        "line": 369
+      },
+      {
+        "name": "test_public_market_and_tape_use_binance_server_heartbeat",
+        "line": 403
+      },
+      {
+        "name": "main",
+        "line": 421
+      }
+    ],
+    "tekel_v82326_equity_recovery_tests.py": [
+      {
+        "name": "patched",
+        "line": 19
+      },
+      {
+        "name": "reset_equity",
+        "line": 30
+      },
+      {
+        "name": "snap",
+        "line": 48
+      },
+      {
+        "name": "base_patch",
+        "line": 52
+      },
+      {
+        "name": "test_breach_arms_once_and_refresh_does_not_slide_deadline",
+        "line": 66
+      },
+      {
+        "name": "test_expired_cooldown_enters_recovery_trading_without_strategy_bypass",
+        "line": 78
+      },
+      {
+        "name": "test_material_new_equity_low_rearms_new_bounded_cooldown",
+        "line": 97
+      },
+      {
+        "name": "test_recovery_hysteresis_closes_episode",
+        "line": 109
+      },
+      {
+        "name": "test_v9_state_migrates_to_persistent_equity_episode_contract",
+        "line": 120
+      },
+      {
+        "name": "test_legacy_sliding_stop_is_repaired_on_real_runtime_state_load",
+        "line": 135
+      },
+      {
+        "name": "test_recovery_ui_contract_exposes_distinct_operational_states",
+        "line": 188
+      },
+      {
+        "name": "test_cold_market_is_not_blanket_excuse_for_failed_trade_after_base_hold",
+        "line": 196
+      },
+      {
+        "name": "main",
+        "line": 218
+      }
+    ],
+    "tekel_v82327_adaptive_risk_recovery_tests.py": [
+      {
+        "name": "patched",
+        "line": 22
+      },
+      {
+        "name": "market_context",
+        "line": 33
+      },
+      {
+        "name": "cfg",
+        "line": 43
+      },
+      {
+        "name": "premium_candidate",
+        "line": 47
+      },
+      {
+        "name": "weak_candidate",
+        "line": 65
+      },
+      {
+        "name": "test_market_classifier_distinguishes_thin_breadth_from_broad_selloff",
+        "line": 78
+      },
+      {
+        "name": "test_single_severe_loss_is_defensive_but_trade_eligible",
+        "line": 86
+      },
+      {
+        "name": "test_chaotic_or_broad_selloff_extends_strict_window_to_two_hours_without_blackout",
+        "line": 103
+      },
+      {
+        "name": "test_hard_halt_requires_repeated_severe_risk_and_expires_by_age",
+        "line": 117
+      },
+      {
+        "name": "reset_equity",
+        "line": 135
+      },
+      {
+        "name": "test_ordinary_minus_eight_equity_drawdown_enters_recovery_not_hard_stop",
+        "line": 153
+      },
+      {
+        "name": "test_single_sei_like_loss_does_not_block_trade_start",
+        "line": 169
+      },
+      {
+        "name": "test_v10_migration_neutralizes_legacy_fixed_stops_but_keeps_equity_episode",
+        "line": 205
+      },
+      {
+        "name": "test_market_context_snapshot_exposes_stress_inputs",
+        "line": 223
+      },
+      {
+        "name": "test_ui_names_adaptive_recovery_states_not_old_fixed_cooldown",
+        "line": 235
+      },
+      {
+        "name": "main",
+        "line": 243
+      }
+    ],
+    "tekel_v82328_final_integration_tests.py": [
+      {
+        "name": "patched_app",
+        "line": 24
+      },
+      {
+        "name": "_engine",
+        "line": 35
+      },
+      {
+        "name": "_close_loss",
+        "line": 48
+      },
+      {
+        "name": "test_release_identity_retains_v82328_integration_contracts",
+        "line": 61
+      },
+      {
+        "name": "test_single_paper_loss_does_not_blackout_trading",
+        "line": 65
+      },
+      {
+        "name": "test_paper_profile_uses_paper_ledger_not_live_loss_globals",
+        "line": 77
+      },
+      {
+        "name": "test_live_profile_never_consumes_paper_loss_ledger",
+        "line": 104
+      },
+      {
+        "name": "test_repeated_paper_losses_arm_bounded_hard_halt_only",
+        "line": 127
+      },
+      {
+        "name": "test_paper_risk_ledger_survives_restart_without_live_state",
+        "line": 150
+      },
+      {
+        "name": "test_future_paper_state_schema_fails_closed",
+        "line": 163
+      },
+      {
+        "name": "test_app_paper_engine_constructor_disables_legacy_daily_count_blackouts",
+        "line": 176
+      },
+      {
+        "name": "test_canary_preflight_validates_effective_process_env_and_endpoint_security",
+        "line": 186
+      },
+      {
+        "name": "run",
+        "line": 244
+      }
+    ],
+    "tekel_v82329_live_configuration_tests.py": [
+      {
+        "name": "parse_env",
+        "line": 35
+      },
+      {
+        "name": "release_env_path",
+        "line": 49
+      },
+      {
+        "name": "clean_process_env",
+        "line": 56
+      },
+      {
+        "name": "run_command",
+        "line": 74
+      },
+      {
+        "name": "test_release_env_matches_the_safe_template_except_explicit_live_activation",
+        "line": 86
+      },
+      {
+        "name": "test_release_env_is_secret_free_and_owner_only",
+        "line": 101
+      },
+      {
+        "name": "test_all_runtime_environment_names_are_documented_without_active_duplicates",
+        "line": 110
+      },
+      {
+        "name": "test_live_configuration_fails_closed_without_credentials",
+        "line": 144
+      },
+      {
+        "name": "test_live_configuration_passes_complete_offline_preflight_with_synthetic_credentials",
+        "line": 151
+      },
+      {
+        "name": "test_effective_process_override_cannot_disable_an_audited_live_guardrail",
+        "line": 160
+      },
+      {
+        "name": "test_normal_live_launcher_check_only_uses_the_complete_guardrail_gate",
+        "line": 170
+      },
+      {
+        "name": "test_one_trade_canary_launcher_remains_a_separate_validated_mode",
+        "line": 181
+      },
+      {
+        "name": "test_runtime_import_resolves_the_live_env_to_the_expected_execution_contract",
+        "line": 193
+      },
+      {
+        "name": "main",
+        "line": 281
+      }
+    ],
+    "tekel_v82329_oco_fee_regime_payoff_tests.py": [
+      {
+        "name": "_bnb_fee_snap",
+        "line": 24
+      },
+      {
+        "name": "_runner_evidence",
+        "line": 63
+      },
+      {
+        "name": "_runner_decision",
+        "line": 91
+      },
+      {
+        "name": "_market",
+        "line": 108
+      },
+      {
+        "name": "_candidate",
+        "line": 129
+      },
+      {
+        "name": "test_exact_fills_with_historical_bnb_fee_are_oco_eligible_and_buffered",
+        "line": 165
+      },
+      {
+        "name": "test_unvalued_or_generic_third_asset_fee_remains_fail_closed",
+        "line": 176
+      },
+      {
+        "name": "test_bounded_fee_accounting_must_match_the_persisted_fill_snapshot",
+        "line": 186
+      },
+      {
+        "name": "test_cold_market_allows_only_fresh_accelerating_relative_strength_runner",
+        "line": 194
+      },
+      {
+        "name": "test_recalibrated_market_classifier_separates_cold_mixed_constructive_and_selloff",
+        "line": 202
+      },
+      {
+        "name": "test_market_regime_entry_gate_selects_relative_retest_and_blocks_cold_peak",
+        "line": 213
+      },
+      {
+        "name": "test_hot_rotation_does_not_let_short_micro_burst_override_insufficient_edge",
+        "line": 227
+      },
+      {
+        "name": "test_live_expectancy_revalidation_no_longer_bypasses_direct_peak_guard",
+        "line": 235
+      },
+      {
+        "name": "test_jto_like_partial_mfe_failure_cannot_override_four_hour_floor",
+        "line": 258
+      },
+      {
+        "name": "test_partial_mfe_failure_does_not_exit_while_book_and_recovery_improve",
+        "line": 278
+      },
+      {
+        "name": "test_confirmed_zero_followthrough_cannot_exit_before_four_hour_base_window",
+        "line": 298
+      },
+      {
+        "name": "test_strategy_and_integration_contracts_remain_binding",
+        "line": 315
+      },
+      {
+        "name": "test_market_regime_buy_decision_is_persisted_for_trade_audit_and_replay",
+        "line": 327
+      },
+      {
+        "name": "main",
+        "line": 359
+      }
+    ],
+    "tekel_v8232_execution_reliability_tests.py": [
+      {
+        "name": "_install_flask_stub",
+        "line": 12
+      },
+      {
+        "name": "_import_app",
+        "line": 58
+      },
+      {
+        "name": "patched",
+        "line": 71
+      },
+      {
+        "name": "noop",
+        "line": 79
+      },
+      {
+        "name": "reset",
+        "line": 81
+      },
+      {
+        "name": "buy_order",
+        "line": 114
+      },
+      {
+        "name": "sell_order",
+        "line": 119
+      },
+      {
+        "name": "test_partial_buy_timeout_never_resets_inventory",
+        "line": 125
+      },
+      {
+        "name": "test_terminal_partial_buy_is_protected",
+        "line": 137
+      },
+      {
+        "name": "_active_sell_trade",
+        "line": 153
+      },
+      {
+        "name": "test_partial_sell_is_not_closed",
+        "line": 161
+      },
+      {
+        "name": "test_cumulative_sell_only_closes_after_full_inventory",
+        "line": 171
+      },
+      {
+        "name": "test_persistence_failure_blocks_new_orders",
+        "line": 188
+      },
+      {
+        "name": "test_corrupt_state_enters_recovery_lock",
+        "line": 201
+      },
+      {
+        "name": "test_paper_mode_uses_paper_risk_guard",
+        "line": 213
+      },
+      {
+        "name": "test_retry_after_parser",
+        "line": 227
+      },
+      {
+        "name": "test_user_stream_uses_server_offset_and_recv_window",
+        "line": 234
+      },
+      {
+        "name": "test_equity_drawdown_guard_arms_and_blocks",
+        "line": 247
+      },
+      {
+        "name": "test_persistence_recovery_lock_clears_only_after_successful_save",
+        "line": 260
+      },
+      {
+        "name": "test_user_stream_stop_closes_socket_and_joins_thread",
+        "line": 275
+      },
+      {
+        "name": "test_paper_journal_rotation_is_bounded",
+        "line": 290
+      },
+      {
+        "name": "test_sell_rest_cumulative_without_fills_adds_only_delta",
+        "line": 303
+      },
+      {
+        "name": "test_paper_engine_consecutive_loss_hard_halt_is_bounded_and_persistent",
+        "line": 320
+      },
+      {
+        "name": "test_corrupt_paper_state_fails_closed",
+        "line": 342
+      },
+      {
+        "name": "test_dust_threshold_never_performs_network_lookup",
+        "line": 354
+      },
+      {
+        "name": "test_trade_and_research_journals_use_bounded_rotation",
+        "line": 364
+      },
+      {
+        "name": "_finalize_patches",
+        "line": 377
+      },
+      {
+        "name": "test_duplicate_sell_fill_is_deduplicated",
+        "line": 389
+      },
+      {
+        "name": "test_replacement_sell_orders_accumulate_without_inventory_loss",
+        "line": 401
+      },
+      {
+        "name": "test_sell_base_commission_consumes_residual_inventory",
+        "line": 413
+      },
+      {
+        "name": "test_buy_timeout_without_observed_fill_remains_uncertain",
+        "line": 427
+      },
+      {
+        "name": "test_partial_buy_without_fills_is_durable_and_reconciliation_required",
+        "line": 439
+      },
+      {
+        "name": "test_market_stream_stop_closes_and_joins_all_workers",
+        "line": 451
+      },
+      {
+        "name": "test_paper_daily_roll_does_not_double_count_sold_position",
+        "line": 467
+      },
+      {
+        "name": "test_equity_snapshot_values_usdt_cross_routes",
+        "line": 483
+      },
+      {
+        "name": "test_equity_guard_fails_closed_on_unresolved_assets",
+        "line": 492
+      },
+      {
+        "name": "test_startup_uncertain_buy_query_failure_never_clears_state",
+        "line": 503
+      },
+      {
+        "name": "test_startup_terminal_partial_buy_is_adopted_and_protected",
+        "line": 518
+      },
+      {
+        "name": "test_startup_zero_fill_buy_clears_only_after_terminal_confirmation",
+        "line": 537
+      },
+      {
+        "name": "test_trade_start_exception_after_client_id_reservation_never_resets_buy_state",
+        "line": 552
+      },
+      {
+        "name": "_partially_consumed_trade_for_exit",
+        "line": 573
+      },
+      {
+        "name": "test_market_exit_sizes_from_cumulative_residual_not_original_buy_qty",
+        "line": 588
+      },
+      {
+        "name": "test_timeout_exit_sizes_from_cumulative_residual_not_original_buy_qty",
+        "line": 604
+      },
+      {
+        "name": "test_reconciled_zero_inventory_can_close_cumulative_canceled_sell",
+        "line": 626
+      },
+      {
+        "name": "test_state_schema_v5_adds_pending_exchange_identity_fields",
+        "line": 639
+      },
+      {
+        "name": "test_uncertain_market_sell_lookup_failure_stays_blocked",
+        "line": 651
+      },
+      {
+        "name": "test_uncertain_market_sell_recovery_closes_only_with_cumulative_ledger",
+        "line": 663
+      },
+      {
+        "name": "test_monitor_prioritizes_uncertain_market_exit_before_old_limit_order",
+        "line": 681
+      },
+      {
+        "name": "test_startup_prioritizes_uncertain_market_exit_before_old_limit_order",
+        "line": 693
+      },
+      {
+        "name": "test_market_exit_submit_and_recovery_failure_persists_unknown_status",
+        "line": 705
+      },
+      {
+        "name": "test_startup_recovery_state_is_not_cleared_from_zero_balance_alone",
+        "line": 722
+      },
+      {
+        "name": "test_live_credentials_require_mandatory_execution_guardrails",
+        "line": 737
+      },
+      {
+        "name": "test_live_credentials_accept_complete_guardrail_set",
+        "line": 761
+      },
+      {
+        "name": "test_protective_sell_open_order_fallback_runs_after_client_lookup_error",
+        "line": 776
+      },
+      {
+        "name": "test_market_exit_does_not_touch_exchange_after_persistence_failure",
+        "line": 794
+      },
+      {
+        "name": "test_protective_sell_not_submitted_when_identity_cannot_be_persisted",
+        "line": 805
+      },
+      {
+        "name": "test_pre_submit_buying_status_alone_is_not_treated_as_exchange_inventory",
+        "line": 824
+      },
+      {
+        "name": "_pending_replacement_trade",
+        "line": 845
+      },
+      {
+        "name": "test_pending_replacement_exact_new_order_is_recovered_without_duplicate",
+        "line": 853
+      },
+      {
+        "name": "test_pending_replacement_old_order_still_active_is_restored_safely",
+        "line": 871
+      },
+      {
+        "name": "test_pending_replacement_old_order_inventory_mismatch_stays_fail_closed",
+        "line": 890
+      },
+      {
+        "name": "test_pending_replacement_unresolved_remains_fail_closed_during_hold",
+        "line": 907
+      },
+      {
+        "name": "test_pending_oco_orders_are_reconstructed_from_exact_client_ids",
+        "line": 919
+      },
+      {
+        "name": "test_cancel_replace_timeout_never_falls_through_to_second_order_when_pending_is_handled",
+        "line": 941
+      },
+      {
+        "name": "test_cancel_then_new_timeout_does_not_submit_blind_fallback",
+        "line": 965
+      },
+      {
+        "name": "test_cached_preflight_never_masks_required_user_stream_failure",
+        "line": 988
+      },
+      {
+        "name": "test_trade_start_rechecks_required_user_stream_immediately_before_candidate",
+        "line": 1011
+      },
+      {
+        "name": "test_live_preflight_persistence_failure_does_not_leave_runtime_ready",
+        "line": 1035
+      },
+      {
+        "name": "test_user_stream_subscription_error_forces_reconnect",
+        "line": 1060
+      },
+      {
+        "name": "test_user_stream_stop_timeout_keeps_worker_visible_and_non_restartable",
+        "line": 1076
+      },
+      {
+        "name": "test_market_stream_stop_timeout_keeps_worker_visible",
+        "line": 1095
+      },
+      {
+        "name": "test_paper_successful_save_clears_transient_recovery_on_disk",
+        "line": 1113
+      },
+      {
+        "name": "test_http_retry_aborts_immediately_when_shutdown_is_requested",
+        "line": 1133
+      },
+      {
+        "name": "test_coordinated_shutdown_can_retry_after_worker_join_timeout",
+        "line": 1157
+      },
+      {
+        "name": "test_user_data_stream_wait_allows_async_subscription_to_become_healthy",
+        "line": 1187
+      },
+      {
+        "name": "test_live_preflight_syncs_binance_time_before_user_stream_wait",
+        "line": 1211
+      },
+      {
+        "name": "test_trade_mutation_5xx_is_not_blindly_retried",
+        "line": 1236
+      },
+      {
+        "name": "test_signed_get_5xx_can_retry_safely",
+        "line": 1263
+      },
+      {
+        "name": "test_unrelated_open_sell_is_not_attached_as_protection",
+        "line": 1286
+      },
+      {
+        "name": "test_partially_filled_open_sell_matches_remaining_inventory",
+        "line": 1294
+      },
+      {
+        "name": "test_startup_non_bot_open_sell_enters_manual_reconcile_lock",
+        "line": 1304
+      },
+      {
+        "name": "test_startup_multiple_bot_sells_fail_closed_as_ambiguous",
+        "line": 1321
+      },
+      {
+        "name": "test_matching_manual_sell_is_observed_without_bot_ownership",
+        "line": 1339
+      },
+      {
+        "name": "test_startup_single_bot_sell_with_extra_inventory_fails_closed",
+        "line": 1359
+      },
+      {
+        "name": "test_startup_single_bot_sell_requires_account_quantity_match_before_adoption",
+        "line": 1377
+      },
+      {
+        "name": "_oco_orders",
+        "line": 1396
+      },
+      {
+        "name": "test_startup_incomplete_oco_fails_closed",
+        "line": 1405
+      },
+      {
+        "name": "test_startup_oco_inventory_mismatch_fails_closed",
+        "line": 1415
+      },
+      {
+        "name": "test_startup_complete_oco_requires_matching_account_inventory",
+        "line": 1428
+      },
+      {
+        "name": "test_matching_bot_sell_with_extra_open_sell_is_ambiguous",
+        "line": 1445
+      },
+      {
+        "name": "test_retry_after_parser_preserves_long_ban_and_epoch_units",
+        "line": 1455
+      },
+      {
+        "name": "test_http_418_arms_global_cooldown_and_blocks_all_followup_network",
+        "line": 1466
+      },
+      {
+        "name": "test_rate_limit_cooldown_blocks_trade_start_gate",
+        "line": 1494
+      },
+      {
+        "name": "test_partial_buy_persistence_failure_aborts_before_poll_or_cancel",
+        "line": 1503
+      },
+      {
+        "name": "test_terminal_buy_persistence_failure_aborts_before_balance_and_protection",
+        "line": 1523
+      },
+      {
+        "name": "test_maybe_start_trade_persistence_failure_stays_recovery_not_unprotected",
+        "line": 1549
+      },
+      {
+        "name": "test_rate_limit_cooldown_roundtrips_runtime_state",
+        "line": 1565
+      },
+      {
+        "name": "test_market_exit_pre_cancel_snapshot_persistence_failure_blocks_cancel",
+        "line": 1581
+      },
+      {
+        "name": "test_timeout_pre_cancel_snapshot_persistence_failure_blocks_cancel",
+        "line": 1602
+      },
+      {
+        "name": "test_pending_oco_single_leg_never_clears_recovery",
+        "line": 1628
+      },
+      {
+        "name": "test_pending_oco_order_list_mismatch_stays_fail_closed",
+        "line": 1649
+      },
+      {
+        "name": "test_pending_oco_inventory_mismatch_stays_fail_closed",
+        "line": 1670
+      },
+      {
+        "name": "test_pending_replacement_quantity_mismatch_never_clears_recovery",
+        "line": 1692
+      },
+      {
+        "name": "test_health_and_state_expose_rate_limit_cooldown",
+        "line": 1712
+      },
+      {
+        "name": "test_user_data_stream_rate_limit_response_arms_shared_cooldown",
+        "line": 1724
+      },
+      {
+        "name": "test_user_data_stream_obeys_external_process_cooldown",
+        "line": 1747
+      },
+      {
+        "name": "test_user_data_stream_callback_updates_persistent_app_cooldown",
+        "line": 1759
+      },
+      {
+        "name": "test_expired_rate_limit_cooldown_clears_runtime_metadata",
+        "line": 1770
+      },
+      {
+        "name": "test_ambiguous_initial_protective_sell_keeps_pending_identity",
+        "line": 1784
+      },
+      {
+        "name": "test_ambiguous_reprotect_sell_keeps_pending_identity",
+        "line": 1807
+      },
+      {
+        "name": "test_uncertain_protection_helper_never_marks_position_unprotected",
+        "line": 1834
+      },
+      {
+        "name": "main",
+        "line": 1845
+      }
+    ],
+    "tekel_v82330_live_incident_integration_tests.py": [
+      {
+        "name": "_market",
+        "line": 23
+      },
+      {
+        "name": "_candidate",
+        "line": 42
+      },
+      {
+        "name": "_hold_trade",
+        "line": 95
+      },
+      {
+        "name": "test_exchange_filter_not_artificial_30_bips_owns_trailing_minimum",
+        "line": 112
+      },
+      {
+        "name": "test_low_risk_pump_like_durable_direct_entry_remains_eligible",
+        "line": 123
+      },
+      {
+        "name": "test_low_risk_near_like_controlled_retest_bypasses_print_count_only",
+        "line": 130
+      },
+      {
+        "name": "test_xpl_like_high_risk_terminal_burst_is_blocked_twice",
+        "line": 145
+      },
+      {
+        "name": "test_uni_like_moderate_five_print_burst_is_blocked_twice",
+        "line": 162
+      },
+      {
+        "name": "test_uni_exact_3h27_exit_shape_is_held_to_strategic_floor",
+        "line": 179
+      },
+      {
+        "name": "test_uni_remains_held_after_four_hours_inside_normal_horizon",
+        "line": 188
+      },
+      {
+        "name": "test_returned_capital_before_ten_hours_does_not_force_recovery_exit",
+        "line": 196
+      },
+      {
+        "name": "test_emergency_boundary_still_overrides_four_hour_floor",
+        "line": 203
+      },
+      {
+        "name": "test_post_base_deep_confirmed_failure_can_exit_before_ten_hours",
+        "line": 210
+      },
+      {
+        "name": "_CollectingHandler",
+        "line": 232
+      },
+      {
+        "name": "test_priority_audit_bypasses_a_saturated_queue",
+        "line": 241
+      },
+      {
+        "name": "test_noncritical_diagnostic_is_shed_instead_of_building_hours_of_lag",
+        "line": 252
+      },
+      {
+        "name": "test_dead_logging_listener_blocks_only_new_buy_admission",
+        "line": 265
+      },
+      {
+        "name": "test_v11_state_migrates_trailing_audit_without_reconciliation",
+        "line": 282
+      },
+      {
+        "name": "test_live_env_is_active_secret_free_and_integration_guarded",
+        "line": 294
+      },
+      {
+        "name": "test_ui_backend_pylance_and_research_contracts_are_integrated",
+        "line": 314
+      },
+      {
+        "name": "test_user_data_snapshot_and_canonical_watch_logs_are_rate_bounded",
+        "line": 334
+      },
+      {
+        "name": "main",
+        "line": 342
+      }
+    ],
+    "tekel_v82332_execution_truth_profit_exit_tests.py": [
+      {
+        "name": "_exact_row",
+        "line": 32
+      },
+      {
+        "name": "_runner_evidence",
+        "line": 50
+      },
+      {
+        "name": "_runner_decision",
+        "line": 76
+      },
+      {
+        "name": "_entry_candidate",
+        "line": 94
+      },
+      {
+        "name": "_market",
+        "line": 127
+      },
+      {
+        "name": "_failed_trade",
+        "line": 144
+      },
+      {
+        "name": "_fresh_sell_pressure",
+        "line": 159
+      },
+      {
+        "name": "test_incomplete_fill_mixture_is_never_exact",
+        "line": 173
+      },
+      {
+        "name": "test_incomplete_existing_fills_force_mytrades_rehydration",
+        "line": 189
+      },
+      {
+        "name": "test_corrupted_cake_like_outcome_is_excluded_from_calibration",
+        "line": 209
+      },
+      {
+        "name": "test_calibration_rebuild_is_atomic_and_next_start_only",
+        "line": 221
+      },
+      {
+        "name": "test_uncalibrated_strong_runner_keeps_seventy_percent_core",
+        "line": 234
+      },
+      {
+        "name": "test_shakeout_and_direct_peak_are_non_compensatory_entry_blocks",
+        "line": 247
+      },
+      {
+        "name": "test_missing_live_data_never_becomes_loss_exit_evidence",
+        "line": 268
+      },
+      {
+        "name": "test_fresh_multidimensional_failure_becomes_exit_candidate",
+        "line": 275
+      },
+      {
+        "name": "test_depth_failure_cannot_overrule_conflicting_fresh_buying",
+        "line": 284
+      },
+      {
+        "name": "test_loss_exit_requires_three_consecutive_profiles",
+        "line": 305
+      },
+      {
+        "name": "test_emergency_minus_four_percent_bypasses_confirmation",
+        "line": 318
+      },
+      {
+        "name": "test_timeout_owner_cannot_bypass_missing_adaptive_recommendation",
+        "line": 330
+      },
+      {
+        "name": "test_ranking_payload_is_compact_and_execution_audit_filter_is_selective",
+        "line": 345
+      },
+      {
+        "name": "test_release_invariants_remain_unchanged",
+        "line": 358
+      },
+      {
+        "name": "main",
+        "line": 370
+      }
+    ],
+    "tekel_v82333_exact_oco_ui_runtime_tests.py": [
+      {
+        "name": "_strong_evidence",
+        "line": 28
+      },
+      {
+        "name": "_exact_decision",
+        "line": 54
+      },
+      {
+        "name": "_active_limit_trade",
+        "line": 73
+      },
+      {
+        "name": "_open_limit_order",
+        "line": 105
+      },
+      {
+        "name": "test_release_contract_is_exact_and_whole_position",
+        "line": 120
+      },
+      {
+        "name": "test_exact_policy_waits_until_one_point_two_then_selects_one_terminal_branch",
+        "line": 134
+      },
+      {
+        "name": "test_exact_warmup_confirmation_cannot_start_below_one_percent",
+        "line": 177
+      },
+      {
+        "name": "test_prearmed_signal_cannot_bypass_initial_full_two_percent_limit",
+        "line": 208
+      },
+      {
+        "name": "test_stop_loss_oco_payload_has_no_stop_limit_or_trailing_fields",
+        "line": 251
+      },
+      {
+        "name": "test_exact_oco_transition_cancels_initial_limit_and_protects_full_quantity",
+        "line": 281
+      },
+      {
+        "name": "test_exact_fallback_reprices_the_full_position_inside_capture_band",
+        "line": 346
+      },
+      {
+        "name": "test_missing_order_cancel_enters_bounded_exchange_truth_once",
+        "line": 390
+      },
+      {
+        "name": "test_market_exit_does_not_requery_protection_after_confirmed_oco_or_core_cancel",
+        "line": 425
+      },
+      {
+        "name": "test_cancel_execution_report_supersedes_original_client_new_snapshot",
+        "line": 491
+      },
+      {
+        "name": "test_legacy_core_is_reconciled_before_timeout_uses_order_identity",
+        "line": 525
+      },
+      {
+        "name": "test_ui_projects_exact_contract_and_one_canonical_incident",
+        "line": 553
+      },
+      {
+        "name": "main",
+        "line": 578
+      }
+    ],
+    "tekel_v82334_recovery_quantity_ui_tests.py": [
+      {
+        "name": "test_terminal_close_clears_orphan_recovery_lock",
+        "line": 13
+      },
+      {
+        "name": "test_terminal_close_persistence_failure_rearms_fail_closed_state",
+        "line": 58
+      },
+      {
+        "name": "test_bounded_third_asset_cost_basis_accepts_lot_size_managed_quantity",
+        "line": 79
+      },
+      {
+        "name": "test_cost_basis_rejects_managed_quantity_above_exact_inventory",
+        "line": 107
+      },
+      {
+        "name": "test_managed_position_ui_displays_canonical_buy_price",
+        "line": 123
+      },
+      {
+        "name": "test_recovery_lifecycle_emits_canonical_arm_and_clear_events",
+        "line": 130
+      },
+      {
+        "name": "test_idle_recovery_lock_is_loud_but_not_bypassed",
+        "line": 159
+      }
+    ],
+    "tekel_v82336_release_state_isolation_tests.py": [
+      {
+        "name": "_fake_live_symbol",
+        "line": 16
+      },
+      {
+        "name": "_stale_aaa_trade",
+        "line": 27
+      },
+      {
+        "name": "test_invalid_persisted_symbol_zero_exposure_clears_without_symbol_query",
+        "line": 48
+      },
+      {
+        "name": "test_invalid_persisted_symbol_with_material_balance_stays_fail_closed",
+        "line": 81
+      },
+      {
+        "name": "test_test_process_runtime_directory_is_not_distribution_logs",
+        "line": 100
+      },
+      {
+        "name": "test_persisted_state_records_runtime_provenance",
+        "line": 106
+      },
+      {
+        "name": "test_unmarked_legacy_test_state_loaded_from_disk_is_cleared_by_exchange_truth",
+        "line": 126
+      },
+      {
+        "name": "test_test_runtime_cannot_become_live_even_with_credentials",
+        "line": 187
+      },
+      {
+        "name": "test_version_contract",
+        "line": 204
+      },
+      {
+        "name": "main",
+        "line": 208
+      }
+    ],
+    "tekel_v82338_architecture_phase1_tests.py": [
+      {
+        "name": "_observed_row",
+        "line": 12
+      },
+      {
+        "name": "_deferred_row",
+        "line": 28
+      },
+      {
+        "name": "test_qualified_market_context_does_not_treat_deferred_as_flat",
+        "line": 44
+      },
+      {
+        "name": "test_legacy_callers_without_observation_flag_remain_backward_compatible",
+        "line": 56
+      },
+      {
+        "name": "test_live_market_context_requires_truthful_rolling_coverage",
+        "line": 66
+      },
+      {
+        "name": "test_market_context_docstring_declares_rolling_live_authority",
+        "line": 82
+      },
+      {
+        "name": "test_build_scan_row_source_marks_unknown_vs_observed_explicitly",
+        "line": 88
+      },
+      {
+        "name": "test_authority_registry_makes_gate_power_explicit_without_changing_gate_logic",
+        "line": 100
+      },
+      {
+        "name": "test_blocked_counterfactual_carries_authority_metadata",
+        "line": 112
+      },
+      {
+        "name": "test_behavior_freeze_keeps_live_allocation_and_staged_oco_contract",
+        "line": 120
+      },
+      {
+        "name": "main",
+        "line": 130
+      }
+    ],
+    "tekel_v82339_shadow_gate_state_ownership_tests.py": [
+      {
+        "name": "_candidate",
+        "line": 21
+      },
+      {
+        "name": "test_gate_matrix_unique_and_redundant_veto_semantics",
+        "line": 53
+      },
+      {
+        "name": "test_state_owner_transition_contracts_are_pure_and_explainable",
+        "line": 74
+      },
+      {
+        "name": "test_exchange_truth_classifies_missing_symbol_only_after_account_evidence",
+        "line": 100
+      },
+      {
+        "name": "test_recovery_invariant_detects_orphan_lock_without_auto_clearing",
+        "line": 120
+      },
+      {
+        "name": "test_app_recovery_set_clear_delegates_to_state_owner_and_preserves_fail_closed_semantics",
+        "line": 129
+      },
+      {
+        "name": "test_shadow_all_gates_evaluates_downstream_after_first_veto_without_mutating_candidate",
+        "line": 144
+      },
+      {
+        "name": "test_shadow_matrix_attaches_live_first_veto_to_counterfactual_metadata",
+        "line": 197
+      },
+      {
+        "name": "test_shadow_observability_failure_cannot_block_live_candidate_flow",
+        "line": 211
+      },
+      {
+        "name": "test_research_outcome_preserves_shadow_veto_attribution",
+        "line": 230
+      },
+      {
+        "name": "test_v82339_keeps_core_trading_contract_frozen",
+        "line": 284
+      },
+      {
+        "name": "main",
+        "line": 295
+      }
+    ],
+    "tekel_v82340_full_funnel_tests.py": [
+      {
+        "name": "_trace",
+        "line": 23
+      },
+      {
+        "name": "test_terminal_block_marks_downstream_not_evaluated",
+        "line": 37
+      },
+      {
+        "name": "test_deferred_is_not_strategy_rejection",
+        "line": 52
+      },
+      {
+        "name": "test_candidate_trace_has_origin_identity_without_changing_live_decision_id",
+        "line": 62
+      },
+      {
+        "name": "test_journal_is_fail_open_and_change_deduplicated",
+        "line": 74
+      },
+      {
+        "name": "test_app_source_has_full_funnel_contract",
+        "line": 94
+      },
+      {
+        "name": "test_env_defaults_enable_research_only_funnel",
+        "line": 104
+      },
+      {
+        "name": "test_ui_release_identity_is_synchronized",
+        "line": 112
+      },
+      {
+        "name": "test_global_pause_is_recorded_without_symbol_rejection",
+        "line": 117
+      },
+      {
+        "name": "test_sampled_funnel_analysis_respects_target_before_stop_order",
+        "line": 137
+      }
+    ],
+    "tekel_v82341_market_context_depth_funnel_tests.py": [
+      {
+        "name": "_observed",
+        "line": 19
+      },
+      {
+        "name": "_deferred",
+        "line": 35
+      },
+      {
+        "name": "test_rolling_market_context_accumulates_real_observations_across_rotation",
+        "line": 51
+      },
+      {
+        "name": "test_live_market_context_uses_rolling_observed_rows_when_coverage_is_sufficient",
+        "line": 62
+      },
+      {
+        "name": "test_live_market_context_fails_closed_during_rolling_warmup",
+        "line": 81
+      },
+      {
+        "name": "_trace",
+        "line": 91
+      },
+      {
+        "name": "test_funnel_journal_separates_structural_and_price_heartbeats",
+        "line": 99
+      },
+      {
+        "name": "test_funnel_analysis_consumes_compact_price_samples_without_creating_fake_episodes",
+        "line": 118
+      },
+      {
+        "name": "_FakeWS",
+        "line": 133
+      },
+      {
+        "name": "_stream",
+        "line": 143
+      },
+      {
+        "name": "test_depth_subscription_ack_timeout_reconciles_before_reconnect",
+        "line": 152
+      },
+      {
+        "name": "test_subscription_reconciliation_timeout_remains_fail_closed",
+        "line": 171
+      },
+      {
+        "name": "test_gate_value_analysis_joins_outcomes_and_deduplicates_opportunities",
+        "line": 183
+      },
+      {
+        "name": "test_release_identity_and_trading_contracts_are_preserved",
+        "line": 224
+      },
+      {
+        "name": "main",
+        "line": 237
+      }
+    ],
+    "tekel_v82342_execution_order_authority_tests.py": [
+      {
+        "name": "_path_config",
+        "line": 22
+      },
+      {
+        "name": "_instant",
+        "line": 34
+      },
+      {
+        "name": "_candidate",
+        "line": 68
+      },
+      {
+        "name": "test_release_identity_is_v82342",
+        "line": 81
+      },
+      {
+        "name": "test_non_authoritative_market_context_cannot_be_reclassified_constructive",
+        "line": 86
+      },
+      {
+        "name": "test_adaptive_hold_treats_non_authoritative_market_as_neutral",
+        "line": 108
+      },
+      {
+        "name": "test_historical_retest_context_does_not_grant_controlled_retest_path",
+        "line": 125
+      },
+      {
+        "name": "test_live_micro_retest_can_grant_controlled_retest_path",
+        "line": 134
+      },
+      {
+        "name": "test_selected_state_preserves_execution_eligibility",
+        "line": 141
+      },
+      {
+        "name": "test_tradeability_retest_dominant_has_no_heuristic_edge_escape",
+        "line": 149
+      },
+      {
+        "name": "test_playbook_probation_requires_independent_live_structure_and_edge",
+        "line": 167
+      },
+      {
+        "name": "test_calibration_probability_success_cannot_hide_economic_failure",
+        "line": 186
+      },
+      {
+        "name": "test_rolling_context_denominator_uses_explicit_observable_symbols",
+        "line": 214
+      },
+      {
+        "name": "test_filled_sell_exchange_truth_precedes_every_strategic_exit",
+        "line": 229
+      },
+      {
+        "name": "test_pre_submit_revalidates_same_adaptive_authorities_in_order",
+        "line": 268
+      },
+      {
+        "name": "main",
+        "line": 280
+      }
+    ],
+    "tekel_v82343_structural_entry_authority_tests.py": [
+      {
+        "name": "_path_config",
+        "line": 9
+      },
+      {
+        "name": "_instant",
+        "line": 27
+      },
+      {
+        "name": "_candidate",
+        "line": 63
+      },
+      {
+        "name": "test_release_identity_v82343",
+        "line": 86
+      },
+      {
+        "name": "test_signed_stream_pullback_is_preserved_as_positive_retest_magnitude",
+        "line": 90
+      },
+      {
+        "name": "test_apt_like_vertical_burst_cannot_be_rescued_by_microstructure",
+        "line": 103
+      },
+      {
+        "name": "test_controlled_retest_winner_geometry_remains_allowed",
+        "line": 131
+      },
+      {
+        "name": "test_flat_buy_ready_reclaim_cannot_be_rescued_by_short_micro_burst",
+        "line": 148
+      },
+      {
+        "name": "test_dormant_liquidity_peak_reclaim_requires_retest",
+        "line": 172
+      },
+      {
+        "name": "test_moderate_timing_risk_cannot_be_downgraded_to_low_by_aggregate",
+        "line": 201
+      },
+      {
+        "name": "test_terminal_fill_completes_sampled_path_extrema_for_learning",
+        "line": 218
+      }
+    ],
+    "tekel_v8236_startup_recovery_tests.py": [
+      {
+        "name": "test_startup_exchange_failure_keeps_live_gate_closed",
+        "line": 10
+      },
+      {
+        "name": "test_startup_reconciliation_retries_and_can_confirm_clean_account",
+        "line": 29
+      },
+      {
+        "name": "test_strict_startup_recovery_never_converts_api_failure_to_clean",
+        "line": 58
+      },
+      {
+        "name": "_partial_open_sell",
+        "line": 76
+      },
+      {
+        "name": "_linked_buy",
+        "line": 102
+      },
+      {
+        "name": "test_partial_open_sell_recovers_exact_buy_and_cumulative_ledger",
+        "line": 126
+      },
+      {
+        "name": "test_estimated_recovery_cannot_drive_thesis_exit_or_runner_reprice",
+        "line": 151
+      },
+      {
+        "name": "test_exchange_pair_universe_can_recover_after_startup_failure",
+        "line": 189
+      },
+      {
+        "name": "main",
+        "line": 202
+      }
+    ],
+    "tekel_v8237_finalization_ownership_risk_tests.py": [
+      {
+        "name": "_active_sell_trade",
+        "line": 13
+      },
+      {
+        "name": "_filled_sell",
+        "line": 52
+      },
+      {
+        "name": "test_startup_recorded_sell_rejects_manual_order",
+        "line": 67
+      },
+      {
+        "name": "test_startup_recorded_sell_requires_inventory_match",
+        "line": 81
+      },
+      {
+        "name": "test_startup_recorded_sell_accepts_owned_full_cover",
+        "line": 96
+      },
+      {
+        "name": "test_oco_recovery_uses_exact_buy_fill_fees",
+        "line": 110
+      },
+      {
+        "name": "test_oco_recovery_never_labels_unvalued_third_asset_fee_exact",
+        "line": 143
+      },
+      {
+        "name": "test_close_persistence_failure_rolls_back_all_side_effects",
+        "line": 156
+      },
+      {
+        "name": "test_successful_close_commits_once_with_stable_id",
+        "line": 179
+      },
+      {
+        "name": "test_fixed_98_allocation_is_independent_from_emergency_stop",
+        "line": 198
+      },
+      {
+        "name": "test_emergency_loss_circuit_breaker_triggers_only_after_age",
+        "line": 214
+      },
+      {
+        "name": "test_close_effect_outbox_survives_journal_failure_and_retries",
+        "line": 250
+      },
+      {
+        "name": "test_close_effect_outbox_clear_failure_keeps_pending_row",
+        "line": 278
+      },
+      {
+        "name": "test_pending_close_outbox_blocks_new_trade",
+        "line": 292
+      },
+      {
+        "name": "main",
+        "line": 300
+      }
+    ],
+    "tekel_v8238_log_integrity_stream_tests.py": [
+      {
+        "name": "FakeWebSocket",
+        "line": 18
+      },
+      {
+        "name": "_stream",
+        "line": 33
+      },
+      {
+        "name": "test_dynamic_watchlist_update_does_not_close_healthy_sockets",
+        "line": 51
+      },
+      {
+        "name": "test_dynamic_watchlist_control_failure_uses_reconnect_fallback",
+        "line": 75
+      },
+      {
+        "name": "test_stream_control_ack_updates_confirmed_subscription_state",
+        "line": 87
+      },
+      {
+        "name": "test_stream_control_rejection_forces_reconnect",
+        "line": 101
+      },
+      {
+        "name": "test_stream_control_ack_timeout_reconciles_before_reconnect",
+        "line": 114
+      },
+      {
+        "name": "test_stream_control_window_never_reserves_more_than_configured",
+        "line": 133
+      },
+      {
+        "name": "test_dynamic_depth_uses_combined_stream_envelope_endpoint",
+        "line": 142
+      },
+      {
+        "name": "test_new_symbol_has_explicit_technical_warmup_reason",
+        "line": 155
+      },
+      {
+        "name": "_profile",
+        "line": 166
+      },
+      {
+        "name": "test_buy_ready_hysteresis_preserves_state_but_never_buy_permission",
+        "line": 178
+      },
+      {
+        "name": "test_hysteresis_never_delays_real_deterioration",
+        "line": 208
+      },
+      {
+        "name": "_candidate",
+        "line": 227
+      },
+      {
+        "name": "test_log_learning_audit_detects_missing_unique_research_decision",
+        "line": 254
+      },
+      {
+        "name": "test_research_tracker_deduplicates_identity_and_tracks_concurrently",
+        "line": 267
+      },
+      {
+        "name": "test_research_tracker_outcomes_never_enter_live_calibration",
+        "line": 304
+      },
+      {
+        "name": "FakeTracker",
+        "line": 335
+      },
+      {
+        "name": "test_unique_executable_research_decisions_are_not_globally_throttled",
+        "line": 358
+      },
+      {
+        "name": "test_execution_window_identity_is_stable_within_same_ready_transition",
+        "line": 385
+      },
+      {
+        "name": "main",
+        "line": 395
+      }
+    ],
+    "tekel_v8239_stream_epoch_research_durability_tests.py": [
+      {
+        "name": "FakeWebSocket",
+        "line": 22
+      },
+      {
+        "name": "_stream",
+        "line": 34
+      },
+      {
+        "name": "_ack_last",
+        "line": 52
+      },
+      {
+        "name": "test_silent_socket_ack_timeout_is_autonomous",
+        "line": 61
+      },
+      {
+        "name": "test_reconnect_rejects_old_tape_until_ack_and_new_event",
+        "line": 84
+      },
+      {
+        "name": "test_reconnect_rejects_old_depth_until_ack_and_new_snapshot",
+        "line": 110
+      },
+      {
+        "name": "test_primary_market_cache_rejects_previous_connection_epoch",
+        "line": 136
+      },
+      {
+        "name": "test_start_restarts_only_missing_workers",
+        "line": 146
+      },
+      {
+        "name": "test_out_of_order_unsubscribe_ack_resubscribes_currently_desired_stream",
+        "line": 184
+      },
+      {
+        "name": "test_stale_subscribe_ack_unsubscribes_no_longer_desired_stream",
+        "line": 203
+      },
+      {
+        "name": "test_control_rate_keeps_ping_pong_headroom",
+        "line": 219
+      },
+      {
+        "name": "_healthy_market_status",
+        "line": 225
+      },
+      {
+        "name": "test_market_health_rejects_dead_control_watchdog",
+        "line": 235
+      },
+      {
+        "name": "test_periodic_health_restarts_missing_market_worker",
+        "line": 241
+      },
+      {
+        "name": "_candidate",
+        "line": 265
+      },
+      {
+        "name": "_record",
+        "line": 277
+      },
+      {
+        "name": "test_research_state_failure_rolls_back_decision",
+        "line": 285
+      },
+      {
+        "name": "test_research_close_journal_failure_is_durable_and_replayed_once",
+        "line": 297
+      },
+      {
+        "name": "test_corrupt_research_state_blocks_without_overwrite",
+        "line": 323
+      },
+      {
+        "name": "FailingTracker",
+        "line": 335
+      },
+      {
+        "name": "PendingTracker",
+        "line": 352
+      },
+      {
+        "name": "_app_candidate",
+        "line": 360
+      },
+      {
+        "name": "_reset_research_meta",
+        "line": 367
+      },
+      {
+        "name": "test_app_surfaces_non_duplicate_tracker_failure",
+        "line": 374
+      },
+      {
+        "name": "test_app_surfaces_durable_journal_pending",
+        "line": 393
+      },
+      {
+        "name": "test_research_hard_failure_is_monotonic_for_session",
+        "line": 412
+      },
+      {
+        "name": "test_paper_buy_save_failure_rolls_back_wallet",
+        "line": 424
+      },
+      {
+        "name": "test_paper_sell_save_failure_restores_open_position",
+        "line": 447
+      },
+      {
+        "name": "test_paper_journal_failure_uses_persistent_idempotent_outbox",
+        "line": 472
+      },
+      {
+        "name": "main",
+        "line": 496
+      }
+    ],
+    "tekel_v823_decision_tests.py": [
+      {
+        "name": "path_config",
+        "line": 29
+      },
+      {
+        "name": "healthy_market",
+        "line": 42
+      },
+      {
+        "name": "test_direct_path",
+        "line": 52
+      },
+      {
+        "name": "test_controlled_retest_path",
+        "line": 86
+      },
+      {
+        "name": "test_shakeout_and_distribution_watch",
+        "line": 116
+      },
+      {
+        "name": "test_net_expectancy",
+        "line": 151
+      },
+      {
+        "name": "test_data_quality_fail_closed",
+        "line": 195
+      },
+      {
+        "name": "candidate",
+        "line": 223
+      },
+      {
+        "name": "test_finalist_competition_never_selects_blocked",
+        "line": 243
+      },
+      {
+        "name": "test_post_buy_capital_competition_requires_full_shadow_pipeline",
+        "line": 265
+      },
+      {
+        "name": "test_normalized_states",
+        "line": 309
+      },
+      {
+        "name": "test_thesis_progress_respects_original_path",
+        "line": 317
+      },
+      {
+        "name": "main",
+        "line": 350
+      }
+    ],
+    "tekel_validation_sandbox.py": [
+      {
+        "name": "_excluded",
+        "line": 28
+      },
+      {
+        "name": "source_snapshot",
+        "line": 32
+      },
+      {
+        "name": "copy_release",
+        "line": 43
+      },
+      {
+        "name": "sanitized_environment",
+        "line": 131
+      },
+      {
+        "name": "describe_changes",
+        "line": 152
+      },
+      {
+        "name": "main",
+        "line": 161
+      }
+    ],
+    "user_data_stream.py": [
+      {
+        "name": "UserDataStreamManager",
+        "line": 13
+      }
+    ]
+  }
+}

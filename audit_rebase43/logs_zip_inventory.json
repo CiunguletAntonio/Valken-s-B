@@ -1,0 +1,392 @@
+[
+  {
+    "member": "logs/botafin.log.20.gz",
+    "bytes": 4944587,
+    "compressed_bytes": 4918887
+  },
+  {
+    "member": "logs/botafin.log.14.gz",
+    "bytes": 7265041,
+    "compressed_bytes": 7231006
+  },
+  {
+    "member": "logs/botafin.log.10.gz",
+    "bytes": 6474457,
+    "compressed_bytes": 6439336
+  },
+  {
+    "member": "logs/botafin.log.24.gz",
+    "bytes": 4715693,
+    "compressed_bytes": 4693381
+  },
+  {
+    "member": "logs/botafin.log",
+    "bytes": 4936846,
+    "compressed_bytes": 620090
+  },
+  {
+    "member": "logs/botafin.log.11.gz",
+    "bytes": 5420410,
+    "compressed_bytes": 5391366
+  },
+  {
+    "member": "logs/post_sell_continuation_tracker.jsonl",
+    "bytes": 263487,
+    "compressed_bytes": 16388
+  },
+  {
+    "member": "logs/botafin.log.21.gz",
+    "bytes": 4126397,
+    "compressed_bytes": 4104446
+  },
+  {
+    "member": "logs/botafin.log.15.gz",
+    "bytes": 7425709,
+    "compressed_bytes": 7391754
+  },
+  {
+    "member": "logs/tekel_runtime_instance.lock",
+    "bytes": 436,
+    "compressed_bytes": 275
+  },
+  {
+    "member": "logs/botafin.log.5.gz",
+    "bytes": 5828668,
+    "compressed_bytes": 5800674
+  },
+  {
+    "member": "logs/tekel_calibration_ledger.jsonl",
+    "bytes": 43292,
+    "compressed_bytes": 5482
+  },
+  {
+    "member": "logs/botafin.log.1.gz",
+    "bytes": 6628526,
+    "compressed_bytes": 6558714
+  },
+  {
+    "member": "logs/exchange_metadata_cache.json",
+    "bytes": 19069929,
+    "compressed_bytes": 351054
+  },
+  {
+    "member": "logs/movement_research_scoreboard.jsonl",
+    "bytes": 11956789,
+    "compressed_bytes": 910118
+  },
+  {
+    "member": "logs/botafin.log.4.gz",
+    "bytes": 6143104,
+    "compressed_bytes": 6110525
+  },
+  {
+    "member": "logs/botafin_trades.jsonl",
+    "bytes": 2489879,
+    "compressed_bytes": 390900
+  },
+  {
+    "member": "logs/market_context_snapshots.jsonl.1",
+    "bytes": 52423020,
+    "compressed_bytes": 3851346
+  },
+  {
+    "member": "logs/active_opportunity_cost.jsonl",
+    "bytes": 5008904,
+    "compressed_bytes": 190797
+  },
+  {
+    "member": "logs/botafin.log.18.gz",
+    "bytes": 5400387,
+    "compressed_bytes": 5366233
+  },
+  {
+    "member": "logs/botafin.log.3.gz",
+    "bytes": 5924176,
+    "compressed_bytes": 5891767
+  },
+  {
+    "member": "logs/botafin.log.7.gz",
+    "bytes": 5183539,
+    "compressed_bytes": 5159239
+  },
+  {
+    "member": "logs/market_context_snapshots.jsonl",
+    "bytes": 7549109,
+    "compressed_bytes": 572538
+  },
+  {
+    "member": "logs/botafin.log.6.gz",
+    "bytes": 4760570,
+    "compressed_bytes": 4734114
+  },
+  {
+    "member": "logs/botafin.log.19.gz",
+    "bytes": 3919227,
+    "compressed_bytes": 3896290
+  },
+  {
+    "member": "logs/botafin.log.2.gz",
+    "bytes": 6651932,
+    "compressed_bytes": 6588419
+  },
+  {
+    "member": "logs/botafin.log.12.gz",
+    "bytes": 4924254,
+    "compressed_bytes": 4897341
+  },
+  {
+    "member": "logs/botafin.log.9.gz",
+    "bytes": 3781194,
+    "compressed_bytes": 3757208
+  },
+  {
+    "member": "logs/tekel_expectancy_calibration.json",
+    "bytes": 3393,
+    "compressed_bytes": 1136
+  },
+  {
+    "member": "logs/botafin.log.22.gz",
+    "bytes": 4953163,
+    "compressed_bytes": 4930753
+  },
+  {
+    "member": "logs/botafin.log.16.gz",
+    "bytes": 5949345,
+    "compressed_bytes": 5921923
+  },
+  {
+    "member": "logs/botafin_state.json",
+    "bytes": 3293908,
+    "compressed_bytes": 490090
+  },
+  {
+    "member": "logs/botafin.log.23.gz",
+    "bytes": 3492212,
+    "compressed_bytes": 3477453
+  },
+  {
+    "member": "logs/botafin.log.17.gz",
+    "bytes": 6780891,
+    "compressed_bytes": 6730044
+  },
+  {
+    "member": "logs/market_context_snapshots.jsonl.4",
+    "bytes": 52413465,
+    "compressed_bytes": 3993506
+  },
+  {
+    "member": "logs/post_loss_recovery_tracker.jsonl",
+    "bytes": 345272,
+    "compressed_bytes": 21502
+  },
+  {
+    "member": "logs/market_context_snapshots.jsonl.3",
+    "bytes": 52424616,
+    "compressed_bytes": 3930017
+  },
+  {
+    "member": "logs/tekel_execution_audit.log",
+    "bytes": 18313621,
+    "compressed_bytes": 1443222
+  },
+  {
+    "member": "logs/botafin.log.13.gz",
+    "bytes": 4413352,
+    "compressed_bytes": 4392102
+  },
+  {
+    "member": "logs/market_context_snapshots.jsonl.2",
+    "bytes": 52418782,
+    "compressed_bytes": 3959147
+  },
+  {
+    "member": "logs/botafin.log.8.gz",
+    "bytes": 3898071,
+    "compressed_bytes": 3874249
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.10",
+    "bytes": 52426036,
+    "compressed_bytes": 2950588
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.11",
+    "bytes": 52423572,
+    "compressed_bytes": 2958496
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.9",
+    "bytes": 52422298,
+    "compressed_bytes": 3027642
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.7",
+    "bytes": 52421295,
+    "compressed_bytes": 2913555
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.6",
+    "bytes": 52421436,
+    "compressed_bytes": 2877880
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.1",
+    "bytes": 52427966,
+    "compressed_bytes": 2944687
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.8",
+    "bytes": 52425293,
+    "compressed_bytes": 3007847
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.18",
+    "bytes": 67067850,
+    "compressed_bytes": 5102456
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.20",
+    "bytes": 67102347,
+    "compressed_bytes": 4390576
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.16",
+    "bytes": 67039899,
+    "compressed_bytes": 4452294
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.11",
+    "bytes": 67076605,
+    "compressed_bytes": 4394690
+  },
+  {
+    "member": "logs/research/tekel_research_outcomes.jsonl",
+    "bytes": 3112056,
+    "compressed_bytes": 143591
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual_state.json",
+    "bytes": 17782640,
+    "compressed_bytes": 977499
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.10",
+    "bytes": 67061242,
+    "compressed_bytes": 4476801
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.17",
+    "bytes": 67063976,
+    "compressed_bytes": 4320814
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.19",
+    "bytes": 67095016,
+    "compressed_bytes": 4414231
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.4",
+    "bytes": 67044119,
+    "compressed_bytes": 4425724
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.3",
+    "bytes": 67084323,
+    "compressed_bytes": 4300719
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.2",
+    "bytes": 66713462,
+    "compressed_bytes": 4328452
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.5",
+    "bytes": 67045912,
+    "compressed_bytes": 4388932
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.12",
+    "bytes": 52423184,
+    "compressed_bytes": 2913776
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.4",
+    "bytes": 52426727,
+    "compressed_bytes": 2951456
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.3",
+    "bytes": 52422575,
+    "compressed_bytes": 2838591
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.2",
+    "bytes": 52421993,
+    "compressed_bytes": 2948413
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl.5",
+    "bytes": 52421119,
+    "compressed_bytes": 2849146
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.12",
+    "bytes": 67037441,
+    "compressed_bytes": 4387511
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.15",
+    "bytes": 67108793,
+    "compressed_bytes": 4404327
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl",
+    "bytes": 44491765,
+    "compressed_bytes": 3457782
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.14",
+    "bytes": 67108066,
+    "compressed_bytes": 4769884
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.13",
+    "bytes": 66890506,
+    "compressed_bytes": 4320637
+  },
+  {
+    "member": "logs/research/tekel_blocked_counterfactual.jsonl",
+    "bytes": 32880544,
+    "compressed_bytes": 1862861
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.9",
+    "bytes": 67075957,
+    "compressed_bytes": 4953644
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.7",
+    "bytes": 67007689,
+    "compressed_bytes": 4666174
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.6",
+    "bytes": 67036380,
+    "compressed_bytes": 4426522
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.1",
+    "bytes": 67003303,
+    "compressed_bytes": 4375797
+  },
+  {
+    "member": "logs/research/tekel_pre_candidate_funnel.jsonl.8",
+    "bytes": 66994517,
+    "compressed_bytes": 4826692
+  },
+  {
+    "member": "logs/research/tekel_research_outcomes_state.json",
+    "bytes": 2070938,
+    "compressed_bytes": 312342
+  }
+]

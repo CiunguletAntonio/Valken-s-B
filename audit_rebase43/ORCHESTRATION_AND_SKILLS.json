@@ -1,0 +1,118 @@
+{
+  "baseline": "user-selected V43; supersedes V51 as development base",
+  "source_sha256": "e197552572e47b1cf2e96903651fc909cfc067d6dcf9aca886cef80166a93218",
+  "skills_consulted_in_conversation_and_applied": [
+    {
+      "skill": "master-project-orchestrator",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/master-project-orchestrator/SKILL.md",
+          "sha256": "90b7216ca9709d938fb4f80ddca7f217b7e214b29dc8f1bb1246f8e5c44b0a0f"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/master-project-orchestrator/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/master-project-orchestrator/references/protocol.md",
+          "sha256": "07df81338254117c16692893ea53cdd66b1965e92fdc432d66ee1387dde1b204"
+        }
+      ]
+    },
+    {
+      "skill": "repository-forensics-code-auditor",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/repository-forensics-code-auditor/SKILL.md",
+          "sha256": "6ab2169618b0dcc0089ce9a6c990930f1ea8b89b79ff9b74c352c5d5e44869b1"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/repository-forensics-code-auditor/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/repository-forensics-code-auditor/references/protocol.md",
+          "sha256": "57d62209a0a21dd4983e1af713ca3ed74eb11cfa98067d991bc4f10f67c3403e"
+        }
+      ]
+    },
+    {
+      "skill": "ui-api-product-engineering-specialist",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/ui-api-product-engineering-specialist/SKILL.md",
+          "sha256": "31074b1a9c390fffaefa5bb2f707126a2b6433b1893fe29f7c5fa3355eaad717"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/ui-api-product-engineering-specialist/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/ui-api-product-engineering-specialist/references/protocol.md",
+          "sha256": "62686b637c2eb380bfa3da96697480ba5fa9391c9f3723dd0d6533df63e3332b"
+        }
+      ]
+    },
+    {
+      "skill": "senior-python-engineering",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/senior-python-engineering/SKILL.md",
+          "sha256": "fd1d9e4370319e83f574950027f6216c329f448c13407dbd8698d5125c940b3f"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/senior-python-engineering/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/senior-python-engineering/references/protocol.md",
+          "sha256": "052a3a2846169108ad451ba3c3965c77c0d045b8a7e31c8210ae0a022cf0cbbd"
+        }
+      ]
+    },
+    {
+      "skill": "qa-regression-testing-engineer",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/qa-regression-testing-engineer/SKILL.md",
+          "sha256": "83eeb137f53464444e85bf843aa8d5cf5cf79077ca6286ee9c0cca1e4da10264"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/qa-regression-testing-engineer/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/qa-regression-testing-engineer/references/protocol.md",
+          "sha256": "e7ed5ca3a1202d7cadc6cc1ac53495902012d77c9eb5e79a9e372d528738062f"
+        }
+      ]
+    },
+    {
+      "skill": "release-version-management-engineer",
+      "documents": [
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/release-version-management-engineer/SKILL.md",
+          "sha256": "296f3c577a494815d9814fcef6aed20c4721d8ad5cbc8fc19217963eb820c1af"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/release-version-management-engineer/references/operating-contract.md",
+          "sha256": "ca5bbc7f3d8a823ea71f59c5d0b36bc880125eeede24dec4834c7599eb23a729"
+        },
+        {
+          "path": "/Users/ciunguletantonio/.codex/skills/release-version-management-engineer/references/protocol.md",
+          "sha256": "85dd7e98e4a6613a58353f6c8d3bdc8cdbd9d6dc43c911ae572c1c397ce477ad"
+        }
+      ]
+    }
+  ],
+  "agents_used": 0,
+  "scope": "V43 code, policy and UI diagnosis; specific fixes, not full financial certification",
+  "policies": {
+    "keep_v43_entry_logic": true,
+    "user_absolute_hold_cap_sec": 43200,
+    "software_emergency_stop_pct": -0.04,
+    "allocation_pct": 0.98,
+    "slots": 1
+  },
+  "not_ported": "V44+ expectancy admission authority, later band/BTC gates, model approval requirement and 25h fixed live hold"
+}

@@ -1,0 +1,8 @@
+{
+  "issues": [
+    "Pragul de decizie +1,20% nu este confirmat.",
+    "Intervalul fallback +1,2–1,5% nu este confirmat."
+  ],
+  "system_label": "Recovery",
+  "backend_state_recovery_required": false
+}
